@@ -1,0 +1,306 @@
+{
+  "ladder": {
+    "dummy": {
+      "validation": {
+        "pr_auc": 0.0072029667665097705,
+        "no_skill": 0.0072029667665097705,
+        "roc_auc": 0.5,
+        "lift_at_10": 1.1220055212081703,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "brier": 0.007154740983915377,
+        "confusion": {
+          "tn": 41763,
+          "fp": 0,
+          "fn": 303,
+          "tp": 0
+        },
+        "ci": {
+          "pr_auc": {
+            "low": 0.0064178909332952986,
+            "high": 0.008011220463081824,
+            "n": 1000
+          },
+          "roc_auc": {
+            "low": 0.5,
+            "high": 0.5,
+            "n": 1000
+          },
+          "lift_at_10": {
+            "low": 0.7949813502856412,
+            "high": 1.494778655211136,
+            "n": 1000
+          }
+        }
+      }
+    },
+    "logistic": {
+      "validation": {
+        "pr_auc": 0.017809609777044974,
+        "no_skill": 0.0072029667665097705,
+        "roc_auc": 0.5860429301316742,
+        "lift_at_10": 2.112010392862438,
+        "precision": 0.009220810942843185,
+        "recall": 0.49834983498349833,
+        "f1": 0.01810660111517477,
+        "brier": 0.23229583717394583,
+        "confusion": {
+          "tn": 25538,
+          "fp": 16225,
+          "fn": 152,
+          "tp": 151
+        },
+        "ci": {
+          "pr_auc": {
+            "low": 0.01193169872602116,
+            "high": 0.03249124445676828,
+            "n": 1000
+          },
+          "roc_auc": {
+            "low": 0.5510229417270519,
+            "high": 0.6209409765446033,
+            "n": 1000
+          },
+          "lift_at_10": {
+            "low": 1.65144911750569,
+            "high": 2.6279940521770024,
+            "n": 1000
+          }
+        }
+      }
+    },
+    "random_forest": {
+      "validation": {
+        "pr_auc": 0.011431504189408512,
+        "no_skill": 0.0072029667665097705,
+        "roc_auc": 0.566125098969203,
+        "lift_at_10": 1.5180074698698773,
+        "precision": 0.013651877133105802,
+        "recall": 0.013201320132013201,
+        "f1": 0.013422818791946308,
+        "brier": 0.044300516763810784,
+        "confusion": {
+          "tn": 41474,
+          "fp": 289,
+          "fn": 299,
+          "tp": 4
+        },
+        "ci": {
+          "pr_auc": {
+            "low": 0.008403022322821708,
+            "high": 0.020827726516661742,
+            "n": 1000
+          },
+          "roc_auc": {
+            "low": 0.532955671467516,
+            "high": 0.5981823707577497,
+            "n": 1000
+          },
+          "lift_at_10": {
+            "low": 1.1601351555431219,
+            "high": 1.9483529549074898,
+            "n": 1000
+          }
+        }
+      }
+    },
+    "lightgbm": {
+      "validation": {
+        "pr_auc": 0.01569825632041038,
+        "no_skill": 0.0072029667665097705,
+        "roc_auc": 0.5626393757829916,
+        "lift_at_10": 2.0130099056970114,
+        "precision": 0.011660578814273672,
+        "recall": 0.2739273927392739,
+        "f1": 0.02236895297129767,
+        "brier": 0.15889503398585028,
+        "confusion": {
+          "tn": 34728,
+          "fp": 7035,
+          "fn": 220,
+          "tp": 83
+        },
+        "ci": {
+          "pr_auc": {
+            "low": 0.010587908612271766,
+            "high": 0.028579974178357878,
+            "n": 1000
+          },
+          "roc_auc": {
+            "low": 0.5277298157552143,
+            "high": 0.5996877603035828,
+            "n": 1000
+          },
+          "lift_at_10": {
+            "low": 1.605826081453607,
+            "high": 2.5079825754336547,
+            "n": 1000
+          }
+        }
+      }
+    }
+  },
+  "assumptions": {
+    "margin_rate": 0.2,
+    "contact_cost_brl": 2.0,
+    "persuadable_share": 0.3,
+    "avg_order_value_source": "train",
+    "sensitivity_contact_costs_brl": [
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "sensitivity_persuadable_shares": [
+      0.1,
+      0.2,
+      0.3,
+      0.5
+    ]
+  },
+  "calibration": {
+    "brier_before": 0.23229583717394583,
+    "brier_crossfit_after": 0.007137190197523328,
+    "method": "sigmoid vs isotonic; customer-grouped stratified cross-fitting",
+    "chosen_method": "isotonic",
+    "crossfit_brier_by_method": {
+      "sigmoid": 0.007142061168019255,
+      "isotonic": 0.007137190197523328
+    }
+  },
+  "policy": {
+    "threshold": 0.5,
+    "validation_expected_profit_brl": 1.0993999999999993,
+    "average_order_value_train_median_brl": 84.99,
+    "top_10pct_expected_profit_brl": -8070.232297789953,
+    "sensitivity": [
+      {
+        "contact_cost_brl": 0.5,
+        "persuadable_share": 0.1,
+        "threshold": 0.3333333333333333,
+        "expected_profit_brl": 1.0103281397996087
+      },
+      {
+        "contact_cost_brl": 0.5,
+        "persuadable_share": 0.2,
+        "threshold": 0.2857142857142857,
+        "expected_profit_brl": 5.9632848510277885
+      },
+      {
+        "contact_cost_brl": 0.5,
+        "persuadable_share": 0.3,
+        "threshold": 0.12121212121212122,
+        "expected_profit_brl": 13.840606605830754
+      },
+      {
+        "contact_cost_brl": 0.5,
+        "persuadable_share": 0.5,
+        "threshold": 0.07142857142857142,
+        "expected_profit_brl": 34.929208626374674
+      },
+      {
+        "contact_cost_brl": 1.0,
+        "persuadable_share": 0.1,
+        "threshold": 0.9999999999999999,
+        "expected_profit_brl": 0.0
+      },
+      {
+        "contact_cost_brl": 1.0,
+        "persuadable_share": 0.2,
+        "threshold": 0.3333333333333333,
+        "expected_profit_brl": 2.0206562795992173
+      },
+      {
+        "contact_cost_brl": 1.0,
+        "persuadable_share": 0.3,
+        "threshold": 0.2857142857142857,
+        "expected_profit_brl": 6.944927276541682
+      },
+      {
+        "contact_cost_brl": 1.0,
+        "persuadable_share": 0.5,
+        "threshold": 0.12121212121212122,
+        "expected_profit_brl": 18.40101100971794
+      },
+      {
+        "contact_cost_brl": 2.0,
+        "persuadable_share": 0.1,
+        "threshold": 0.9999999999999999,
+        "expected_profit_brl": 0.0
+      },
+      {
+        "contact_cost_brl": 2.0,
+        "persuadable_share": 0.2,
+        "threshold": 0.9999999999999999,
+        "expected_profit_brl": 0.0
+      },
+      {
+        "contact_cost_brl": 2.0,
+        "persuadable_share": 0.3,
+        "threshold": 0.5,
+        "expected_profit_brl": 1.0993999999999993
+      },
+      {
+        "contact_cost_brl": 2.0,
+        "persuadable_share": 0.5,
+        "threshold": 0.2857142857142857,
+        "expected_profit_brl": 8.90821212756947
+      },
+      {
+        "contact_cost_brl": 4.0,
+        "persuadable_share": 0.1,
+        "threshold": 0.9999999999999999,
+        "expected_profit_brl": 0.0
+      },
+      {
+        "contact_cost_brl": 4.0,
+        "persuadable_share": 0.2,
+        "threshold": 0.9999999999999999,
+        "expected_profit_brl": 0.0
+      },
+      {
+        "contact_cost_brl": 4.0,
+        "persuadable_share": 0.3,
+        "threshold": 0.9999999999999999,
+        "expected_profit_brl": 0.0
+      },
+      {
+        "contact_cost_brl": 4.0,
+        "persuadable_share": 0.5,
+        "threshold": 0.5,
+        "expected_profit_brl": 0.49900000000000055
+      },
+      {
+        "contact_cost_brl": 8.0,
+        "persuadable_share": 0.1,
+        "threshold": 0.9999999999999999,
+        "expected_profit_brl": 0.0
+      },
+      {
+        "contact_cost_brl": 8.0,
+        "persuadable_share": 0.2,
+        "threshold": 0.9999999999999999,
+        "expected_profit_brl": 0.0
+      },
+      {
+        "contact_cost_brl": 8.0,
+        "persuadable_share": 0.3,
+        "threshold": 0.9999999999999999,
+        "expected_profit_brl": 0.0
+      },
+      {
+        "contact_cost_brl": 8.0,
+        "persuadable_share": 0.5,
+        "threshold": 0.9999999999999999,
+        "expected_profit_brl": 0.0
+      }
+    ]
+  },
+  "champion": "logistic",
+  "mlflow": {
+    "run_id": "5d13f71656fa4026ab006ccd868fa44b",
+    "champion_version": "3"
+  }
+}

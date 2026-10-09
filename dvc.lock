@@ -254,24 +254,24 @@ stages:
       size: 16849932
     - path: params.yaml
       hash: md5
-      md5: f417809c071d3fb6f4c896cd3cd14f96
-      size: 1257
+      md5: 302155fab4981b937963ef5b82491cf3
+      size: 1968
     - path: src/config.py
       hash: md5
-      md5: bf8834bbd3260a4d903025f26ee8c340
-      size: 1234
+      md5: 54d33222035d2db0fe9e7b8147e84a45
+      size: 1265
     - path: src/features.py
       hash: md5
-      md5: e1643899e6b1a086219b1dc45c7ecdf1
-      size: 45841
+      md5: 50fdffdd8efa8a94737cc3db97481f06
+      size: 47489
     - path: src/tracking.py
       hash: md5
       md5: 4355d03df93a6c57d1992c39da60809e
       size: 6852
     - path: src/validation.py
       hash: md5
-      md5: 45c66a5989d163ad5bf44ded06cc1659
-      size: 22614
+      md5: 3ec0d942b08ff5390a303d47666d49c1
+      size: 23233
     params:
       params.yaml:
         common.analysis_end: '2018-08-31'
@@ -288,10 +288,178 @@ stages:
     outs:
     - path: data/processed/features
       hash: md5
-      md5: 4637c25fdb7521a1a3130a3ad2901d7e.dir
-      size: 14453195
-      nfiles: 5
+      md5: 68d09bd8a904ca2fa44f630a5427428d.dir
+      size: 23831074
+      nfiles: 6
     - path: metrics/features.json
       hash: md5
       md5: b7b43eb466455b65b15fb2f33417bf6c
       size: 3355
+  train_churn:
+    cmd: python -m src.churn train --validation-only --metrics-path 
+      metrics/churn_validation.json
+    deps:
+    - path: data/processed/features/customer_features_train.parquet
+      hash: md5
+      md5: 8136956d90a739928d6b8e47cbc30b6f
+      size: 2626625
+    - path: data/processed/features/customer_features_val.parquet
+      hash: md5
+      md5: b747c4e738a8c9f5014f76855c90f5ce
+      size: 4309947
+    - path: params.yaml
+      hash: md5
+      md5: 302155fab4981b937963ef5b82491cf3
+      size: 1968
+    - path: src/churn.py
+      hash: md5
+      md5: 3b5e44ce2a44df0bb2897b81096a4c31
+      size: 29958
+    - path: src/config.py
+      hash: md5
+      md5: 54d33222035d2db0fe9e7b8147e84a45
+      size: 1265
+    - path: src/metrics_churn.py
+      hash: md5
+      md5: 299aaa54b228d1e0bbe75397d2076636
+      size: 4918
+    params:
+      params.yaml:
+        churn:
+          threshold:
+          economics:
+            margin_rate: 0.2
+            contact_cost_brl: 2.0
+            persuadable_share: 0.3
+            avg_order_value_source: train
+            sensitivity_contact_costs_brl:
+            - 0.5
+            - 1.0
+            - 2.0
+            - 4.0
+            - 8.0
+            sensitivity_persuadable_shares:
+            - 0.1
+            - 0.2
+            - 0.3
+            - 0.5
+          top_k_share: 0.1
+          bootstrap_n: 1000
+          cv:
+            scheme: forward_snapshot_then_grouped_validation
+            grouped_by_customer: true
+            validation_folds: 5
+            tuning_trials: 30
+            early_stopping_rounds: 25
+          uplift:
+            holdout_share: 0.15
+            eligibility_recency_days: 90
+            scenario_a_relative_lift: 0.3
+            scenario_b_relative_lift: 1.0
+            n_sim_seeds: 20
+            sim_model_n_estimators: 30
+        common.random_state: 42
+        features.horizon_days: 90
+    outs:
+    - path: metrics/churn_validation.json
+      hash: md5
+      md5: 802e7d112987b410fc399a78febd8a12
+      size: 8323
+    - path: models/churn_pipeline.joblib
+      hash: md5
+      md5: cd2adbd6f2bde7aca7358b581a118e0c
+      size: 14925
+  score_churn:
+    cmd: python -m src.churn score
+    deps:
+    - path: data/processed/features/latest_customer_features.parquet
+      hash: md5
+      md5: 1560f6352ee557039ac6d5c8ea6aa828
+      size: 9377808
+    - path: models/churn_pipeline.joblib
+      hash: md5
+      md5: cd2adbd6f2bde7aca7358b581a118e0c
+      size: 14925
+    - path: src/actions.py
+      hash: md5
+      md5: 1d8125c7f0194d5b0a9e619db8b7acd7
+      size: 2351
+    - path: src/churn.py
+      hash: md5
+      md5: 3b5e44ce2a44df0bb2897b81096a4c31
+      size: 29958
+    - path: src/validation.py
+      hash: md5
+      md5: 3ec0d942b08ff5390a303d47666d49c1
+      size: 23233
+    outs:
+    - path: data/processed/scores/customer_scores.parquet
+      hash: md5
+      md5: 7d9456f7377f93875a05cb3ebd1d1c0b
+      size: 3145855
+  decision_layer:
+    cmd: python -m src.uplift
+    deps:
+    - path: data/processed/features/customer_features_train.parquet
+      hash: md5
+      md5: 8136956d90a739928d6b8e47cbc30b6f
+      size: 2626625
+    - path: data/processed/features/customer_features_val.parquet
+      hash: md5
+      md5: b747c4e738a8c9f5014f76855c90f5ce
+      size: 4309947
+    - path: docs/experiment_design.md
+      hash: md5
+      md5: c0827b49df2de0c53081036cd08463d2
+      size: 1794
+    - path: models/churn_pipeline.joblib
+      hash: md5
+      md5: cd2adbd6f2bde7aca7358b581a118e0c
+      size: 14925
+    - path: params.yaml
+      hash: md5
+      md5: 302155fab4981b937963ef5b82491cf3
+      size: 1968
+    - path: src/churn.py
+      hash: md5
+      md5: 3b5e44ce2a44df0bb2897b81096a4c31
+      size: 29958
+    - path: src/uplift.py
+      hash: md5
+      md5: 284ac56e1323f3cf42ded6c26c731172
+      size: 10676
+    params:
+      params.yaml:
+        churn.economics:
+          margin_rate: 0.2
+          contact_cost_brl: 2.0
+          persuadable_share: 0.3
+          avg_order_value_source: train
+          sensitivity_contact_costs_brl:
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          sensitivity_persuadable_shares:
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.5
+        churn.uplift:
+          holdout_share: 0.15
+          eligibility_recency_days: 90
+          scenario_a_relative_lift: 0.3
+          scenario_b_relative_lift: 1.0
+          n_sim_seeds: 20
+          sim_model_n_estimators: 30
+        common.random_state: 42
+    outs:
+    - path: metrics/power_analysis.json
+      hash: md5
+      md5: 4374cc993578bcc955636726e5f5158f
+      size: 1249
+    - path: metrics/uplift_simulated.json
+      hash: md5
+      md5: fe4bc99946bb813b823f9bb18e81e908
+      size: 573536

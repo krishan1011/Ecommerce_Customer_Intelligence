@@ -30,6 +30,13 @@ def test_phase_parameters_exist_with_expected_types():
     assert validation["row_count_tolerance_pct"] >= 0
     assert isinstance(PARAMS["dvc"]["remote_name"], str)
     assert validation["positive_rate_drift_ratio_limit"] > 1
+    churn = PARAMS["churn"]
+    assert churn["economics"]["avg_order_value_source"] == "train"
+    assert 0 < churn["top_k_share"] < 1
+    assert churn["bootstrap_n"] > 0
+    assert churn["cv"]["grouped_by_customer"] is True
+    assert 0 < churn["uplift"]["holdout_share"] < 1
+    assert churn["uplift"]["n_sim_seeds"] > 0
 
 
 def test_extraction_tuning_parameters_have_expected_types():

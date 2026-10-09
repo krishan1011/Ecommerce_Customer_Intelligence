@@ -15,6 +15,28 @@ features:
 
 churn:
   threshold: null                # chosen on validation in Phase 9
+  economics:                      # ASSUMPTIONS; replace with campaign finance inputs
+    margin_rate: 0.20
+    contact_cost_brl: 2.0
+    persuadable_share: 0.30
+    avg_order_value_source: "train"
+    sensitivity_contact_costs_brl: [0.5, 1.0, 2.0, 4.0, 8.0]
+    sensitivity_persuadable_shares: [0.1, 0.2, 0.3, 0.5]
+  top_k_share: 0.10
+  bootstrap_n: 1000
+  cv:
+    scheme: "forward_snapshot_then_grouped_validation"
+    grouped_by_customer: true
+    validation_folds: 5
+    tuning_trials: 30
+    early_stopping_rounds: 25
+  uplift:
+    holdout_share: 0.15
+    eligibility_recency_days: 90
+    scenario_a_relative_lift: 0.30
+    scenario_b_relative_lift: 1.00
+    n_sim_seeds: 20
+    sim_model_n_estimators: 30
 
 monitoring:
   psi_alert: 0.2

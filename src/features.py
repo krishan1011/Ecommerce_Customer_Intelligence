@@ -791,6 +791,13 @@ def build_all_snapshots(
     return outputs
 
 
+def build_scoring_snapshot(orders, items, reviews, geo, params=PARAMS):
+    """Build current customer features at analysis_end + 1 day without a label."""
+    snapshot = pd.Timestamp(params["common"]["analysis_end"]) + pd.Timedelta(days=1)
+    frame = build_snapshot(orders, items, reviews, geo, snapshot, 1)
+    return frame.drop(columns=["label_repeat"], errors="ignore")
+
+
 def build_product_features(
     orders: pd.DataFrame,
     items: pd.DataFrame,
@@ -1102,6 +1109,8 @@ def build_feature_tables(
         ratio = max(positive_rates) / min(positive_rates)
         warnings.append(f"positive-rate ratio {ratio:.2f} exceeds configured " f"{drift_limit:.2f}")
     output_dir.mkdir(parents=True, exist_ok=True)
+    scoring_frame = build_scoring_snapshot(orders, items, reviews, geo, params=params)
+    scoring_frame.to_parquet(output_dir / "latest_customer_features.parquet", index=False)
     split_summary = {}
     for split, frame in customer_frames.items():
         frame.to_parquet(output_dir / f"customer_features_{split}.parquet", index=False)
@@ -1120,6 +1129,7 @@ def build_feature_tables(
         "snapshots": {name: values for name, values in params["features"]["snapshots"].items()},
         "splits": split_summary,
         "products": {"rows": int(len(products))},
+        "scoring_snapshot": {"rows": int(len(scoring_frame)), "label": False},
         "validation": validation,
         "warnings": warnings,
         "test_customers_seen_in_train": overlap,
@@ -1159,7 +1169,9 @@ def build_feature_tables(
     return summary
 
 
-def build_from_disk() -> dict:
+def build_from_disk(
+    *, horizon: int | None = None, output_dir: Path | None = None, score_snapshot: bool = False
+) -> dict:
     """Load Phase 5 raw-fact outputs and build Phase 8 feature files."""
     processed = DATA_PROCESSED
     orders = pd.read_parquet(processed / "orders_enriched.parquet")
@@ -1172,24 +1184,42 @@ def build_from_disk() -> dict:
     ].copy()
     # Product static attributes come from core product fields; drop full-window
     # price/review summaries before they can enter this pipeline.
+    if score_snapshot:
+        frame = build_scoring_snapshot(orders, items, reviews, geo)
+        target = DATA_PROCESSED / "features" / "latest_customer_features.parquet"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        frame.to_parquet(target, index=False)
+        return {"score_snapshot": str(target), "rows": int(len(frame))}
+    params = json.loads(json.dumps(PARAMS))
+    if horizon is not None:
+        params["features"]["horizon_days"] = int(horizon)
     return build_feature_tables(
         orders,
         items,
         reviews,
         geo,
         attributes,
+        params=params,
+        output_dir=output_dir or DATA_PROCESSED / "features",
     )
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build leakage-safe feature tables")
     subparsers = parser.add_subparsers(dest="command", required=True)
-    subparsers.add_parser("build", help="build feature parquet outputs")
+    build_parser = subparsers.add_parser("build", help="build feature parquet outputs")
+    build_parser.add_argument("--horizon", type=int)
+    build_parser.add_argument("--out", type=Path)
+    build_parser.add_argument("--score-snapshot", action="store_true")
     subparsers.add_parser("dictionary", help="generate the feature dictionary")
     args = parser.parse_args()
     if args.command == "build":
-        result = build_from_disk()
-        print(json.dumps(result["splits"], indent=2))
+        result = build_from_disk(
+            horizon=args.horizon,
+            output_dir=args.out,
+            score_snapshot=args.score_snapshot,
+        )
+        print(json.dumps(result.get("splits", result), indent=2))
     elif args.command == "dictionary":
         print(write_feature_dictionary())
     return 0

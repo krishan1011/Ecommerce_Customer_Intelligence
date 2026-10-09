@@ -1,0 +1,76 @@
+{
+  "top_features": [
+    {
+      "feature": "frequency",
+      "mean_ap_drop": 0.00371490106504198
+    },
+    {
+      "feature": "last_purchase_month",
+      "mean_ap_drop": 0.002891368800090083
+    },
+    {
+      "feature": "avg_review_score",
+      "mean_ap_drop": 0.0023776267867782544
+    },
+    {
+      "feature": "last_order_late",
+      "mean_ap_drop": 0.0023445997242381982
+    },
+    {
+      "feature": "preferred_payment_type",
+      "mean_ap_drop": 0.002328280470358962
+    },
+    {
+      "feature": "top_category",
+      "mean_ap_drop": 0.00229427497775795
+    },
+    {
+      "feature": "freight_share",
+      "mean_ap_drop": 0.0013096100627138238
+    },
+    {
+      "feature": "avg_freight",
+      "mean_ap_drop": 0.001051350173874456
+    },
+    {
+      "feature": "avg_days_between_orders",
+      "mean_ap_drop": 0.000925572490974586
+    },
+    {
+      "feature": "last_review_score",
+      "mean_ap_drop": 0.0007800802196048246
+    }
+  ],
+  "permutation_repeats": 2,
+  "validation_sample_rows": 5000,
+  "shap_status": "skipped: optional shap dependency unavailable or not run",
+  "reliability_validation_crossfit": {
+    "predicted": [
+      0.004313815289362539,
+      0.004904069517336096,
+      0.004919132443914575,
+      0.005746130960849151,
+      0.0071805799431886395,
+      0.0072779079882478075,
+      0.007359453926172377,
+      0.007440698187012228,
+      0.008021768188477855,
+      0.01605571113196751
+    ],
+    "observed": [
+      0.005678421996413628,
+      0.004209049456331112,
+      0.005474452554744526,
+      0.006550218340611353,
+      0.006569343065693431,
+      0.006430309350017379,
+      0.00681384573453257,
+      0.00852575488454707,
+      0.007778317938745746,
+      0.014323227500596801
+    ]
+  },
+  "calibration_method": "isotonic",
+  "raw_validation_prediction_mean": 0.448291256390413,
+  "calibrated_validation_prediction_mean": 0.007202831908104429
+}

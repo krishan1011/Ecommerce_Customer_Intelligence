@@ -1,4 +1,4 @@
-.PHONY: setup db-up db-down test lint schema views all load-db extract validate clean features train-churn segment-clv forecast train-delay train-recsys train-nlp train-dl evaluate monitor export-bi mlflow-ui
+.PHONY: setup db-up db-down test lint schema views all load-db extract validate clean features train-churn score segment-clv forecast train-delay train-recsys train-nlp train-dl evaluate monitor export-bi mlflow-ui
 setup:
 	python -m venv .venv
 	.venv/bin/pip install -r requirements.txt
@@ -24,6 +24,7 @@ clean:        ; python -m src.cleaning run
 mlflow-ui:    ; mlflow ui --backend-store-uri sqlite:///mlflow.db
 features:     ; python -m src.features build
 train-churn:  ; python -m src.churn train
+score:         ; python -m src.churn score
 segment-clv:  ; python -m src.segmentation run && python -m src.clv run
 forecast:     ; python -m src.forecast run
 train-delay:  ; python -m src.delay train

@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from src.features import assert_no_leakage, build_snapshot
+from src.features import assert_no_leakage, build_scoring_snapshot, build_snapshot
 from tests.test_features_unit import _fixture_frames
 
 
@@ -134,3 +134,52 @@ def test_assert_no_leakage_rejects_feature_event_at_snapshot():
     events = pd.DataFrame({"purchase_ts": ["2020-01-10"]})
     with pytest.raises(ValueError, match="Leakage detected"):
         assert_no_leakage(events, "2020-01-10")
+
+
+def test_scoring_snapshot_has_no_label_and_ignores_future_event_perturbations():
+    params = {"common": {"analysis_end": "2020-01-09"}}
+    base = list(_fixture_frames())
+    original = build_scoring_snapshot(*base, params=params)
+    assert "label_repeat" not in original.columns
+    assert original["snapshot"].eq(pd.Timestamp("2020-01-10")).all()
+
+    changed = list(_fixture_frames())
+    changed[0] = pd.concat(
+        [
+            changed[0],
+            pd.DataFrame(
+                [
+                    {
+                        "order_id": "after_analysis_end",
+                        "customer_unique_id": "a",
+                        "purchase_ts": "2020-02-01",
+                        "delivered_customer_ts": "2020-02-03",
+                        "estimated_delivery_ts": "2020-02-02",
+                        "is_delivered": True,
+                        "freight_value": 300.0,
+                        "customer_state": "sp",
+                    }
+                ]
+            ),
+        ],
+        ignore_index=True,
+    )
+    changed[1] = pd.concat(
+        [
+            changed[1],
+            pd.DataFrame(
+                [
+                    {
+                        "order_id": "after_analysis_end",
+                        "product_id": "new",
+                        "category_en": "future",
+                        "price": 500.0,
+                        "quantity": 1,
+                    }
+                ]
+            ),
+        ],
+        ignore_index=True,
+    )
+    perturbed = build_scoring_snapshot(*changed, params=params)
+    pd.testing.assert_frame_equal(original, perturbed)

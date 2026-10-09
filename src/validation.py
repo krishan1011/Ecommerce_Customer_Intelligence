@@ -326,6 +326,21 @@ def get_feature_schemas() -> dict[str, pa.DataFrameSchema]:
             strict=False,
             name="customer_features",
         ),
+        "customer_scores": pa.DataFrameSchema(
+            {
+                "customer_unique_id": _string(),
+                "repeat_prob": _float(checks=pa.Check.in_range(0, 1)),
+                "churn_prob": _float(checks=pa.Check.in_range(0, 1)),
+                "risk_band": _string(),
+                "value_tier": _string(),
+                "action_segment": _string(),
+                "service_recovery_flag": _boolean(),
+                "snapshot": _timestamp(),
+            },
+            checks=[_grain_check(["customer_unique_id"])],
+            strict=False,
+            name="customer_scores",
+        ),
         "product_features": pa.DataFrameSchema(
             {
                 "product_id": _string(),

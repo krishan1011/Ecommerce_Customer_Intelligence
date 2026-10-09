@@ -1,0 +1,47 @@
+{
+  "base_repeat_rate_train": 0.009115281501340482,
+  "power": [
+    {
+      "effect": "relative_20pct",
+      "control_rate": 0.009115281501340482,
+      "treatment_rate": 0.01093833780160858,
+      "n_per_arm": 46883
+    },
+    {
+      "effect": "relative_30pct",
+      "control_rate": 0.009115281501340482,
+      "treatment_rate": 0.011849865951742627,
+      "n_per_arm": 21774
+    },
+    {
+      "effect": "relative_50pct",
+      "control_rate": 0.009115281501340482,
+      "treatment_rate": 0.013672922252010724,
+      "n_per_arm": 8512
+    },
+    {
+      "effect": "relative_100pct",
+      "control_rate": 0.009115281501340482,
+      "treatment_rate": 0.018230563002680965,
+      "n_per_arm": 2547
+    },
+    {
+      "effect": "absolute_0.25pp",
+      "control_rate": 0.009115281501340482,
+      "treatment_rate": 0.011615281501340483,
+      "n_per_arm": 25763
+    },
+    {
+      "effect": "absolute_0.50pp",
+      "control_rate": 0.009115281501340482,
+      "treatment_rate": 0.014115281501340483,
+      "n_per_arm": 7208
+    },
+    {
+      "effect": "absolute_1.00pp",
+      "control_rate": 0.009115281501340482,
+      "treatment_rate": 0.01911528150134048,
+      "n_per_arm": 2184
+    }
+  ]
+}

@@ -97,6 +97,56 @@ stages:
       - metrics/features.json:
           cache: false
 
+  train_churn:
+    cmd: python -m src.churn train --validation-only --metrics-path metrics/churn_validation.json
+    deps:
+      - src/churn.py
+      - src/metrics_churn.py
+      - src/config.py
+      - params.yaml
+      - data/processed/features/customer_features_train.parquet
+      - data/processed/features/customer_features_val.parquet
+    params:
+      - churn
+      - features.horizon_days
+      - common.random_state
+    outs:
+      - models/churn_pipeline.joblib
+    metrics:
+      - metrics/churn_validation.json:
+          cache: false
+
+  score_churn:
+    cmd: python -m src.churn score
+    deps:
+      - src/churn.py
+      - src/actions.py
+      - src/validation.py
+      - data/processed/features/latest_customer_features.parquet
+      - models/churn_pipeline.joblib
+    outs:
+      - data/processed/scores/customer_scores.parquet
+
+  decision_layer:
+    cmd: python -m src.uplift
+    deps:
+      - src/uplift.py
+      - src/churn.py
+      - docs/experiment_design.md
+      - params.yaml
+      - data/processed/features/customer_features_train.parquet
+      - data/processed/features/customer_features_val.parquet
+      - models/churn_pipeline.joblib
+    params:
+      - churn.uplift
+      - churn.economics
+      - common.random_state
+    metrics:
+      - metrics/power_analysis.json:
+          cache: false
+      - metrics/uplift_simulated.json:
+          cache: false
+
 # Later phases:
 # train_churn:
 #   cmd: python -m src.churn train
