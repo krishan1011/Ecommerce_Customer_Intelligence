@@ -22,7 +22,7 @@ stages:
       - data/processed/reviews_clean.parquet
       - data/processed/order_geo.parquet
       - data/processed/manifest.json
-    always_changed: false
+    frozen: true
 
   clean:
     cmd: python -m src.cleaning run
