@@ -378,12 +378,25 @@ def _crossfit_calibration(raw, y, groups, folds, seed):
         method: float(np.mean((y - probability) ** 2))
         for method, probability in predictions.items()
     }
-    chosen = min(briers, key=briers.get)
+    # Decision rule: keep sigmoid unless isotonic improves Brier by >1% relative,
+    # because isotonic creates tied step scores with few positives (~300) and hurts ranking/lift.
+    sig_brier = briers["sigmoid"]
+    iso_brier = briers["isotonic"]
+    rel_improvement = (sig_brier - iso_brier) / sig_brier if sig_brier > 0 else 0.0
+    chosen = "isotonic" if rel_improvement > 0.01 else "sigmoid"
     if chosen == "sigmoid":
         final = LogisticRegression(C=1e6, max_iter=500).fit(raw[:, None], y)
     else:
         final = _IsotonicCalibrator(IsotonicRegression(out_of_bounds="clip").fit(raw, y))
-    return predictions[chosen], final, {"chosen": chosen, "crossfit_brier": briers}
+    return (
+        predictions[chosen],
+        final,
+        {
+            "chosen": chosen,
+            "crossfit_brier": briers,
+            "rel_improvement": rel_improvement,
+        },
+    )
 
 
 def final_test_evaluation(model, models, feature_dir, *, validation_scores, val_scores):
