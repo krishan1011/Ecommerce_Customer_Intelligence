@@ -296,8 +296,7 @@ stages:
       md5: b7b43eb466455b65b15fb2f33417bf6c
       size: 3355
   train_churn:
-    cmd: python -m src.churn train --validation-only --metrics-path 
-      metrics/churn_validation.json
+    cmd: python -m src.churn train --metrics-path metrics/churn_validation.json
     deps:
     - path: data/processed/features/customer_features_train.parquet
       hash: md5
@@ -313,8 +312,8 @@ stages:
       size: 1968
     - path: src/churn.py
       hash: md5
-      md5: 3b5e44ce2a44df0bb2897b81096a4c31
-      size: 29958
+      md5: 6d2a3499dbe55163f3812777d7ffb01b
+      size: 34550
     - path: src/config.py
       hash: md5
       md5: 54d33222035d2db0fe9e7b8147e84a45
@@ -363,14 +362,14 @@ stages:
     outs:
     - path: metrics/churn_validation.json
       hash: md5
-      md5: 802e7d112987b410fc399a78febd8a12
-      size: 8323
+      md5: 21f122a9e1a3b559b9f141c1d3f0be51
+      size: 34626
     - path: models/churn_pipeline.joblib
       hash: md5
-      md5: cd2adbd6f2bde7aca7358b581a118e0c
-      size: 14925
+      md5: b8a5740fc847db78210525fa1996783b
+      size: 14547
   score_churn:
-    cmd: python -m src.churn score
+    cmd: python -m src.scoring
     deps:
     - path: data/processed/features/latest_customer_features.parquet
       hash: md5
@@ -378,16 +377,20 @@ stages:
       size: 9377808
     - path: models/churn_pipeline.joblib
       hash: md5
-      md5: cd2adbd6f2bde7aca7358b581a118e0c
-      size: 14925
+      md5: b8a5740fc847db78210525fa1996783b
+      size: 14547
     - path: src/actions.py
       hash: md5
       md5: 1d8125c7f0194d5b0a9e619db8b7acd7
       size: 2351
     - path: src/churn.py
       hash: md5
-      md5: 3b5e44ce2a44df0bb2897b81096a4c31
-      size: 29958
+      md5: 6d2a3499dbe55163f3812777d7ffb01b
+      size: 34550
+    - path: src/scoring.py
+      hash: md5
+      md5: 9814b5ad86f546ead1f75d076ccdc6c3
+      size: 958
     - path: src/validation.py
       hash: md5
       md5: 3ec0d942b08ff5390a303d47666d49c1
@@ -395,8 +398,12 @@ stages:
     outs:
     - path: data/processed/scores/customer_scores.parquet
       hash: md5
-      md5: 7d9456f7377f93875a05cb3ebd1d1c0b
-      size: 3145855
+      md5: 45e9206a4eaa70d849720290ca981d78
+      size: 4907697
+    - path: metrics/churn_scoring.json
+      hash: md5
+      md5: fe97a819dfb576284f5a0599f4d2e3f8
+      size: 355
   decision_layer:
     cmd: python -m src.uplift
     deps:
@@ -414,16 +421,16 @@ stages:
       size: 1794
     - path: models/churn_pipeline.joblib
       hash: md5
-      md5: cd2adbd6f2bde7aca7358b581a118e0c
-      size: 14925
+      md5: b8a5740fc847db78210525fa1996783b
+      size: 14547
     - path: params.yaml
       hash: md5
       md5: 302155fab4981b937963ef5b82491cf3
       size: 1968
     - path: src/churn.py
       hash: md5
-      md5: 3b5e44ce2a44df0bb2897b81096a4c31
-      size: 29958
+      md5: 6d2a3499dbe55163f3812777d7ffb01b
+      size: 34550
     - path: src/uplift.py
       hash: md5
       md5: 284ac56e1323f3cf42ded6c26c731172
@@ -461,5 +468,5 @@ stages:
       size: 1249
     - path: metrics/uplift_simulated.json
       hash: md5
-      md5: fe4bc99946bb813b823f9bb18e81e908
-      size: 573536
+      md5: 34ad1928a84ae623d5a370fb484ea203
+      size: 570947

@@ -1,43 +1,47 @@
-# Repeat-purchase model card
+# Churn / repeat-purchase model card
 
-## Purpose
+## Intended use
 
-Estimate whether a known Olist customer makes a delivered repeat purchase within the configured horizon. The score supports prioritization and experiment design; it is not a causal estimate of offer impact.
+This model ranks Olist customers by their probability of making another delivered purchase within the configured 90-day horizon. It supports analysis and cautious campaign prioritization. It does not estimate the causal effect of an offer and is not evidence of campaign profitability.
 
 ## Data and target
 
-- Entity: `customer_unique_id`.
-- Feature windows: configured snapshots in `params.yaml`; H=90 days for the primary model.
-- Train snapshots: 2017-05-31 and 2017-08-31; validation: 2017-12-31; test: 2018-04-30.
-- Labels use delivered repeat orders in the half-open future window. Chronological purging is validated by `src.features`.
-- H=90 observed repeat rates: train 0.912% (289 positive rows), validation 0.720% (303), test 0.624% (427).
-- H=120 sensitivity uses the same snapshots; train 1.142%, validation 0.903%, test 0.782%.
+Customer identity is `customer_unique_id`. The target is a repeat purchase within 90 days of the snapshot. Features use pre-snapshot events and the train, validation, and test snapshots use the purged chronological layout in `params.yaml`. Training contains 31,705 customer snapshots and 289 positives (0.912%); validation has 42,066 and 303 positives (0.720%); test has 68,397 and 427 positives (0.624%).
 
-## Features and preprocessing
+Preprocessing uses training-fitted median imputation with missingness indicators, `log1p` for money fields, scaling for linear models, grouped one-hot encoding for categorical fields, and passthrough booleans. Model selection and calibration use validation only. The selected model is regularized logistic regression.
 
-Prior purchase recency/frequency/value, item price and freight summaries, categories, payment, reviews, delivery, geography, and calendar fields. Item revenue excludes freight. Numeric imputation and category encoding are fitted inside each train pipeline. Money fields use log1p; the linear pipeline scales numeric inputs. Boolean inputs pass through the numeric branch. Unknown categories are ignored and categories seen fewer than 20 times are grouped by the encoder.
+## Validation and final test results
 
-## Validation results
+The model was selected by validation PR-AUC (0.02071; 95% customer-bootstrap CI 0.01230–0.03475), versus a no-skill rate of 0.00720. Validation ROC-AUC was 0.588 and lift@10% was 2.21. The complete ladder and final test intervals are in `metrics/churn_validation.json` and summarized in `docs/phase9_findings.md`.
 
-The logistic model was selected by validation PR-AUC (0.01779; 95% customer bootstrap interval 0.01191–0.03243; no-skill prevalence 0.00720). Validation ROC-AUC was 0.586, lift@10% 2.11, and uncalibrated Brier 0.2325. See `metrics/churn_validation.json` for the full ladder and confidence intervals.
+Ladder Brier scores are for uncalibrated estimator outputs. The test-run Brier below is for the final calibrated logistic model.
 
-Calibration compared customer-grouped cross-fitted sigmoid and isotonic mappings. Isotonic was selected with Brier 0.007139 versus 0.007142 for sigmoid, a very small difference. The cross-fitted calibration plot is `docs/figures/churn_reliability.png`. Calibration estimates are uncertain with only 303 validation positives.
+| Test run | Model/calibration policy | PR-AUC (95% CI) | ROC-AUC | Lift@10% | Brier | Confusion at frozen threshold |
+|---|---|---:|---:|---:|---:|---|
+| Historical, first run | Earlier sigmoid pipeline, no-contact threshold | 0.01288 (0.00957–0.02057) | 0.569 | 1.99 | 0.006198 | TN 67,970; FP 0; FN 427; TP 0 |
+| Final, one permitted rerun | Corrected boolean passthrough and calibration decision rule; sigmoid; no-contact threshold | 0.01232 (0.00956–0.01761) | 0.586 | 2.06 | 0.006195 | TN 67,970; FP 0; FN 427; TP 0 |
 
-The validation threshold is 0.50 under ASSUMPTIONS: 20% margin, BRL 2 contact cost, 30% persuadable share, and training median order value BRL 84.99. Validation expected profit is BRL 1.10 total across the threshold-selected contacts. Top 10% contact policy expected profit is -BRL 8,071.15. These are assumption-based prioritization calculations, not realized campaign profit.
+The second test evaluation was necessary because the first report preceded the final implementation: boolean features were corrected to pass through preprocessing, and calibration selection was changed to retain sigmoid unless isotonic improves cross-validated Brier by more than 1% relative. These implementation decisions were made without consulting test metrics. The model, preprocessing, calibration, and threshold are now frozen. The test threshold selects no contacts, so its confusion matrix is the no-contact baseline and does not demonstrate campaign performance.
 
-## One-time test evaluation
+The paired customer-bootstrap interval for LightGBM minus logistic PR-AUC includes zero on validation (−0.01258 to 0.00318) and test (−0.00107 to 0.01005). The data do not support a claim that boosting beats logistic. LightGBM exceeds the dummy baseline on validation and test, with paired intervals above zero.
 
-The reserved test evaluation was run once before the later validation-only isotonic model artifact rebuild. It recorded PR-AUC 0.01288 (95% bootstrap interval 0.00982–0.01654), ROC-AUC 0.569, lift@10% 1.99, Brier 0.00620, and confusion counts TN=67,970, FP=0, FN=427, TP=0 at the frozen no-contact threshold. The test prevalence was 0.624%. The subsequent validation-only rebuild selected isotonic and a 0.50 threshold; test was deliberately not reopened. Therefore test Brier/confusion values describe the earlier sigmoid-frozen policy and must not be presented as final isotonic-policy performance.
+## Calibration and decision policy
 
-## Population slices
+Customer-grouped cross-fitting gave sigmoid Brier 0.0071396 and isotonic Brier 0.0071493. The selected sigmoid Brier improved from 0.23731 before calibration to 0.0071396. The rule is to keep sigmoid unless isotonic reduces cross-validated Brier by more than 1% relative; isotonic was worse here.
 
-The one-time test report is in `metrics/churn.json`. It includes seen/unseen customers, monetary value terciles, single/multiple order customers, and top five states versus other states with n and positives. All listed slices had at least 30 positives; interpret small subgroup PR-AUC differences cautiously.
+The validation threshold is 1.0 (stored as the largest representable value below 1), producing no contacts and estimated total profit BRL 0.00. The top-10% policy is estimated at −BRL 8,126.32. These are `ASSUMPTIONS` from `params.yaml`: 20% margin, BRL 2 contact cost, 30% persuadable share, and the training median order value BRL 84.99. Sensitivity was checked over contact costs BRL 0.50, 1, 2, 4, and 8 and persuadable shares 10%, 20%, 30%, and 50%; the optimum was no contact in all 20 combinations. This is an assumption-based decision calculation, not realized profit.
 
-## Limitations and use
+## Interpretation
 
-- Repeat purchase is rare (about 0.6–0.9% across H=90 splits), so precision is low and intervals are broad.
-- About 97% of observed customers are single-order buyers; model ranking is weaker for this dominant group.
-- Olist is historical marketplace data. The score does not prove that contacting a customer changes behavior.
-- Economic inputs are explicitly ASSUMPTIONS and should be replaced with finance-approved estimates.
-- The test threshold result was no contact. A live offer should be tested in a randomized holdout before rollout.
-- SHAP was not run because the optional dependency is absent; permutation importance is a validation-only model reliance measure, not a causal effect.
+Validation-only permutation importance and SHAP figures are in `docs/figures/churn_permutation_importance.png`, `churn_shap_summary.png`, and `churn_shap_customer_1.png` through `churn_shap_customer_3.png`. Permutation importance measures ranking reliance, not causal impact. Average days between orders had the largest PR-AUC drop when shuffled (0.00290), followed by order frequency (0.00211). Product category mix and last-purchase month contributed smaller ranking gains (0.00131 and 0.00120). Delivery lateness and freight share also contributed (0.00093 and 0.00082). The individual SHAP plots explain three validation examples only.
+
+## Limitations and monitoring
+
+- The repeat rate is below 1%; bootstrap intervals are wide and subgroup estimates are noisy.
+- The threshold policy contacts nobody under the current economic assumptions.
+- Uplift results are `SIMULATED`; only a randomized campaign can establish incremental response or profit.
+- The H=120 top-decile overlap with H=90 is imperfect (Jaccard 0.681).
+- Review and delivery features are historical associations, not intervention effects.
+- A real campaign would need the randomized test designed in `docs/experiment_design.md`.
+
+The registered MLflow model name is `churn_model`, alias `champion`, version 4. Local scoring writes the 2018-09-01 snapshot to `data/processed/scores/customer_scores.parquet` and validates it with the customer-score Pandera schema.

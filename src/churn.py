@@ -212,7 +212,9 @@ def _time_aware_tune(models, train_data):
     snapshots = pd.to_datetime(train_data["frame"]["snapshot"])
     early_date, late_date = snapshots.min(), snapshots.max()
     early = snapshots.eq(early_date).to_numpy()
-    late = snapshots.eq(late_date).to_numpy()
+    late = snapshots.eq(late_date).to_numpy().copy()
+    early_groups = set(train_data["groups"][early])
+    late &= ~pd.Series(train_data["groups"]).isin(early_groups).to_numpy()
     x_early, y_early = train_data["X"].loc[early], train_data["y"][early]
     x_late, y_late = train_data["X"].loc[late], train_data["y"][late]
     spaces = {
@@ -428,6 +430,18 @@ def final_test_evaluation(model, models, feature_dir, *, validation_scores, val_
         )
         for name, scores in test_predictions.items()
     }
+    for name, scores in test_predictions.items():
+        result["ladder"][name]["ci"] = {
+            metric: bootstrap_ci(
+                test_data["y"],
+                scores,
+                test_data["groups"],
+                n=CHURN_PARAMS["bootstrap_n"],
+                seed=PARAMS["common"]["random_state"],
+                metric=metric,
+            )
+            for metric in ("pr_auc", "roc_auc", "lift_at_10")
+        }
     result["paired_bootstrap"] = {}
     champion = model.metadata["champion"]
     comparison_model = "lightgbm" if "lightgbm" in test_predictions else champion

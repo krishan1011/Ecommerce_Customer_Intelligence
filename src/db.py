@@ -1,8 +1,10 @@
 import argparse
 import os
 import sys
+import time
 
 from sqlalchemy import create_engine, inspect, text
+from sqlalchemy.exc import OperationalError
 
 from .config import ANALYSIS_END, ANALYSIS_START, DATABASE_URL, SQL_DIR, VALID_STATUSES
 
@@ -13,9 +15,23 @@ def get_engine():
     return create_engine(DATABASE_URL, pool_pre_ping=True)
 
 
+def retry_database_operation(operation, *, attempts=3, base_delay_seconds=1, sleep=time.sleep):
+    """Retry an operation that opens a fresh connection after transient Neon failures."""
+    for attempt in range(attempts):
+        try:
+            return operation()
+        except OperationalError:
+            if attempt + 1 == attempts:
+                raise
+            sleep(base_delay_seconds * (2**attempt))
+
+
 def check_connection() -> bool:
-    with get_engine().connect() as conn:
-        return conn.execute(text("SELECT 1")).scalar() == 1
+    def check_once():
+        with get_engine().connect() as conn:
+            return conn.execute(text("SELECT 1")).scalar() == 1
+
+    return retry_database_operation(check_once)
 
 
 def run_schema(yes: bool = False) -> None:
@@ -29,21 +45,33 @@ def run_schema(yes: bool = False) -> None:
         raise FileNotFoundError(f"Schema file not found at {schema_path}")
 
     sql_script = schema_path.read_text(encoding="utf-8")
-    engine = get_engine()
 
-    with engine.begin() as conn:
-        conn.exec_driver_sql(sql_script)
+    def apply_schema():
+        engine = get_engine()
+        with engine.begin() as conn:
+            conn.exec_driver_sql(sql_script)
 
-    inspector = inspect(engine)
-    schemas = [s for s in inspector.get_schema_names() if s in ("raw", "core", "analytics")]
+    retry_database_operation(apply_schema)
+
+    def inspect_schema():
+        inspector = inspect(get_engine())
+        schemas = [s for s in inspector.get_schema_names() if s in ("raw", "core", "analytics")]
+        return {schema: inspector.get_table_names(schema=schema) for schema in schemas}
+
+    tables_by_schema = retry_database_operation(inspect_schema)
+    schemas = list(tables_by_schema)
     print(f"Schemas created: {schemas}")
     for s in schemas:
-        tables = inspector.get_table_names(schema=s)
+        tables = tables_by_schema[s]
         print(f"  [{s}] ({len(tables)} tables): {', '.join(tables)}")
 
 
 def run_views() -> None:
     """Refresh the configured analytics views atomically from params.yaml."""
+    retry_database_operation(_run_views_once)
+
+
+def _run_views_once() -> None:
     clean_views_path = SQL_DIR / "03_clean_views.sql"
     business_metrics_path = SQL_DIR / "04_business_metrics.sql"
     for path in (clean_views_path, business_metrics_path):

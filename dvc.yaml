@@ -98,7 +98,7 @@ stages:
           cache: false
 
   train_churn:
-    cmd: python -m src.churn train --validation-only --metrics-path metrics/churn_validation.json
+    cmd: python -m src.churn train --metrics-path metrics/churn_validation.json
     deps:
       - src/churn.py
       - src/metrics_churn.py
@@ -117,15 +117,19 @@ stages:
           cache: false
 
   score_churn:
-    cmd: python -m src.churn score
+    cmd: python -m src.scoring
     deps:
       - src/churn.py
+      - src/scoring.py
       - src/actions.py
       - src/validation.py
       - data/processed/features/latest_customer_features.parquet
       - models/churn_pipeline.joblib
     outs:
       - data/processed/scores/customer_scores.parquet
+    metrics:
+      - metrics/churn_scoring.json:
+          cache: false
 
   decision_layer:
     cmd: python -m src.uplift

@@ -194,9 +194,15 @@ def _sha256_file(path: Path) -> str:
 
 def extract_tables(output_dir: Path = DATA_PROCESSED) -> dict:
     """Refresh the configured model views, then write parquet and a manifest."""
-    from .db import get_engine, run_views
+    from .db import retry_database_operation, run_views
 
     run_views()
+    return retry_database_operation(lambda: _extract_tables_once(output_dir))
+
+
+def _extract_tables_once(output_dir: Path) -> dict:
+    from .db import get_engine
+
     engine = get_engine()
     model_sql_path = SQL_DIR / "05_modeling_tables.sql"
     if not model_sql_path.is_file():

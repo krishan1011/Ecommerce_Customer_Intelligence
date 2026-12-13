@@ -1,0 +1,39 @@
+# E-Commerce Customer Intelligence & Recommendation Platform
+
+## Project summary
+
+Python 3.11 capstone using Olist data and Neon PostgreSQL. Database credentials are local in `.env`; the reproducible analysis pipeline consumes local parquet files under `data/processed`. Windows commands use `.venv\Scripts\python.exe`. Docker is not required for normal analysis.
+
+## Project rules
+
+- Customer identity is `customer_unique_id`.
+- Revenue is `SUM(item price)` on delivered orders in the configured analysis window. Keep freight separate.
+- The analysis window, valid statuses, random seed, horizon, snapshots, and economic assumptions belong in `params.yaml`, never as duplicated literals. Read credentials only from `.env`; never print or commit them.
+- Use purged chronological train, validation, and test splits from `params.yaml`. Features at snapshot `T` use only information available before `T`.
+- Fit imputers, scalers, and encoders on training data only and keep them inside sklearn Pipelines.
+- Evaluate the reserved test split once, after the model, calibration, and threshold are frozen. If a documented implementation fix requires one more test run, preserve both runs and explain why. Do not tune from test results.
+- Never report accuracy. Use PR-AUC, lift, calibration, and bootstrap confidence intervals. Metrics above 0.95 require a leakage audit.
+- Label simulated results `SIMULATED` and state their assumptions.
+- CI installs only `requirements-ci.txt`. Import heavy optional dependencies (`lightgbm`, `xgboost`, `shap`, `torch`, `transformers`, `mlflow`, `dvc`, `statsmodels`) lazily; tests for optional packages use `pytest.importorskip`. Add new CI-test dependencies to `requirements-ci.txt`.
+- Mark database tests with `@pytest.mark.db`. Tests needing local data or model artifacts skip when those files are absent. Do not access Neon for local parquet-only phases.
+- Before each commit or push, run `ruff check .`, `black --check .`, `pytest -q`, and `pytest -q -m "not db"`. When database access is explicitly prohibited, run the non-database suite and document that DB tests were excluded.
+- Never commit data, models, `mlflow.db`, `mlruns`, logs, or secrets. Keep long-job output in `logs/` and poll the log.
+
+## Key paths
+
+- `params.yaml`: analysis, split, model, and economic parameters
+- `.env`: local credentials; never display or commit
+- `src/db.py`, `src/extract.py`: database and extraction utilities
+- `src/features.py`: chronological snapshots, labels, and scoring features
+- `src/churn.py`, `src/metrics_churn.py`, `src/actions.py`: churn model, evaluation, and action matrix
+- `src/uplift.py`: experiment power analysis and explicitly simulated uplift
+- `data/processed/`: local intermediate parquet files
+- `models/`, `metrics/`: generated model artifacts and metrics; do not commit generated model files
+- `dvc.yaml`, `dvc.lock`: pipeline stages and reproducibility state
+- `docs/`, `notebooks/`: findings, model cards, experiment design, and executed notebooks
+- `tests/`: unit, data-contract, leakage, and marked database tests
+
+## Status
+
+- Phases 0–9: done.
+- Next: Phase 10 segmentation and CLV.

@@ -1,0 +1,16 @@
+{
+  "customers_scored": 93104,
+  "snapshot": "2018-09-01",
+  "action_segment_counts": {
+    "high_high": 16313,
+    "high_low": 16317,
+    "high_mid": 15280,
+    "low_high": 6327,
+    "low_low": 5489,
+    "low_mid": 6436,
+    "medium_high": 8395,
+    "medium_low": 9229,
+    "medium_mid": 9318
+  },
+  "service_recovery_customers": 15425
+}
