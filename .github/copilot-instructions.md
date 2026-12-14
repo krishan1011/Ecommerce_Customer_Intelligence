@@ -35,5 +35,5 @@ Python 3.11 capstone using Olist data and Neon PostgreSQL. Database credentials 
 
 ## Status
 
-- Phases 0–9: done.
-- Next: Phase 10 segmentation and CLV.
+- Phases 0-10: done.
+- Next: Phase 11 forecasting.

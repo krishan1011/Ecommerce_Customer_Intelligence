@@ -126,7 +126,7 @@ stages:
       - data/processed/features/latest_customer_features.parquet
       - models/churn_pipeline.joblib
     outs:
-      - data/processed/scores/customer_scores.parquet
+      - data/processed/scores/customer_churn_scores.parquet
     metrics:
       - metrics/churn_scoring.json:
           cache: false
@@ -149,6 +149,75 @@ stages:
       - metrics/power_analysis.json:
           cache: false
       - metrics/uplift_simulated.json:
+          cache: false
+
+  segmentation:
+    cmd: python -m src.segmentation run
+    deps:
+      - src/segmentation.py
+      - src/segmentation_model.py
+      - src/config.py
+      - src/tracking.py
+      - src/validation.py
+      - params.yaml
+      - data/processed/features/latest_customer_features.parquet
+      - data/processed/features/customer_features_val.parquet
+      - data/processed/features/customer_features_test.parquet
+    params:
+      - common.random_state
+      - common.analysis_end
+      - segmentation
+      - features.horizon_days
+    outs:
+      - models/segmentation.joblib
+      - data/processed/scores/customer_segments.parquet
+    metrics:
+      - metrics/segments.json:
+          cache: false
+
+  clv:
+    cmd: python -m src.clv run
+    deps:
+      - src/clv.py
+      - src/churn.py
+      - src/metrics_churn.py
+      - src/config.py
+      - src/validation.py
+      - params.yaml
+      - models/churn_pipeline.joblib
+      - data/processed/customer_orders.parquet
+      - data/processed/features/customer_features_val.parquet
+      - data/processed/features/customer_features_test.parquet
+      - data/processed/features/latest_customer_features.parquet
+    params:
+      - clv
+      - features.horizon_days
+    outs:
+      - data/processed/scores/clv_predictions.parquet
+    metrics:
+      - metrics/clv.json:
+          cache: false
+
+  customer_scores:
+    cmd: python -m src.scores build
+    deps:
+      - src/scores.py
+      - src/actions.py
+      - src/validation.py
+      - params.yaml
+      - data/processed/features/latest_customer_features.parquet
+      - data/processed/features/customer_features_train.parquet
+      - data/processed/scores/customer_churn_scores.parquet
+      - data/processed/scores/customer_segments.parquet
+      - data/processed/scores/clv_predictions.parquet
+    params:
+      - churn.economics
+    outs:
+      - data/processed/scores/customer_scores.parquet
+    metrics:
+      - metrics/customer_scores.json:
+          cache: false
+      - metrics/action_matrix.json:
           cache: false
 
 # Later phases:

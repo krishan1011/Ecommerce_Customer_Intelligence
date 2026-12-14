@@ -1,0 +1,97 @@
+{
+  "snapshot": "2018-09-01",
+  "customers": 93104,
+  "segments": {
+    "Home And Furniture value-conscious customers": 43703,
+    "Value-conscious customers": 24387,
+    "Dormant low-engagement buyers": 14406,
+    "Home And Furniture delivery recovery candidates": 7164,
+    "High-value repeaters": 2780,
+    "Delivery recovery candidates": 599,
+    "Growing repeat customers": 65
+  },
+  "value_tiers": {
+    "high": 31035,
+    "low": 31035,
+    "mid": 31034
+  },
+  "actions": {
+    "high_low": 23152,
+    "high_mid": 16329,
+    "medium_high": 11419,
+    "low_high": 11187,
+    "medium_mid": 9934,
+    "high_high": 8429,
+    "medium_low": 5589,
+    "low_mid": 4771,
+    "low_low": 2294
+  },
+  "service_recovery_customers": 15425,
+  "average_train_item_revenue_brl": 138.4469860694948,
+  "action_matrix": [
+    {
+      "action_segment": "high_high",
+      "action": "Check service issues first; offer only if expected profit is positive.",
+      "customers": 8429,
+      "share": 0.09053316721086098,
+      "expected_profit_brl": -16529.51873256926
+    },
+    {
+      "action_segment": "high_low",
+      "action": "Do not spend a high-cost offer; keep an opt-in reminder available.",
+      "customers": 23152,
+      "share": 0.2486681560405568,
+      "expected_profit_brl": -45522.98534609554
+    },
+    {
+      "action_segment": "high_mid",
+      "action": "Consider a low-cost offer after checking contact eligibility.",
+      "customers": 16329,
+      "share": 0.17538451623990375,
+      "expected_profit_brl": -32055.901059698386
+    },
+    {
+      "action_segment": "low_high",
+      "action": "Use relevant recommendations; offer only if expected profit is positive.",
+      "customers": 11187,
+      "share": 0.12015595463137996,
+      "expected_profit_brl": -21370.4660132549
+    },
+    {
+      "action_segment": "low_low",
+      "action": "No proactive contact; keep routine service available.",
+      "customers": 2294,
+      "share": 0.024639113249699262,
+      "expected_profit_brl": -4384.030818644502
+    },
+    {
+      "action_segment": "low_mid",
+      "action": "Use low-cost product discovery after a new purchase signal.",
+      "customers": 4771,
+      "share": 0.051243770407286476,
+      "expected_profit_brl": -9159.978853470027
+    },
+    {
+      "action_segment": "medium_high",
+      "action": "Check service issues first; offer only if expected profit is positive.",
+      "customers": 11419,
+      "share": 0.12264779171678983,
+      "expected_profit_brl": -22205.010651693126
+    },
+    {
+      "action_segment": "medium_low",
+      "action": "Use an inexpensive reminder only when contact is permitted.",
+      "customers": 5589,
+      "share": 0.060029644268774704,
+      "expected_profit_brl": -10878.09717870714
+    },
+    {
+      "action_segment": "medium_mid",
+      "action": "Test a modest offer only when expected profit is positive.",
+      "customers": 9934,
+      "share": 0.10669788623474824,
+      "expected_profit_brl": -19328.175763868523
+    }
+  ],
+  "scores_path": "C:\\Users\\KRISHAN\\Desktop\\Fun\\Projects\\Ecommerce_Customer_Intelligence\\data\\processed\\scores\\customer_scores.parquet"
+}

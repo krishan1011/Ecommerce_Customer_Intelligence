@@ -385,18 +385,18 @@ stages:
       size: 2351
     - path: src/churn.py
       hash: md5
-      md5: 6d2a3499dbe55163f3812777d7ffb01b
-      size: 34550
+      md5: cf5ec85d1e01a47be27be4188474fb03
+      size: 34562
     - path: src/scoring.py
       hash: md5
-      md5: 9814b5ad86f546ead1f75d076ccdc6c3
-      size: 958
+      md5: 39b1fbb4e8b06d28e3f81f95927a13c1
+      size: 978
     - path: src/validation.py
       hash: md5
-      md5: 3ec0d942b08ff5390a303d47666d49c1
-      size: 23233
+      md5: 95fd60e324e8a2e9aa21d0e11b5cd648
+      size: 25332
     outs:
-    - path: data/processed/scores/customer_scores.parquet
+    - path: data/processed/scores/customer_churn_scores.parquet
       hash: md5
       md5: 45e9206a4eaa70d849720290ca981d78
       size: 4907697
@@ -470,3 +470,226 @@ stages:
       hash: md5
       md5: 34ad1928a84ae623d5a370fb484ea203
       size: 570947
+  segmentation:
+    cmd: python -m src.segmentation run
+    deps:
+    - path: data/processed/features/customer_features_test.parquet
+      hash: md5
+      md5: 4df91382d7b51866aae9d46b1b2ba0f1
+      size: 6917217
+    - path: data/processed/features/customer_features_val.parquet
+      hash: md5
+      md5: b747c4e738a8c9f5014f76855c90f5ce
+      size: 4309947
+    - path: data/processed/features/latest_customer_features.parquet
+      hash: md5
+      md5: 1560f6352ee557039ac6d5c8ea6aa828
+      size: 9377808
+    - path: params.yaml
+      hash: md5
+      md5: 34567018f0dcbea48a7f71485a326dc1
+      size: 2685
+    - path: src/config.py
+      hash: md5
+      md5: 54d33222035d2db0fe9e7b8147e84a45
+      size: 1265
+    - path: src/segmentation.py
+      hash: md5
+      md5: c4f1f65470eb13b85ddea1e0032169ef
+      size: 31888
+    - path: src/segmentation_model.py
+      hash: md5
+      md5: e518a52c60a62f71a19a441dd4de0183
+      size: 710
+    - path: src/tracking.py
+      hash: md5
+      md5: 4355d03df93a6c57d1992c39da60809e
+      size: 6852
+    - path: src/validation.py
+      hash: md5
+      md5: 95fd60e324e8a2e9aa21d0e11b5cd648
+      size: 25332
+    params:
+      params.yaml:
+        common.analysis_end: '2018-08-31'
+        common.random_state: 42
+        features.horizon_days: 90
+        segmentation:
+          sample_size: 20000
+          k_range:
+          - 3
+          - 4
+          - 5
+          - 6
+          - 7
+          - 8
+          silhouette_sample_size: 10000
+          min_stability_ari: 0.8
+          stability_seed_repeats: 5
+          stability_bootstrap_repeats: 5
+          stability_bootstrap_fraction: 0.8
+          stability_n_init: 5
+          final_n_init: 20
+          category_stability_min_gain: 0.005
+          fallback_stability_tolerance: 0.02
+          gmm_max_components: 8
+          gmm_n_init: 2
+          gmm_max_iter: 100
+          gmm_min_bic_improvement: 10.0
+          gmm_min_stability_gain: 0.05
+          outcome_horizon_days: 90
+    outs:
+    - path: data/processed/scores/customer_segments.parquet
+      hash: md5
+      md5: 7c9b052224b80b156dc9a35a140d328d
+      size: 2966757
+    - path: metrics/segments.json
+      hash: md5
+      md5: 5ae55575d6d333c8072baecd615ec49b
+      size: 19757
+    - path: models/segmentation.joblib
+      hash: md5
+      md5: cb786ef531244ab300de6f94ceb11324
+      size: 88683
+  clv:
+    cmd: python -m src.clv run
+    deps:
+    - path: data/processed/customer_orders.parquet
+      hash: md5
+      md5: b95d8ccb6523af2f8825cf6a8a4c5a94
+      size: 7927755
+    - path: data/processed/features/customer_features_test.parquet
+      hash: md5
+      md5: 4df91382d7b51866aae9d46b1b2ba0f1
+      size: 6917217
+    - path: data/processed/features/customer_features_val.parquet
+      hash: md5
+      md5: b747c4e738a8c9f5014f76855c90f5ce
+      size: 4309947
+    - path: data/processed/features/latest_customer_features.parquet
+      hash: md5
+      md5: 1560f6352ee557039ac6d5c8ea6aa828
+      size: 9377808
+    - path: models/churn_pipeline.joblib
+      hash: md5
+      md5: b8a5740fc847db78210525fa1996783b
+      size: 14547
+    - path: params.yaml
+      hash: md5
+      md5: 34567018f0dcbea48a7f71485a326dc1
+      size: 2685
+    - path: src/churn.py
+      hash: md5
+      md5: cf5ec85d1e01a47be27be4188474fb03
+      size: 34562
+    - path: src/clv.py
+      hash: md5
+      md5: 9a6fd16d1580746e46cf0d7fc8eb9688
+      size: 24307
+    - path: src/config.py
+      hash: md5
+      md5: 54d33222035d2db0fe9e7b8147e84a45
+      size: 1265
+    - path: src/metrics_churn.py
+      hash: md5
+      md5: 299aaa54b228d1e0bbe75397d2076636
+      size: 4918
+    - path: src/validation.py
+      hash: md5
+      md5: 95fd60e324e8a2e9aa21d0e11b5cd648
+      size: 25332
+    params:
+      params.yaml:
+        clv:
+          evaluation_horizon_days: 90
+          penalizer_grid:
+          - 0.0
+          - 0.01
+          - 0.1
+          - 1.0
+          gamma_gamma_penalizer_coef: 0.01
+          margin_rate: 0.2
+          monthly_discount_rate: 0.01
+          horizon_months: 12
+          bootstrap_repeats: 500
+          bootstrap_seed: 2026
+        features.horizon_days: 90
+    outs:
+    - path: data/processed/scores/clv_predictions.parquet
+      hash: md5
+      md5: 3f3d7e9a7c7415fa7fd946889210a43b
+      size: 5807050
+    - path: metrics/clv.json
+      hash: md5
+      md5: ceb6fbfc8623c32df45a9ce7bee33e4c
+      size: 9103
+  customer_scores:
+    cmd: python -m src.scores build
+    deps:
+    - path: data/processed/features/customer_features_train.parquet
+      hash: md5
+      md5: 8136956d90a739928d6b8e47cbc30b6f
+      size: 2626625
+    - path: data/processed/features/latest_customer_features.parquet
+      hash: md5
+      md5: 1560f6352ee557039ac6d5c8ea6aa828
+      size: 9377808
+    - path: data/processed/scores/clv_predictions.parquet
+      hash: md5
+      md5: 3f3d7e9a7c7415fa7fd946889210a43b
+      size: 5807050
+    - path: data/processed/scores/customer_churn_scores.parquet
+      hash: md5
+      md5: 45e9206a4eaa70d849720290ca981d78
+      size: 4907697
+    - path: data/processed/scores/customer_segments.parquet
+      hash: md5
+      md5: 7c9b052224b80b156dc9a35a140d328d
+      size: 2966757
+    - path: params.yaml
+      hash: md5
+      md5: 34567018f0dcbea48a7f71485a326dc1
+      size: 2685
+    - path: src/actions.py
+      hash: md5
+      md5: 1d8125c7f0194d5b0a9e619db8b7acd7
+      size: 2351
+    - path: src/scores.py
+      hash: md5
+      md5: db8617ab97cd342a88395bd6ac28d66b
+      size: 3620
+    - path: src/validation.py
+      hash: md5
+      md5: 95fd60e324e8a2e9aa21d0e11b5cd648
+      size: 25332
+    params:
+      params.yaml:
+        churn.economics:
+          margin_rate: 0.2
+          contact_cost_brl: 2.0
+          persuadable_share: 0.3
+          avg_order_value_source: train
+          sensitivity_contact_costs_brl:
+          - 0.5
+          - 1.0
+          - 2.0
+          - 4.0
+          - 8.0
+          sensitivity_persuadable_shares:
+          - 0.1
+          - 0.2
+          - 0.3
+          - 0.5
+    outs:
+    - path: data/processed/scores/customer_scores.parquet
+      hash: md5
+      md5: 84d583f2c55a295d03e0bd200a273858
+      size: 7892651
+    - path: metrics/action_matrix.json
+      hash: md5
+      md5: e5da537e1c358a8f7df6cdd7975a2e3d
+      size: 2000
+    - path: metrics/customer_scores.json
+      hash: md5
+      md5: c6970a0562b20b5026bf141bd59c9f8b
+      size: 3239

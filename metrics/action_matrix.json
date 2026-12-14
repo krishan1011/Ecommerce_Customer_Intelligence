@@ -1,0 +1,65 @@
+[
+  {
+    "action_segment":"high_high",
+    "action":"Check service issues first; offer only if expected profit is positive.",
+    "customers":8429,
+    "share":0.0905331672,
+    "expected_profit_brl":-16529.5187325693
+  },
+  {
+    "action_segment":"high_low",
+    "action":"Do not spend a high-cost offer; keep an opt-in reminder available.",
+    "customers":23152,
+    "share":0.248668156,
+    "expected_profit_brl":-45522.9853460955
+  },
+  {
+    "action_segment":"high_mid",
+    "action":"Consider a low-cost offer after checking contact eligibility.",
+    "customers":16329,
+    "share":0.1753845162,
+    "expected_profit_brl":-32055.9010596984
+  },
+  {
+    "action_segment":"low_high",
+    "action":"Use relevant recommendations; offer only if expected profit is positive.",
+    "customers":11187,
+    "share":0.1201559546,
+    "expected_profit_brl":-21370.4660132549
+  },
+  {
+    "action_segment":"low_low",
+    "action":"No proactive contact; keep routine service available.",
+    "customers":2294,
+    "share":0.0246391132,
+    "expected_profit_brl":-4384.0308186445
+  },
+  {
+    "action_segment":"low_mid",
+    "action":"Use low-cost product discovery after a new purchase signal.",
+    "customers":4771,
+    "share":0.0512437704,
+    "expected_profit_brl":-9159.97885347
+  },
+  {
+    "action_segment":"medium_high",
+    "action":"Check service issues first; offer only if expected profit is positive.",
+    "customers":11419,
+    "share":0.1226477917,
+    "expected_profit_brl":-22205.0106516931
+  },
+  {
+    "action_segment":"medium_low",
+    "action":"Use an inexpensive reminder only when contact is permitted.",
+    "customers":5589,
+    "share":0.0600296443,
+    "expected_profit_brl":-10878.0971787071
+  },
+  {
+    "action_segment":"medium_mid",
+    "action":"Test a modest offer only when expected profit is positive.",
+    "customers":9934,
+    "share":0.1066978862,
+    "expected_profit_brl":-19328.1757638685
+  }
+]
