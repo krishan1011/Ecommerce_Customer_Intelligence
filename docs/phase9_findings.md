@@ -64,7 +64,11 @@ These are validation-only comparisons; no additional test evaluation was run.
 
 Top-decile H=90/H=120 membership Jaccard is 0.681. The ranking is broadly similar but individual top-decile membership is not stable enough to treat the two horizons as interchangeable.
 
-Validation permutation importance uses 5,000 rows and two shuffles. Average days between orders had the largest PR-AUC drop (0.00290), followed by order frequency (0.00211). Category mix (0.00131) and purchase month (0.00120) also helped ranking. Last-order lateness (0.00093), freight share (0.00082), and average review score (0.00044) added smaller signals. These are model reliance measurements, not causal effects. SHAP summary and three validation example plots are saved as `docs/figures/churn_shap_summary.png` and `churn_shap_customer_1.png` through `churn_shap_customer_3.png`; permutation importance is `docs/figures/churn_permutation_importance.png`.
+Validation permutation importance uses 5,000 rows and two shuffles. `avg_days_between_orders` had the largest PR-AUC drop (0.00290), but it is missing for about 97% of customers. Its importance mostly reflects whether a customer has any prior repeat purchase, not the effect of having longer gaps between orders. Order frequency (0.00211), category mix (0.00131), and purchase month (0.00120) also helped ranking. Last-order lateness (0.00093), freight share (0.00082), and average review score (0.00044) added smaller signals. These are model reliance measurements, not causal effects. SHAP summary and three validation example plots are saved as `docs/figures/churn_shap_summary.png` and `churn_shap_customer_1.png` through `churn_shap_customer_3.png`; permutation importance is `docs/figures/churn_permutation_importance.png`.
+
+## Economic interpretation
+
+The validation-optimal threshold is 1.0, so the policy contacts nobody under the current assumptions. At a 1% purchase probability, expected gross value per contact is approximately `p × persuadable_share × margin_rate × AOV = 0.01 × 0.30 × 0.20 × BRL 84.99 = BRL 0.051`, below the BRL 2.00 contact cost. The break-even contact cost at that probability is about BRL 0.05; equivalently, at BRL 2 contact cost the break-even purchase probability is about 39.2%. Downstream consumers such as APIs and dashboards should use rank-based risk bands and the top-10% policy for prioritization rather than treating the no-contact threshold as a useful ranking cutoff.
 
 ## Scoring snapshot and action matrix
 

@@ -33,7 +33,11 @@ The validation threshold is 1.0 (stored as the largest representable value below
 
 ## Interpretation
 
-Validation-only permutation importance and SHAP figures are in `docs/figures/churn_permutation_importance.png`, `churn_shap_summary.png`, and `churn_shap_customer_1.png` through `churn_shap_customer_3.png`. Permutation importance measures ranking reliance, not causal impact. Average days between orders had the largest PR-AUC drop when shuffled (0.00290), followed by order frequency (0.00211). Product category mix and last-purchase month contributed smaller ranking gains (0.00131 and 0.00120). Delivery lateness and freight share also contributed (0.00093 and 0.00082). The individual SHAP plots explain three validation examples only.
+Validation-only permutation importance and SHAP figures are in `docs/figures/churn_permutation_importance.png`, `churn_shap_summary.png`, and `churn_shap_customer_1.png` through `churn_shap_customer_3.png`. Permutation importance measures ranking reliance, not causal impact. `avg_days_between_orders` had the largest PR-AUC drop when shuffled (0.00290), but it is missing for about 97% of customers. Its importance mostly reflects whether a customer has any prior repeat purchase, not the effect of having longer gaps between orders. Order frequency (0.00211), product category mix (0.00131), and last-purchase month (0.00120) contributed ranking signal. Delivery lateness and freight share also contributed (0.00093 and 0.00082). The individual SHAP plots explain three validation examples only.
+
+## Economic interpretation
+
+The validation-optimal threshold is 1.0, which means no contact under the current assumptions. At a 1% purchase probability, expected gross value per contact is about `p × persuadable_share × margin_rate × AOV = 0.01 × 0.30 × 0.20 × BRL 84.99 = BRL 0.051`, compared with the BRL 2.00 contact cost. The break-even contact cost at a 1% purchase probability is about BRL 0.05; with a BRL 2.00 contact cost, the break-even purchase probability is about 39.2%. Downstream consumers such as APIs and dashboards should use rank-based risk bands and the top-10% policy for prioritization rather than using the no-contact threshold as a ranking cutoff.
 
 ## Limitations and monitoring
 
