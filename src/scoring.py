@@ -10,7 +10,9 @@ from .config import ROOT
 
 def main():
     score()
-    scores = pd.read_parquet(ROOT / "data" / "processed" / "scores" / "customer_scores.parquet")
+    scores = pd.read_parquet(
+        ROOT / "data" / "processed" / "scores" / "customer_churn_scores.parquet"
+    )
     metrics = {
         "customers_scored": int(len(scores)),
         "snapshot": pd.to_datetime(scores["snapshot"]).min().date().isoformat(),

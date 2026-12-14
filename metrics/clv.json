@@ -1,0 +1,307 @@
+{
+  "penalizer_grid_validation": [
+    {
+      "penalizer": 1.0,
+      "mae_repeat_orders_90d": 0.01037751291814634,
+      "mean_predicted": 0.002987725925662386,
+      "mean_actual": 0.007702182284980745
+    },
+    {
+      "penalizer": 0.0,
+      "mae_repeat_orders_90d": 0.010472032073847493,
+      "mean_predicted": 0.0029175309859405672,
+      "mean_actual": 0.007702182284980745
+    },
+    {
+      "penalizer": 0.1,
+      "mae_repeat_orders_90d": 0.010542269245191867,
+      "mean_predicted": 0.003161989965824026,
+      "mean_actual": 0.007702182284980745
+    },
+    {
+      "penalizer": 0.01,
+      "mae_repeat_orders_90d": 0.010692904874692996,
+      "mean_predicted": 0.003321439160114152,
+      "mean_actual": 0.007702182284980745
+    }
+  ],
+  "selected_penalizer": 1.0,
+  "validation": {
+    "customers": 42066,
+    "actual_orders": 324,
+    "predicted_orders": 125.68167878891393,
+    "aggregate_relative_error": -0.6120935839848336,
+    "mae": 0.01037751291814634,
+    "baseline_mae": 0.015293407443904856,
+    "baseline_mean_repeat_purchases_per_customer_from_validation": 0.007702182284980745,
+    "baseline_predicted_orders": 324.0,
+    "bgnbd_mean_predicted_orders_per_customer": 0.002987725925662386,
+    "by_prior_repeat_bucket": [
+      {
+        "prior_repeat_bucket": "0",
+        "customers": 40897,
+        "actual_repeat_orders": 278,
+        "predicted_repeat_orders": 101.03200405763775,
+        "mean_predicted": 0.0024704013511415933,
+        "mean_actual": 0.006797564613541336,
+        "baseline_mean_actual": 0.007702182284980745
+      },
+      {
+        "prior_repeat_bucket": "1",
+        "customers": 1076,
+        "actual_repeat_orders": 29,
+        "predicted_repeat_orders": 3.6286497466151153,
+        "mean_predicted": 0.0033723510656274306,
+        "mean_actual": 0.02695167286245353,
+        "baseline_mean_actual": 0.007702182284980745
+      },
+      {
+        "prior_repeat_bucket": "2+",
+        "customers": 93,
+        "actual_repeat_orders": 17,
+        "predicted_repeat_orders": 21.021024984661068,
+        "mean_predicted": 0.22603252671678567,
+        "mean_actual": 0.1827956989247312,
+        "baseline_mean_actual": 0.007702182284980745
+      }
+    ],
+    "by_predicted_decile": [
+      {
+        "decile": 1,
+        "customers": 4206,
+        "predicted_orders": 2.8845932107513623,
+        "actual_orders": 32
+      },
+      {
+        "decile": 2,
+        "customers": 4207,
+        "predicted_orders": 3.890988824289564,
+        "actual_orders": 25
+      },
+      {
+        "decile": 3,
+        "customers": 4206,
+        "predicted_orders": 4.562907133862408,
+        "actual_orders": 25
+      },
+      {
+        "decile": 4,
+        "customers": 4207,
+        "predicted_orders": 5.4484347087945455,
+        "actual_orders": 32
+      },
+      {
+        "decile": 5,
+        "customers": 4207,
+        "predicted_orders": 6.516544356844265,
+        "actual_orders": 35
+      },
+      {
+        "decile": 6,
+        "customers": 4206,
+        "predicted_orders": 8.030462969686756,
+        "actual_orders": 33
+      },
+      {
+        "decile": 7,
+        "customers": 4207,
+        "predicted_orders": 10.363305232595412,
+        "actual_orders": 23
+      },
+      {
+        "decile": 8,
+        "customers": 4206,
+        "predicted_orders": 14.340904801134783,
+        "actual_orders": 25
+      },
+      {
+        "decile": 9,
+        "customers": 4207,
+        "predicted_orders": 17.84692181599268,
+        "actual_orders": 36
+      },
+      {
+        "decile": 10,
+        "customers": 4207,
+        "predicted_orders": 51.79661573496214,
+        "actual_orders": 58
+      }
+    ],
+    "ranking_comparison": {
+      "expected_purchases_90d": {
+        "pr_auc": 0.023896874117790366,
+        "lift_at_10": 1.6170079570353042
+      },
+      "phase9_repeat_prob": {
+        "pr_auc": 0.020712061211722504,
+        "lift_at_10": 2.2110108800278647
+      },
+      "paired_difference_expected_minus_churn": {
+        "pr_auc": {
+          "low": -0.008597026583392769,
+          "high": 0.01871788550176687,
+          "n": 500
+        },
+        "lift_at_10": {
+          "low": -0.9999049203708107,
+          "high": -0.10044003506553645,
+          "n": 500
+        }
+      }
+    }
+  },
+  "test": {
+    "customers": 68397,
+    "actual_orders": 446,
+    "predicted_orders": 175.947918420448,
+    "aggregate_relative_error": -0.6054979407613273,
+    "mae": 0.008949521852972937,
+    "baseline_mae": 0.01412676722772131,
+    "baseline_mean_repeat_purchases_per_customer_from_validation": 0.007702182284980745,
+    "baseline_predicted_orders": 526.806161745828,
+    "bgnbd_mean_predicted_orders_per_customer": 0.0025724508153931896,
+    "by_prior_repeat_bucket": [
+      {
+        "prior_repeat_bucket": "0",
+        "customers": 66397,
+        "actual_repeat_orders": 395,
+        "predicted_repeat_orders": 142.42047538682334,
+        "mean_predicted": 0.00214498358942156,
+        "mean_actual": 0.005949063963733302,
+        "baseline_mean_actual": 0.007702182284980745
+      },
+      {
+        "prior_repeat_bucket": "1",
+        "customers": 1837,
+        "actual_repeat_orders": 32,
+        "predicted_repeat_orders": 5.539406817422984,
+        "mean_predicted": 0.0030154637002846947,
+        "mean_actual": 0.017419706042460535,
+        "baseline_mean_actual": 0.007702182284980745
+      },
+      {
+        "prior_repeat_bucket": "2+",
+        "customers": 163,
+        "actual_repeat_orders": 19,
+        "predicted_repeat_orders": 27.98803621620165,
+        "mean_predicted": 0.17170574365767882,
+        "mean_actual": 0.1165644171779141,
+        "baseline_mean_actual": 0.007702182284980745
+      }
+    ],
+    "by_predicted_decile": [
+      {
+        "decile": 1,
+        "customers": 6839,
+        "predicted_orders": 3.7277323789384504,
+        "actual_orders": 28
+      },
+      {
+        "decile": 2,
+        "customers": 6840,
+        "predicted_orders": 5.08756917953059,
+        "actual_orders": 30
+      },
+      {
+        "decile": 3,
+        "customers": 6840,
+        "predicted_orders": 6.113340844618012,
+        "actual_orders": 36
+      },
+      {
+        "decile": 4,
+        "customers": 6839,
+        "predicted_orders": 7.389139536652777,
+        "actual_orders": 48
+      },
+      {
+        "decile": 5,
+        "customers": 6840,
+        "predicted_orders": 9.115712464466299,
+        "actual_orders": 38
+      },
+      {
+        "decile": 6,
+        "customers": 6840,
+        "predicted_orders": 10.545189211818526,
+        "actual_orders": 25
+      },
+      {
+        "decile": 7,
+        "customers": 6839,
+        "predicted_orders": 13.351057793326268,
+        "actual_orders": 43
+      },
+      {
+        "decile": 8,
+        "customers": 6840,
+        "predicted_orders": 17.32311335939885,
+        "actual_orders": 44
+      },
+      {
+        "decile": 9,
+        "customers": 6840,
+        "predicted_orders": 24.496835417575575,
+        "actual_orders": 53
+      },
+      {
+        "decile": 10,
+        "customers": 6840,
+        "predicted_orders": 78.79822823412263,
+        "actual_orders": 101
+      }
+    ],
+    "ranking_comparison": {
+      "expected_purchases_90d": {
+        "pr_auc": 0.018241311441828206,
+        "lift_at_10": 2.224726775956284
+      },
+      "phase9_repeat_prob": {
+        "pr_auc": 0.012323074908538428,
+        "lift_at_10": 2.0607995398331895
+      },
+      "paired_difference_expected_minus_churn": {
+        "pr_auc": {
+          "low": -2.2309162328959688e-05,
+          "high": 0.01452753859006247,
+          "n": 500
+        },
+        "lift_at_10": {
+          "low": -0.31103012414838865,
+          "high": 0.5832427902457584,
+          "n": 500
+        }
+      }
+    }
+  },
+  "scoring": {
+    "snapshot": "2018-09-01",
+    "penalizer": 1.0,
+    "gamma_gamma_frequency_monetary_correlation": 0.004378683359486662,
+    "gamma_gamma_or_fallback": "Gamma-Gamma conditional expected average profit",
+    "shrinkage": {
+      "global_repeat_mean": 123.02493894165536,
+      "tau2_between": 18364.215206392477,
+      "sigma2_within": 863.2012500000002
+    },
+    "customers": 93104,
+    "margin_rate": 0.2,
+    "monthly_discount_rate": 0.01,
+    "horizon_months": 12,
+    "bgnbd_parameters": {
+      "r": 0.003101436667973624,
+      "alpha": 0.00033546262790251185,
+      "a": 1.010050167084168,
+      "b": 0.029786140952841236
+    },
+    "gamma_gamma_parameters": {
+      "p": 4.003938572287278,
+      "q": 0.5434267174421867,
+      "v": 3.7024201274408504
+    },
+    "top_decile_clv_share": 0.42054875868644237,
+    "clv_total_brl": 10765.055958991059
+  },
+  "score_path": "C:\\Users\\KRISHAN\\Desktop\\Fun\\Projects\\Ecommerce_Customer_Intelligence\\data\\processed\\scores\\clv_predictions.parquet",
+  "mlflow_run_id": "31aec5efdcbd4c61aca41590396a2d93"
+}

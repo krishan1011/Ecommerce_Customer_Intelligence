@@ -861,10 +861,10 @@ def score():
     from .actions import assign_actions
 
     scores = assign_actions(frame, scores)
-    output = DATA_PROCESSED / "scores" / "customer_scores.parquet"
+    output = DATA_PROCESSED / "scores" / "customer_churn_scores.parquet"
     output.parent.mkdir(parents=True, exist_ok=True)
     scores.to_parquet(output, index=False)
-    validate_table(scores, "customer_scores")
+    validate_table(scores, "customer_churn_scores")
     print(f"Wrote {len(scores):,} rows to {output}")
 
 

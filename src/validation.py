@@ -326,7 +326,7 @@ def get_feature_schemas() -> dict[str, pa.DataFrameSchema]:
             strict=False,
             name="customer_features",
         ),
-        "customer_scores": pa.DataFrameSchema(
+        "customer_churn_scores": pa.DataFrameSchema(
             {
                 "customer_unique_id": _string(),
                 "repeat_prob": _float(checks=pa.Check.in_range(0, 1)),
@@ -339,7 +339,54 @@ def get_feature_schemas() -> dict[str, pa.DataFrameSchema]:
             },
             checks=[_grain_check(["customer_unique_id"])],
             strict=False,
+            name="customer_churn_scores",
+        ),
+        "customer_scores": pa.DataFrameSchema(
+            {
+                "customer_unique_id": _string(),
+                "repeat_prob": _float(checks=pa.Check.in_range(0, 1)),
+                "churn_prob": _float(checks=pa.Check.in_range(0, 1)),
+                "segment_id": _integer(checks=nonnegative),
+                "segment_name": _string(),
+                "p_alive": _float(checks=pa.Check.in_range(0, 1)),
+                "expected_purchases_90d": _float(checks=nonnegative),
+                "clv_12m": _float(checks=nonnegative),
+                "clv_decile": _integer(checks=pa.Check.in_range(1, 10)),
+                "risk_band": _string(),
+                "value_tier": _string(),
+                "action_segment": _string(),
+                "service_recovery_flag": _boolean(),
+                "snapshot": _timestamp(),
+            },
+            checks=[_grain_check(["customer_unique_id"])],
+            strict=False,
             name="customer_scores",
+        ),
+        "customer_segments": pa.DataFrameSchema(
+            {
+                "customer_unique_id": _string(),
+                "segment_id": _integer(checks=nonnegative),
+                "segment_name": _string(),
+                "snapshot": _timestamp(),
+            },
+            checks=[_grain_check(["customer_unique_id"])],
+            strict=True,
+            name="customer_segments",
+        ),
+        "clv_predictions": pa.DataFrameSchema(
+            {
+                "customer_unique_id": _string(),
+                "p_alive": _float(checks=pa.Check.in_range(0, 1)),
+                "expected_purchases_90d": _float(checks=nonnegative),
+                "expected_purchases_12m": _float(checks=nonnegative),
+                "expected_value": _float(checks=nonnegative),
+                "clv_12m": _float(checks=nonnegative),
+                "clv_decile": _integer(checks=pa.Check.in_range(1, 10)),
+                "snapshot": _timestamp(),
+            },
+            checks=[_grain_check(["customer_unique_id"])],
+            strict=True,
+            name="clv_predictions",
         ),
         "product_features": pa.DataFrameSchema(
             {

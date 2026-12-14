@@ -10,7 +10,7 @@ lightgbm>=4.3
 xgboost>=2.0
 statsmodels>=0.14
 # prophet>=1.1   # optional, enable in Phase 11 if needed
-lifetimes>=0.11.3   # alternative: pymc-marketing
+lifetimes==0.11.3
 implicit>=0.7
 nltk>=3.8
 spacy>=3.7
