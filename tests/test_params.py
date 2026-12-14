@@ -51,6 +51,16 @@ def test_phase_parameters_exist_with_expected_types():
     assert clv["monthly_discount_rate"] == 0.01
     assert clv["margin_rate"] == PARAMS["churn"]["economics"]["margin_rate"]
 
+    forecasting = PARAMS["forecasting"]
+    assert forecasting["targets"] == ["delivered_orders", "merchandise_revenue"]
+    assert forecasting["forecast_horizons"] == [7, 14, 28]
+    assert forecasting["primary_horizon"] == 28
+    assert forecasting["seasonal_period"] == 7
+    assert forecasting["minimum_training_days"] >= 180
+    assert len(forecasting["rolling_origins"]) >= 4
+    assert forecasting["final_holdout_days"] == 28
+    assert forecasting["bootstrap_n"] > 0
+
 
 def test_extraction_tuning_parameters_have_expected_types():
     extraction = PARAMS["extraction"]

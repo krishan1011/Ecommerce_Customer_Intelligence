@@ -220,6 +220,31 @@ stages:
       - metrics/action_matrix.json:
           cache: false
 
+  forecasting:
+    cmd: python -m src.forecasting run
+    deps:
+      - src/forecasting.py
+      - src/metrics_forecast.py
+      - src/config.py
+      - src/tracking.py
+      - params.yaml
+      - docs/forecast_design.md
+      - data/processed/clean/orders_clean.parquet
+      - data/processed/customer_orders.parquet
+    params:
+      - common.analysis_start
+      - common.analysis_end
+      - common.valid_statuses
+      - common.random_state
+      - forecasting
+    outs:
+      - data/processed/forecasting
+      - models/forecast_orders.joblib
+      - models/forecast_revenue.joblib
+    metrics:
+      - metrics/forecast.json:
+          cache: false
+
 # Later phases:
 # train_churn:
 #   cmd: python -m src.churn train

@@ -693,3 +693,102 @@ stages:
       hash: md5
       md5: c6970a0562b20b5026bf141bd59c9f8b
       size: 3239
+  forecasting:
+    cmd: python -m src.forecasting run
+    deps:
+    - path: data/processed/clean/orders_clean.parquet
+      hash: md5
+      md5: e55c06d4a29ad5848f24940b72dedece
+      size: 15408771
+    - path: data/processed/customer_orders.parquet
+      hash: md5
+      md5: b95d8ccb6523af2f8825cf6a8a4c5a94
+      size: 7927755
+    - path: docs/forecast_design.md
+      hash: md5
+      md5: 060cc3c32bd7971d80b94bee25189406
+      size: 4085
+    - path: params.yaml
+      hash: md5
+      md5: 09cd660814175d595bac2dfc7b85568e
+      size: 3342
+    - path: src/config.py
+      hash: md5
+      md5: 54d33222035d2db0fe9e7b8147e84a45
+      size: 1265
+    - path: src/forecasting.py
+      hash: md5
+      md5: 99ac5664fa6c2c897f9e80fd9e2085d7
+      size: 54887
+    - path: src/metrics_forecast.py
+      hash: md5
+      md5: 5df381ca66cb26b385719e2bc815cff3
+      size: 1797
+    - path: src/tracking.py
+      hash: md5
+      md5: 4355d03df93a6c57d1992c39da60809e
+      size: 6852
+    params:
+      params.yaml:
+        common.analysis_end: '2018-08-31'
+        common.analysis_start: '2017-01-01'
+        common.random_state: 42
+        common.valid_statuses:
+        - delivered
+        forecasting:
+          targets:
+          - delivered_orders
+          - merchandise_revenue
+          forecast_horizons:
+          - 7
+          - 14
+          - 28
+          primary_horizon: 28
+          seasonal_period: 7
+          minimum_training_days: 180
+          validation_folds: 4
+          backtest_step_days: 28
+          final_holdout_days: 28
+          bootstrap_n: 1000
+          prediction_interval_levels:
+          - 0.8
+          - 0.95
+          moving_average_window: 28
+          sarima_grid:
+          - - 1
+            - 0
+            - 0
+          - - 1
+            - 1
+            - 0
+          tree_max_depth: 2
+          tree_learning_rate: 0.05
+          tree_max_iter: 100
+          tree_min_samples_leaf: 20
+          nonnegative_method: clip_at_zero
+          week_ending: Sunday
+          rolling_origins:
+          - '2018-04-11'
+          - '2018-05-09'
+          - '2018-06-06'
+          - '2018-07-04'
+          final_origin: '2018-08-03'
+          random_state: 42
+    outs:
+    - path: data/processed/forecasting
+      hash: md5
+      md5: 72301c2294e9c4ce4647f24f2e334c82.dir
+      size: 113316
+      nfiles: 8
+    - path: metrics/forecast.json
+      hash: md5
+      md5: 7521fdbce8e28000c12a981ac7d9e6b9
+      size: 85226
+    - path: models/forecast_orders.joblib
+      hash: md5
+      md5: 4805491a3c7a9021bba011104da7c5cf
+      size: 11010
+    - path: models/forecast_revenue.joblib
+      hash: md5
+      md5: 9bfe5947fa3e2900e52d6d8b1334a1d4
+      size: 98055

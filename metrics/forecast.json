@@ -1,0 +1,3257 @@
+{
+  "data_window": [
+    "2017-01-01",
+    "2018-08-31"
+  ],
+  "daily_rows": 608,
+  "weekly_rows": 88,
+  "daily_orders": 96211,
+  "merchandise_revenue": 13181027.129999999,
+  "freight_revenue": 2192092.88,
+  "total_items": 109880,
+  "choices": {
+    "delivered_orders": {
+      "model_name": "seasonal_naive",
+      "spec": "None",
+      "validation_mase": 1.6551014895124156
+    },
+    "merchandise_revenue": {
+      "model_name": "hist_gradient_boosting",
+      "spec": "None",
+      "validation_mase": 1.3398752487038363
+    }
+  },
+  "validation_summary": [
+    {
+      "target": "delivered_orders",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "mae",
+      "mean": 64.57142857142858,
+      "std": 39.6409051428473
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "rmse",
+      "mean": 75.01179985746705,
+      "std": 36.93007336911501
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "wape",
+      "mean": 0.366297247735551,
+      "std": 0.3669989660954555
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "smape",
+      "mean": 0.2998073816904277,
+      "std": 0.2311528354038725
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "mase",
+      "mean": 1.9938940507338887,
+      "std": 1.2031237534536798
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "bias",
+      "mean": 51.57142857142857,
+      "std": 49.86130423348296
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "mae",
+      "mean": 70.39285714285714,
+      "std": 38.84543328468393
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "rmse",
+      "mean": 82.00373192984038,
+      "std": 40.36551014123707
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "wape",
+      "mean": 0.353189328456353,
+      "std": 0.2231156982807636
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "smape",
+      "mean": 0.3161191333799945,
+      "std": 0.1731849708160487
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "mase",
+      "mean": 2.1848036781014244,
+      "std": 1.220004407012576
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "bias",
+      "mean": 59.10714285714286,
+      "std": 43.79701555390015
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "mae",
+      "mean": 73.58035714285715,
+      "std": 50.32468030826676
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "rmse",
+      "mean": 85.71763488263096,
+      "std": 51.680284517305736
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "wape",
+      "mean": 0.3629084787782137,
+      "std": 0.2750717854157254
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "smape",
+      "mean": 0.3221474154599805,
+      "std": 0.1958129639356511
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "mase",
+      "mean": 2.2936709371720823,
+      "std": 1.6094654048589427
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "bias",
+      "mean": 57.61607142857143,
+      "std": 58.39872458507348
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "mae",
+      "mean": 35.17857142857143,
+      "std": 20.42653169970153
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "rmse",
+      "mean": 41.60240392641414,
+      "std": 22.675474112980552
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "wape",
+      "mean": 0.2015569971586922,
+      "std": 0.1864544560142265
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "smape",
+      "mean": 0.1842727333109931,
+      "std": 0.14121826830416
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "mase",
+      "mean": 1.079434467929554,
+      "std": 0.6110926618661865
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "bias",
+      "mean": 1.2500000000000018,
+      "std": 43.54189084667088
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "mae",
+      "mean": 41.535714285714285,
+      "std": 14.553502044824382
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "rmse",
+      "mean": 55.23053616330464,
+      "std": 22.83424798639636
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "wape",
+      "mean": 0.2057666272910046,
+      "std": 0.0879878053016628
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "smape",
+      "mean": 0.202426918409159,
+      "std": 0.0739477990248882
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "mase",
+      "mean": 1.2862430351985892,
+      "std": 0.4609475138494472
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "bias",
+      "mean": 8.785714285714285,
+      "std": 38.55841932289591
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "mae",
+      "mean": 53.1875,
+      "std": 28.190909167564595
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "rmse",
+      "mean": 67.35894808029678,
+      "std": 33.661741161460675
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "wape",
+      "mean": 0.2605769245464429,
+      "std": 0.1582203680775538
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "smape",
+      "mean": 0.2507292309091984,
+      "std": 0.1214814680684445
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "mase",
+      "mean": 1.6551014895124156,
+      "std": 0.9073440070043326
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "bias",
+      "mean": 7.294642857142855,
+      "std": 56.27488395168407
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 7,
+      "metric": "mae",
+      "mean": 53.58545918367348,
+      "std": 17.612732321847133
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 7,
+      "metric": "rmse",
+      "mean": 62.45657436410234,
+      "std": 17.345159681909063
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 7,
+      "metric": "wape",
+      "mean": 0.2824320867136451,
+      "std": 0.1915990599466675
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 7,
+      "metric": "smape",
+      "mean": 0.259069298413884,
+      "std": 0.1359407331081141
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 7,
+      "metric": "mase",
+      "mean": 1.6579388621523057,
+      "std": 0.5411564556146905
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 7,
+      "metric": "bias",
+      "mean": -0.5267857142857153,
+      "std": 51.64970130996078
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 14,
+      "metric": "mae",
+      "mean": 51.43367346938776,
+      "std": 14.547118815548332
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 14,
+      "metric": "rmse",
+      "mean": 59.07910057790383,
+      "std": 15.808569531202505
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 14,
+      "metric": "wape",
+      "mean": 0.2558827197132702,
+      "std": 0.1084188075928448
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 14,
+      "metric": "smape",
+      "mean": 0.2505974178103853,
+      "std": 0.0930176749992588
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 14,
+      "metric": "mase",
+      "mean": 1.5942139225417824,
+      "std": 0.4588512704382299
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 14,
+      "metric": "bias",
+      "mean": 7.008928571428568,
+      "std": 28.61919184754879
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 28,
+      "metric": "mae",
+      "mean": 54.71619897959184,
+      "std": 18.015034398676534
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 28,
+      "metric": "rmse",
+      "mean": 63.40497075161744,
+      "std": 19.860056408617705
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 28,
+      "metric": "wape",
+      "mean": 0.2642677018284195,
+      "std": 0.10478079145727
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 28,
+      "metric": "smape",
+      "mean": 0.2632697348677862,
+      "std": 0.0940117332566671
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 28,
+      "metric": "mase",
+      "mean": 1.7001445410435687,
+      "std": 0.5863877027039126
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 28,
+      "metric": "bias",
+      "mean": 5.517857142857136,
+      "std": 32.91054795451857
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 7,
+      "metric": "mae",
+      "mean": 44.293883214130645,
+      "std": 21.75752781677965
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 7,
+      "metric": "rmse",
+      "mean": 49.16432250319936,
+      "std": 21.71555123431565
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 7,
+      "metric": "wape",
+      "mean": 0.2438774831454049,
+      "std": 0.2129878532250053
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 7,
+      "metric": "smape",
+      "mean": 0.2189380473063753,
+      "std": 0.1565828780382986
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 7,
+      "metric": "mase",
+      "mean": 1.3691668761915623,
+      "std": 0.6615354221522558
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 7,
+      "metric": "bias",
+      "mean": 16.200594450881145,
+      "std": 43.27808884606888
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 14,
+      "metric": "mae",
+      "mean": 48.86130473359451,
+      "std": 30.20314760547976
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 14,
+      "metric": "rmse",
+      "mean": 56.95078365324491,
+      "std": 33.58374927591183
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 14,
+      "metric": "wape",
+      "mean": 0.239192574290375,
+      "std": 0.1463601960192308
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 14,
+      "metric": "smape",
+      "mean": 0.2287374293259231,
+      "std": 0.1326704547236311
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 14,
+      "metric": "mase",
+      "mean": 1.5213100561139714,
+      "std": 0.9605236345921082
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 14,
+      "metric": "bias",
+      "mean": 25.320410477895777,
+      "std": 42.63328731235487
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 28,
+      "metric": "mae",
+      "mean": 57.10009954150694,
+      "std": 46.97455004072218
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 28,
+      "metric": "rmse",
+      "mean": 65.80740957597615,
+      "std": 49.8242504703957
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 28,
+      "metric": "wape",
+      "mean": 0.2824561814457945,
+      "std": 0.2533302621909447
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 28,
+      "metric": "smape",
+      "mean": 0.2568665716429798,
+      "std": 0.1953561567521144
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 28,
+      "metric": "mase",
+      "mean": 1.7841704721244809,
+      "std": 1.4993364922429608
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 28,
+      "metric": "bias",
+      "mean": 26.997542531925035,
+      "std": 62.70121575432083
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 7,
+      "metric": "mae",
+      "mean": 43.898285523502025,
+      "std": 19.106828971238546
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 7,
+      "metric": "rmse",
+      "mean": 48.55956378047863,
+      "std": 19.20353024368918
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 7,
+      "metric": "wape",
+      "mean": 0.2383695699538964,
+      "std": 0.1934014719258362
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 7,
+      "metric": "smape",
+      "mean": 0.2163276339736295,
+      "std": 0.1427265923160613
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 7,
+      "metric": "mase",
+      "mean": 1.3574566555686527,
+      "std": 0.5819465357323192
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 7,
+      "metric": "bias",
+      "mean": 13.429986680432332,
+      "std": 41.99454448464565
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 14,
+      "metric": "mae",
+      "mean": 47.4636179383701,
+      "std": 28.02361171267222
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 14,
+      "metric": "rmse",
+      "mean": 55.59756456142843,
+      "std": 30.836556784051737
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 14,
+      "metric": "wape",
+      "mean": 0.2309791526054151,
+      "std": 0.1320855614454227
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 14,
+      "metric": "smape",
+      "mean": 0.2222769708148703,
+      "std": 0.1211462965030088
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 14,
+      "metric": "mase",
+      "mean": 1.4780589250432303,
+      "std": 0.8944144319308895
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 14,
+      "metric": "bias",
+      "mean": 21.196598552301,
+      "std": 41.56246113614986
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 28,
+      "metric": "mae",
+      "mean": 56.19753352642983,
+      "std": 42.91915915961007
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 28,
+      "metric": "rmse",
+      "mean": 65.01458090581066,
+      "std": 45.178581904375655
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 28,
+      "metric": "wape",
+      "mean": 0.2770801001683232,
+      "std": 0.2324093827437821
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 28,
+      "metric": "smape",
+      "mean": 0.2551920736762316,
+      "std": 0.183754708125378
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 28,
+      "metric": "mase",
+      "mean": 1.7550691901350532,
+      "std": 1.3711159307785163
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 28,
+      "metric": "bias",
+      "mean": 20.151046158577987,
+      "std": 61.68389312411161
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 7,
+      "metric": "mae",
+      "mean": 49.88690107420091,
+      "std": 29.285286058783253
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 7,
+      "metric": "rmse",
+      "mean": 52.45560334468877,
+      "std": 29.32259296111386
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 7,
+      "metric": "wape",
+      "mean": 0.2802180959882623,
+      "std": 0.2715463580724757
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 7,
+      "metric": "smape",
+      "mean": 0.2444527628171418,
+      "std": 0.1904310814499101
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 7,
+      "metric": "mase",
+      "mean": 1.542085253473807,
+      "std": 0.8903707216747938
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 7,
+      "metric": "bias",
+      "mean": 19.323718358507737,
+      "std": 47.68925285182849
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 14,
+      "metric": "mae",
+      "mean": 50.97347466833647,
+      "std": 18.805701063194032
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 14,
+      "metric": "rmse",
+      "mean": 56.282121430275744,
+      "std": 19.697843603829828
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 14,
+      "metric": "wape",
+      "mean": 0.2575085714732681,
+      "std": 0.1357493062502794
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 14,
+      "metric": "smape",
+      "mean": 0.2466895098953099,
+      "std": 0.1149869068634012
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 14,
+      "metric": "mase",
+      "mean": 1.5764696541056415,
+      "std": 0.579603080926615
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 14,
+      "metric": "bias",
+      "mean": 27.287830236938525,
+      "std": 31.06177944923608
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 28,
+      "metric": "mae",
+      "mean": 55.8833778275613,
+      "std": 11.651674948410935
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 28,
+      "metric": "rmse",
+      "mean": 66.48977632766028,
+      "std": 11.45805184458716
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 28,
+      "metric": "wape",
+      "mean": 0.270555880167978,
+      "std": 0.0772777283497341
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 28,
+      "metric": "smape",
+      "mean": 0.2633885587948104,
+      "std": 0.0683684061630399
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 28,
+      "metric": "mase",
+      "mean": 1.727969662104592,
+      "std": 0.3587568115150707
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 28,
+      "metric": "bias",
+      "mean": 27.8833690979898,
+      "std": 36.5875085585227
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 7,
+      "metric": "mae",
+      "mean": 50.8409039521116,
+      "std": 29.213085273848304
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 7,
+      "metric": "rmse",
+      "mean": 54.11134485040934,
+      "std": 29.42773350670349
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 7,
+      "metric": "wape",
+      "mean": 0.2840647393765549,
+      "std": 0.2704276551324388
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 7,
+      "metric": "smape",
+      "mean": 0.2484204197438912,
+      "std": 0.1891247685893603
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 7,
+      "metric": "mase",
+      "mean": 1.5721003136443206,
+      "std": 0.8892578635396886
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 7,
+      "metric": "bias",
+      "mean": 18.617098793500794,
+      "std": 48.09663557042022
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 14,
+      "metric": "mae",
+      "mean": 53.95354539903848,
+      "std": 17.86471425424781
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 14,
+      "metric": "rmse",
+      "mean": 60.044219897206204,
+      "std": 19.081492122924438
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 14,
+      "metric": "wape",
+      "mean": 0.271199019902012,
+      "std": 0.1299014441379147
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 14,
+      "metric": "smape",
+      "mean": 0.2579940679765176,
+      "std": 0.1099041231822939
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 14,
+      "metric": "mase",
+      "mean": 1.668020051371796,
+      "std": 0.5507032120988264
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 14,
+      "metric": "bias",
+      "mean": 29.31032492149492,
+      "std": 30.18642962362447
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 28,
+      "metric": "mae",
+      "mean": 61.98184062354316,
+      "std": 12.863133821086858
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 28,
+      "metric": "rmse",
+      "mean": 73.66324737630785,
+      "std": 12.391037424140206
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 28,
+      "metric": "wape",
+      "mean": 0.2988941883975997,
+      "std": 0.0817891927492026
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 28,
+      "metric": "smape",
+      "mean": 0.284632562833296,
+      "std": 0.0654367877699296
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 28,
+      "metric": "mase",
+      "mean": 1.9166207605831027,
+      "std": 0.3908183146925743
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 28,
+      "metric": "bias",
+      "mean": 36.29209285024722,
+      "std": 33.03164265426911
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 7,
+      "metric": "mae",
+      "mean": 52.876210789203256,
+      "std": 8.695348440327038
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 7,
+      "metric": "rmse",
+      "mean": 65.60120975724655,
+      "std": 12.544890243216445
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 7,
+      "metric": "wape",
+      "mean": 0.2663506480676198,
+      "std": 0.1198685743264043
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 7,
+      "metric": "smape",
+      "mean": 0.2556243049554649,
+      "std": 0.0857270067254697
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 7,
+      "metric": "mase",
+      "mean": 1.6391699646062272,
+      "std": 0.2908729110869724
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 7,
+      "metric": "bias",
+      "mean": -18.352852388177205,
+      "std": 51.332290694595294
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 14,
+      "metric": "mae",
+      "mean": 50.80184427558903,
+      "std": 11.452246048562673
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 14,
+      "metric": "rmse",
+      "mean": 63.93747580734632,
+      "std": 10.849745552177268
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 14,
+      "metric": "wape",
+      "mean": 0.2488109489407943,
+      "std": 0.0759907629538521
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 14,
+      "metric": "smape",
+      "mean": 0.2512846580315609,
+      "std": 0.0739663451077149
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 14,
+      "metric": "mase",
+      "mean": 1.5749121655476954,
+      "std": 0.3730341378059499
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 14,
+      "metric": "bias",
+      "mean": -25.883826331671408,
+      "std": 32.738112058243075
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 28,
+      "metric": "mae",
+      "mean": 60.122909278788725,
+      "std": 20.810060429393115
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 28,
+      "metric": "rmse",
+      "mean": 72.94274445403562,
+      "std": 22.969617899238006
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 28,
+      "metric": "wape",
+      "mean": 0.2809951761788752,
+      "std": 0.0748851482277465
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 28,
+      "metric": "smape",
+      "mean": 0.3011356210577074,
+      "std": 0.0900536257661297
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 28,
+      "metric": "mase",
+      "mean": 1.8635039330707464,
+      "std": 0.6618395602271496
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 28,
+      "metric": "bias",
+      "mean": -41.00466020122044,
+      "std": 30.45442412716736
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 7,
+      "metric": "mae",
+      "mean": 55.987007945817695,
+      "std": 34.86151502377596
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 7,
+      "metric": "rmse",
+      "mean": 64.12394784829854,
+      "std": 33.641443539149634
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 7,
+      "metric": "wape",
+      "mean": 0.318918650295257,
+      "std": 0.3232471019054913
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 7,
+      "metric": "smape",
+      "mean": 0.2696517752072156,
+      "std": 0.2149685962026261
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 7,
+      "metric": "mase",
+      "mean": 1.7281629763178572,
+      "std": 1.0571406121611804
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 7,
+      "metric": "bias",
+      "mean": 42.68003333027675,
+      "std": 46.41081827451862
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 14,
+      "metric": "mae",
+      "mean": 67.9351483667458,
+      "std": 36.29441205562263
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 14,
+      "metric": "rmse",
+      "mean": 78.27783660586618,
+      "std": 40.722176448484106
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 14,
+      "metric": "wape",
+      "mean": 0.338425026095343,
+      "std": 0.2000281004409989
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 14,
+      "metric": "smape",
+      "mean": 0.3073683976987822,
+      "std": 0.1591178585054563
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 14,
+      "metric": "mase",
+      "mean": 2.108897823917631,
+      "std": 1.1464969968957075
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 14,
+      "metric": "bias",
+      "mean": 54.77650325774941,
+      "std": 46.180497019821885
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 28,
+      "metric": "mae",
+      "mean": 74.52103392670409,
+      "std": 51.93585240488131
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 28,
+      "metric": "rmse",
+      "mean": 86.50221528627243,
+      "std": 54.34097491087964
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 28,
+      "metric": "wape",
+      "mean": 0.3680592730195776,
+      "std": 0.2839616198075665
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 28,
+      "metric": "smape",
+      "mean": 0.324533507201916,
+      "std": 0.1969514392715057
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 28,
+      "metric": "mase",
+      "mean": 2.322905010959601,
+      "std": 1.662762682898289
+    },
+    {
+      "target": "delivered_orders",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 28,
+      "metric": "bias",
+      "mean": 56.65840576388442,
+      "std": 64.68478465444693
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "mae",
+      "mean": 10336.280357142856,
+      "std": 4700.4412119020735
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "rmse",
+      "mean": 12113.295747294378,
+      "std": 4140.235074840544
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "wape",
+      "mean": 0.407347818664417,
+      "std": 0.371165580314175
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "smape",
+      "mean": 0.3388982384195941,
+      "std": 0.2274949626298817
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "mase",
+      "mean": 1.8686611687333,
+      "std": 0.8077200953171941
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "bias",
+      "mean": 3772.588214285712,
+      "std": 10792.271885106633
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "mae",
+      "mean": 9874.699107142857,
+      "std": 3539.773245094213
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "rmse",
+      "mean": 11825.971292109578,
+      "std": 2995.260631808125
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "wape",
+      "mean": 0.3420238808481396,
+      "std": 0.1633877449895422
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "smape",
+      "mean": 0.3200885483125428,
+      "std": 0.1276946238807042
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "mase",
+      "mean": 1.7961305880922238,
+      "std": 0.6409749786687721
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "bias",
+      "mean": 5310.409107142856,
+      "std": 7260.979241641265
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "mae",
+      "mean": 9546.81044642857,
+      "std": 4536.726391247345
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "rmse",
+      "mean": 11393.504458900685,
+      "std": 4197.756536045175
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "wape",
+      "mean": 0.3238576808567165,
+      "std": 0.1659004271804494
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "smape",
+      "mean": 0.3066946643311233,
+      "std": 0.1300806242956777
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "mase",
+      "mean": 1.7440625806811818,
+      "std": 0.8523222560511695
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "bias",
+      "mean": 5567.699374999998,
+      "std": 6566.849070614164
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "mae",
+      "mean": 6447.762857142858,
+      "std": 2099.956033264071
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "rmse",
+      "mean": 7946.512121565727,
+      "std": 2358.349720885864
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "wape",
+      "mean": 0.2299995132850223,
+      "std": 0.1253743456847086
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "smape",
+      "mean": 0.2231152431109485,
+      "std": 0.1058371954665739
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "mase",
+      "mean": 1.1666614535966788,
+      "std": 0.3534920509293502
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 7,
+      "metric": "bias",
+      "mean": -566.1657142857141,
+      "std": 5748.029750080534
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "mae",
+      "mean": 7295.079464285714,
+      "std": 1718.0757032592371
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "rmse",
+      "mean": 9125.78509630273,
+      "std": 2659.932279679688
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "wape",
+      "mean": 0.2452004417879543,
+      "std": 0.0577820744081189
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "smape",
+      "mean": 0.2460571554332032,
+      "std": 0.0547298752105491
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "mase",
+      "mean": 1.3286153463899195,
+      "std": 0.3258519621299063
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 14,
+      "metric": "bias",
+      "mean": 971.655178571428,
+      "std": 3880.661376942289
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "mae",
+      "mean": 8408.089732142857,
+      "std": 3131.6998631577458
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "rmse",
+      "mean": 10130.46683472739,
+      "std": 3757.842402704871
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "wape",
+      "mean": 0.2855577628974612,
+      "std": 0.1180300730808918
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "smape",
+      "mean": 0.2806996119203336,
+      "std": 0.09105051985585
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "mase",
+      "mean": 1.5338977854466271,
+      "std": 0.592148039870461
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "seasonal_naive",
+      "spec": null,
+      "horizon": 28,
+      "metric": "bias",
+      "mean": 1228.945446428571,
+      "std": 6681.414620502252
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 7,
+      "metric": "mae",
+      "mean": 8431.087321428571,
+      "std": 2632.298108446641
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 7,
+      "metric": "rmse",
+      "mean": 10257.963015236635,
+      "std": 2769.2849247025792
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 7,
+      "metric": "wape",
+      "mean": 0.3033601651386393,
+      "std": 0.1918291171116712
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 7,
+      "metric": "smape",
+      "mean": 0.2838629032771441,
+      "std": 0.1409696914382207
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 7,
+      "metric": "mase",
+      "mean": 1.5304458805825152,
+      "std": 0.4700948687037696
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 7,
+      "metric": "bias",
+      "mean": -1053.826785714284,
+      "std": 8315.93939546638
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 14,
+      "metric": "mae",
+      "mean": 7504.763520408163,
+      "std": 1701.4957329670335
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 14,
+      "metric": "rmse",
+      "mean": 9228.226854957698,
+      "std": 1750.1363908349922
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 14,
+      "metric": "wape",
+      "mean": 0.2534999866791331,
+      "std": 0.0669270207125675
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 14,
+      "metric": "smape",
+      "mean": 0.2555089347304653,
+      "std": 0.0644366987388459
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 14,
+      "metric": "mase",
+      "mean": 1.3682250627751122,
+      "std": 0.3277065265483652
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 14,
+      "metric": "bias",
+      "mean": 483.9941071428591,
+      "std": 3343.1873983664736
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 28,
+      "metric": "mae",
+      "mean": 7686.934470663265,
+      "std": 1899.3079510226576
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 28,
+      "metric": "rmse",
+      "mean": 9282.580818951516,
+      "std": 1909.218925107245
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 28,
+      "metric": "wape",
+      "mean": 0.2588929250580521,
+      "std": 0.0714406187827205
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 28,
+      "metric": "smape",
+      "mean": 0.2612711657920485,
+      "std": 0.0640805252117353
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 28,
+      "metric": "mase",
+      "mean": 1.4027463059184209,
+      "std": 0.3682788719991742
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "moving_average",
+      "spec": "28",
+      "horizon": 28,
+      "metric": "bias",
+      "mean": 741.2843750000019,
+      "std": 3398.9673675712856
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 7,
+      "metric": "mae",
+      "mean": 6562.209114946704,
+      "std": 2582.327773387003
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 7,
+      "metric": "rmse",
+      "mean": 7637.763596239725,
+      "std": 2630.016337342475
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 7,
+      "metric": "wape",
+      "mean": 0.2432064215265018,
+      "std": 0.1776885043432167
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 7,
+      "metric": "smape",
+      "mean": 0.2336684599882545,
+      "std": 0.1439450401520923
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 7,
+      "metric": "mase",
+      "mean": 1.1852294788331772,
+      "std": 0.4432365577892921
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 7,
+      "metric": "bias",
+      "mean": 59.70177505247512,
+      "std": 6929.203312282936
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 14,
+      "metric": "mae",
+      "mean": 6921.35712009938,
+      "std": 3034.859916038518
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 14,
+      "metric": "rmse",
+      "mean": 8502.978729277129,
+      "std": 3321.8020253258283
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 14,
+      "metric": "wape",
+      "mean": 0.2328232838253363,
+      "std": 0.0963573722146331
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 14,
+      "metric": "smape",
+      "mean": 0.2351481620938341,
+      "std": 0.089316314569082
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 14,
+      "metric": "mase",
+      "mean": 1.2618194143796957,
+      "std": 0.5688222406527957
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 14,
+      "metric": "bias",
+      "mean": 1814.4347615264207,
+      "std": 4929.741710318471
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 28,
+      "metric": "mae",
+      "mean": 7775.66450517159,
+      "std": 4876.208476405394
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 28,
+      "metric": "rmse",
+      "mean": 9139.808354421735,
+      "std": 5037.245149005544
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 28,
+      "metric": "wape",
+      "mean": 0.2651013220009118,
+      "std": 0.1758954286223993
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 28,
+      "metric": "smape",
+      "mean": 0.2549489704569219,
+      "std": 0.141356595538064
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 28,
+      "metric": "mase",
+      "mean": 1.4221130858912678,
+      "std": 0.9138502560332749
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters",
+      "spec": "False",
+      "horizon": 28,
+      "metric": "bias",
+      "mean": 2505.5492166171725,
+      "std": 7029.90090211619
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 7,
+      "metric": "mae",
+      "mean": 6578.046241886945,
+      "std": 2550.4595848401937
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 7,
+      "metric": "rmse",
+      "mean": 7650.428886365323,
+      "std": 2646.066624417422
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 7,
+      "metric": "wape",
+      "mean": 0.2422621100549732,
+      "std": 0.1714338212686203
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 7,
+      "metric": "smape",
+      "mean": 0.2341684341372723,
+      "std": 0.1407504159294953
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 7,
+      "metric": "mase",
+      "mean": 1.188175163995484,
+      "std": 0.4372588613209634
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 7,
+      "metric": "bias",
+      "mean": -256.43051145801564,
+      "std": 6937.181011030451
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 14,
+      "metric": "mae",
+      "mean": 6850.503149547027,
+      "std": 2775.3433408047717
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 14,
+      "metric": "rmse",
+      "mean": 8402.351909659395,
+      "std": 3054.8852465238
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 14,
+      "metric": "wape",
+      "mean": 0.230646716322857,
+      "std": 0.0893583485622891
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 14,
+      "metric": "smape",
+      "mean": 0.2342700004578418,
+      "std": 0.0837291057513619
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 14,
+      "metric": "mase",
+      "mean": 1.2483737893519111,
+      "std": 0.5202185936374158
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 14,
+      "metric": "bias",
+      "mean": 1315.281130982503,
+      "std": 4852.945946057648
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 28,
+      "metric": "mae",
+      "mean": 7675.693914371306,
+      "std": 4319.920488838181
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 28,
+      "metric": "rmse",
+      "mean": 9036.956732394105,
+      "std": 4438.138763592338
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 28,
+      "metric": "wape",
+      "mean": 0.2615535074107311,
+      "std": 0.1569121678327821
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 28,
+      "metric": "smape",
+      "mean": 0.2547211465272656,
+      "std": 0.1301242246308486
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 28,
+      "metric": "mase",
+      "mean": 1.4024491342283092,
+      "std": 0.8095252022815592
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "holt_winters_damped",
+      "spec": "True",
+      "horizon": 28,
+      "metric": "bias",
+      "mean": 1637.841891518658,
+      "std": 6853.786715899512
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 7,
+      "metric": "mae",
+      "mean": 9991.590581933164,
+      "std": 1058.359422146033
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 7,
+      "metric": "rmse",
+      "mean": 11495.027675475532,
+      "std": 1145.232454194449
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 7,
+      "metric": "wape",
+      "mean": 0.3496122046512165,
+      "std": 0.156129664714659
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 7,
+      "metric": "smape",
+      "mean": 0.3315672499034956,
+      "std": 0.1029693731967503
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 7,
+      "metric": "mase",
+      "mean": 1.8183117685321497,
+      "std": 0.1998454752392113
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 7,
+      "metric": "bias",
+      "mean": 130.17134725679807,
+      "std": 8476.305745236301
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 14,
+      "metric": "mae",
+      "mean": 7792.0485096179555,
+      "std": 684.749193180736
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 14,
+      "metric": "rmse",
+      "mean": 9458.076165712184,
+      "std": 710.7015624080308
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 14,
+      "metric": "wape",
+      "mean": 0.2639471501665607,
+      "std": 0.0531049260677543
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 14,
+      "metric": "smape",
+      "mean": 0.2640213268932507,
+      "std": 0.050046600473257
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 14,
+      "metric": "mase",
+      "mean": 1.4199640272491934,
+      "std": 0.154433494182717
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 14,
+      "metric": "bias",
+      "mean": -243.53390196568512,
+      "std": 4877.67668096679
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 28,
+      "metric": "mae",
+      "mean": 7333.343314130698,
+      "std": 1805.6176560368597
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 28,
+      "metric": "rmse",
+      "mean": 8965.73299225601,
+      "std": 2003.686923619768
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 28,
+      "metric": "wape",
+      "mean": 0.2429834996252411,
+      "std": 0.038155429525413
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 28,
+      "metric": "smape",
+      "mean": 0.2516960660704954,
+      "std": 0.0433096142432178
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 28,
+      "metric": "mase",
+      "mean": 1.3398752487038363,
+      "std": 0.361254599848194
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "hist_gradient_boosting",
+      "spec": null,
+      "horizon": 28,
+      "metric": "bias",
+      "mean": -1867.9726773955847,
+      "std": 3630.5702270086977
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 7,
+      "metric": "mae",
+      "mean": 10007.382003744588,
+      "std": 794.1214230896354
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 7,
+      "metric": "rmse",
+      "mean": 11509.098930494736,
+      "std": 989.5236459081156
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 7,
+      "metric": "wape",
+      "mean": 0.3490024534432905,
+      "std": 0.1483439787772187
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 7,
+      "metric": "smape",
+      "mean": 0.3319956836764614,
+      "std": 0.0983517822943755
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 7,
+      "metric": "mase",
+      "mean": 1.821475889474487,
+      "std": 0.1574597594109399
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 7,
+      "metric": "bias",
+      "mean": 77.6778370841871,
+      "std": 8705.644242030852
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 14,
+      "metric": "mae",
+      "mean": 7832.416102112622,
+      "std": 511.4207716455697
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 14,
+      "metric": "rmse",
+      "mean": 9496.150267997167,
+      "std": 587.0399199895766
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 14,
+      "metric": "wape",
+      "mean": 0.2647078969815348,
+      "std": 0.0456331503886923
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 14,
+      "metric": "smape",
+      "mean": 0.2656550550701366,
+      "std": 0.0440334688351305
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 14,
+      "metric": "mase",
+      "mean": 1.4271630682561218,
+      "std": 0.129306273191531
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 14,
+      "metric": "bias",
+      "mean": -387.7007589649438,
+      "std": 4987.802962742191
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 28,
+      "metric": "mae",
+      "mean": 7361.511690900734,
+      "std": 1455.0858433135936
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 28,
+      "metric": "rmse",
+      "mean": 8964.560290436684,
+      "std": 1652.4456733604973
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 28,
+      "metric": "wape",
+      "mean": 0.244603469416565,
+      "std": 0.0265830412162126
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 28,
+      "metric": "smape",
+      "mean": 0.2534571734649501,
+      "std": 0.028720122030974
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 28,
+      "metric": "mase",
+      "mean": 1.34423197612448,
+      "std": 0.2986855740230225
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "lightgbm",
+      "spec": null,
+      "horizon": 28,
+      "metric": "bias",
+      "mean": -2062.293624133872,
+      "std": 3326.413520975617
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 7,
+      "metric": "mae",
+      "mean": 9053.114551658891,
+      "std": 2222.892465299755
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 7,
+      "metric": "rmse",
+      "mean": 10850.858081934806,
+      "std": 3274.072777195186
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 7,
+      "metric": "wape",
+      "mean": 0.2995650743646463,
+      "std": 0.0774899184986811
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 7,
+      "metric": "smape",
+      "mean": 0.307987419479369,
+      "std": 0.0529735089366614
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 7,
+      "metric": "mase",
+      "mean": 1.648452494537311,
+      "std": 0.4146342297244975
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 7,
+      "metric": "bias",
+      "mean": -4955.212298687509,
+      "std": 8553.621666708192
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 14,
+      "metric": "mae",
+      "mean": 8229.98826375637,
+      "std": 1106.3734936188566
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 14,
+      "metric": "rmse",
+      "mean": 10259.2187042454,
+      "std": 1359.7372417028514
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 14,
+      "metric": "wape",
+      "mean": 0.2760474060096441,
+      "std": 0.038330661728993
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 14,
+      "metric": "smape",
+      "mean": 0.2888110714054948,
+      "std": 0.0488123910426457
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 14,
+      "metric": "mase",
+      "mean": 1.5003448927969,
+      "std": 0.2312009799662822
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 14,
+      "metric": "bias",
+      "mean": -5357.701983420952,
+      "std": 4265.842517602317
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 28,
+      "metric": "mae",
+      "mean": 9018.50810513252,
+      "std": 2651.558205674057
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 28,
+      "metric": "rmse",
+      "mean": 11018.2059977844,
+      "std": 2832.301628213529
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 28,
+      "metric": "wape",
+      "mean": 0.2983808693978088,
+      "std": 0.0645470857872495
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 28,
+      "metric": "smape",
+      "mean": 0.3226804297394017,
+      "std": 0.0838138490289103
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 28,
+      "metric": "mase",
+      "mean": 1.6447268581145138,
+      "std": 0.5076806956666968
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 0, 0)",
+      "horizon": 28,
+      "metric": "bias",
+      "mean": -6864.360458505426,
+      "std": 3380.598328201363
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 7,
+      "metric": "mae",
+      "mean": 8454.092390177742,
+      "std": 4338.030970792648
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 7,
+      "metric": "rmse",
+      "mean": 9878.866396655634,
+      "std": 3868.554425249244
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 7,
+      "metric": "wape",
+      "mean": 0.3328459086393305,
+      "std": 0.3148576509934563
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 7,
+      "metric": "smape",
+      "mean": 0.2884046634241555,
+      "std": 0.2140798378196107
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 7,
+      "metric": "mase",
+      "mean": 1.526037089792312,
+      "std": 0.7528042556720219
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 7,
+      "metric": "bias",
+      "mean": 3379.4320058513968,
+      "std": 8219.643134660375
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 14,
+      "metric": "mae",
+      "mean": 9203.543217508224,
+      "std": 4069.128274295882
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 14,
+      "metric": "rmse",
+      "mean": 10919.255397694928,
+      "std": 4005.71026099326
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 14,
+      "metric": "wape",
+      "mean": 0.3150592272806894,
+      "std": 0.1525439571680221
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 14,
+      "metric": "smape",
+      "mean": 0.2997753662755423,
+      "std": 0.1281130868703259
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 14,
+      "metric": "mase",
+      "mean": 1.6757023291658453,
+      "std": 0.7517689389830674
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 14,
+      "metric": "bias",
+      "mean": 5375.809534414047,
+      "std": 6304.027158303336
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 28,
+      "metric": "mae",
+      "mean": 9727.052465466237,
+      "std": 5731.849431322396
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 28,
+      "metric": "rmse",
+      "mean": 11316.338762197043,
+      "std": 5722.896272742262
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 28,
+      "metric": "wape",
+      "mean": 0.331409262887147,
+      "std": 0.2074824341982725
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 28,
+      "metric": "smape",
+      "mean": 0.3087567257156198,
+      "std": 0.1529635263560254
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 28,
+      "metric": "mase",
+      "mean": 1.7784835376607229,
+      "std": 1.0756477806354152
+    },
+    {
+      "target": "merchandise_revenue",
+      "model_name": "sarima",
+      "spec": "(1, 1, 0)",
+      "horizon": 28,
+      "metric": "bias",
+      "mean": 5978.107510934457,
+      "std": 7424.987295456211
+    }
+  ],
+  "final_holdout": {
+    "delivered_orders": {
+      "mae": 96.75,
+      "rmse": 137.3318452300329,
+      "wape": 0.4975206611570248,
+      "smape": 0.5382206279081309,
+      "mase": 2.817388321390456,
+      "mase_unavailable_reason": null,
+      "bias": 69.96428571428571,
+      "absolute_aggregate_error": 1959.0,
+      "percentage_aggregate_error": 0.3597796143250689,
+      "interval_coverage_80": 0.5714285714285714,
+      "interval_width_80": 158.02857142857147,
+      "interval_coverage_95": 0.6785714285714286,
+      "interval_width_95": 205.24107142857136
+    },
+    "merchandise_revenue": {
+      "mae": 11584.354833279443,
+      "rmse": 15231.19905068212,
+      "wape": 0.45111612443858123,
+      "smape": 0.5548491812619089,
+      "mase": 2.017850865797484,
+      "mase_unavailable_reason": null,
+      "bias": 4471.215786737684,
+      "absolute_aggregate_error": 125194.04202865507,
+      "percentage_aggregate_error": 0.17411738213052444,
+      "interval_coverage_80": 0.4642857142857143,
+      "interval_width_80": 20247.767305536563,
+      "interval_coverage_95": 0.5357142857142857,
+      "interval_width_95": 24263.274260474245
+    }
+  },
+  "future_28day_totals": {
+    "delivered_orders": {
+      "7": 258.0,
+      "14": 516.0,
+      "28": 1032.0
+    },
+    "merchandise_revenue": {
+      "7": 65489.59524190252,
+      "14": 143946.08233746764,
+      "28": 311090.96486058657
+    }
+  },
+  "paired_block_bootstrap": {
+    "delivered_orders/naive/None": {
+      "mae_difference_model_minus_seasonal_naive": 20.392857142857142,
+      "ci_95": [
+        8.806919642857142,
+        34.08392857142857
+      ],
+      "verdict": "seasonal naive lower MAE"
+    },
+    "delivered_orders/moving_average/28": {
+      "mae_difference_model_minus_seasonal_naive": 1.5286989795918373,
+      "ci_95": [
+        -10.824370216836737,
+        11.525510204081634
+      ],
+      "verdict": "no clear paired difference"
+    },
+    "delivered_orders/holt_winters/False": {
+      "mae_difference_model_minus_seasonal_naive": 3.9125995415069506,
+      "ci_95": [
+        -4.05015951475507,
+        13.672393492176178
+      ],
+      "verdict": "no clear paired difference"
+    },
+    "delivered_orders/holt_winters_damped/True": {
+      "mae_difference_model_minus_seasonal_naive": 3.0100335264298215,
+      "ci_95": [
+        -4.389907996425473,
+        11.03401259385721
+      ],
+      "verdict": "no clear paired difference"
+    },
+    "delivered_orders/hist_gradient_boosting/None": {
+      "mae_difference_model_minus_seasonal_naive": 2.6958778275612993,
+      "ci_95": [
+        -14.836720208634208,
+        20.657703661427455
+      ],
+      "verdict": "no clear paired difference"
+    },
+    "delivered_orders/lightgbm/None": {
+      "mae_difference_model_minus_seasonal_naive": 8.794340623543162,
+      "ci_95": [
+        -10.470571519175586,
+        27.724252195871575
+      ],
+      "verdict": "no clear paired difference"
+    },
+    "delivered_orders/sarima/(1, 0, 0)": {
+      "mae_difference_model_minus_seasonal_naive": 6.935409278788724,
+      "ci_95": [
+        -20.765813761516373,
+        29.673945735607266
+      ],
+      "verdict": "no clear paired difference"
+    },
+    "delivered_orders/sarima/(1, 1, 0)": {
+      "mae_difference_model_minus_seasonal_naive": 21.333533926704092,
+      "ci_95": [
+        10.263663783410397,
+        34.958102093194526
+      ],
+      "verdict": "seasonal naive lower MAE"
+    },
+    "merchandise_revenue/naive/None": {
+      "mae_difference_model_minus_seasonal_naive": 1138.720714285713,
+      "ci_95": [
+        -81.281560267858,
+        2687.4429218749983
+      ],
+      "verdict": "no clear paired difference"
+    },
+    "merchandise_revenue/moving_average/28": {
+      "mae_difference_model_minus_seasonal_naive": -721.1552614795919,
+      "ci_95": [
+        -2301.437233896683,
+        646.0721299426017
+      ],
+      "verdict": "no clear paired difference"
+    },
+    "merchandise_revenue/holt_winters/False": {
+      "mae_difference_model_minus_seasonal_naive": -632.4252269712675,
+      "ci_95": [
+        -1455.606987105789,
+        416.82276939268127
+      ],
+      "verdict": "no clear paired difference"
+    },
+    "merchandise_revenue/holt_winters_damped/True": {
+      "mae_difference_model_minus_seasonal_naive": -732.3958177715496,
+      "ci_95": [
+        -1424.9960170734068,
+        50.830435411286594
+      ],
+      "verdict": "no clear paired difference"
+    },
+    "merchandise_revenue/hist_gradient_boosting/None": {
+      "mae_difference_model_minus_seasonal_naive": -1074.7464180121583,
+      "ci_95": [
+        -3626.866667859328,
+        1159.85558747667
+      ],
+      "verdict": "no clear paired difference"
+    },
+    "merchandise_revenue/lightgbm/None": {
+      "mae_difference_model_minus_seasonal_naive": -1046.5780412421225,
+      "ci_95": [
+        -3618.7090707617112,
+        1044.65334323465
+      ],
+      "verdict": "no clear paired difference"
+    },
+    "merchandise_revenue/sarima/(1, 0, 0)": {
+      "mae_difference_model_minus_seasonal_naive": 610.4183729896641,
+      "ci_95": [
+        -2855.0076389122137,
+        3613.6122489209483
+      ],
+      "verdict": "no clear paired difference"
+    },
+    "merchandise_revenue/sarima/(1, 1, 0)": {
+      "mae_difference_model_minus_seasonal_naive": 1318.9627333233805,
+      "ci_95": [
+        51.711771110544674,
+        3137.3708626656244
+      ],
+      "verdict": "seasonal naive lower MAE"
+    }
+  },
+  "diagnostics": {
+    "delivered_orders": {
+      "stl_trend_last": -25.225488236113826,
+      "stl_seasonal_std": 25.746650097169557,
+      "acf_1_to_14": [
+        0.7905092104891653,
+        0.676048161893259,
+        0.6310481013970156,
+        0.6067988675811417,
+        0.5910229531259366,
+        0.6120005797569001,
+        0.6394352271399161,
+        0.5761076789263658,
+        0.49812141587136644,
+        0.47522957815830646,
+        0.45546927132635723,
+        0.46240419048782205,
+        0.48989245611261745,
+        0.510372060633454
+      ],
+      "pacf_1_to_14": [
+        0.7905092104891653,
+        0.1363476569235146,
+        0.16763183677246588,
+        0.12037946292587332,
+        0.10186396156377615,
+        0.17959146464352738,
+        0.16336234659790863,
+        -0.10462350417639495,
+        -0.10395386544409568,
+        0.023875425503863252,
+        -0.013747257087728679,
+        0.07277238631981202,
+        0.08805597250019424,
+        0.06812310080106934
+      ],
+      "adf_pvalue": 0.0351516574445462,
+      "kpss_pvalue": 0.01,
+      "ljung_box_residual_pvalue_lag14": 5.295744484721635e-14,
+      "spike_days_over_99pct": 7
+    },
+    "merchandise_revenue": {
+      "stl_trend_last": -3220.3231223405232,
+      "stl_seasonal_std": 3803.6555198786573,
+      "acf_1_to_14": [
+        0.7533329092357647,
+        0.6366895146865232,
+        0.6116874504087583,
+        0.6036655019580738,
+        0.5640119556906013,
+        0.5960744558603766,
+        0.6271021390580279,
+        0.5595571893612435,
+        0.4790973884044022,
+        0.458355426847017,
+        0.43186741085936575,
+        0.4364310054956569,
+        0.4598318345386727,
+        0.49162885116879507
+      ],
+      "pacf_1_to_14": [
+        0.7533329092357648,
+        0.15995541647176115,
+        0.20945531425298905,
+        0.15343621966807205,
+        0.04328216669119528,
+        0.21149910105558403,
+        0.16057528495816722,
+        -0.07622327020541009,
+        -0.09747670617103339,
+        -0.01579396661882386,
+        -0.048439081200652864,
+        0.073070070708265,
+        0.06956180328254713,
+        0.10149451457046142
+      ],
+      "adf_pvalue": 0.019731081065513672,
+      "kpss_pvalue": 0.01,
+      "ljung_box_residual_pvalue_lag14": 1.4339133344490856e-05,
+      "spike_days_over_99pct": 7
+    }
+  },
+  "failed_candidates_and_warnings": [],
+  "training_runtimes": [],
+  "mlflow_run_ids": {
+    "delivered_orders": "59404921c86c4183b286f857112e6c64",
+    "merchandise_revenue": "ba3afba2e32f4a79a50cd02055e62475"
+  },
+  "mlflow_champion_versions": {
+    "delivered_orders": "3",
+    "merchandise_revenue": "3"
+  },
+  "mlflow_validation_run_ids": {
+    "delivered_orders/hist_gradient_boosting/None": "87536131407e47dd828e9af570c2cc0d",
+    "delivered_orders/holt_winters/False": "eb6c30d576594f8ebb894019b66d3e65",
+    "delivered_orders/holt_winters_damped/True": "f740f5866f9448d28cb02576f451d035",
+    "delivered_orders/lightgbm/None": "1cc369a9c6d348249ad85f9892c879b4",
+    "delivered_orders/moving_average/28": "c063557c67d046c18a55cc5fc1312d22",
+    "delivered_orders/naive/None": "2f027fcc708345e2aba0fd66180ee162",
+    "delivered_orders/sarima/(1, 0, 0)": "970a3485e6964bcf826c2341f6863ee2",
+    "delivered_orders/sarima/(1, 1, 0)": "ecf060d8a4944b2da86ea7833ed008af",
+    "delivered_orders/seasonal_naive/None": "e03b74e7bb87486784311a09e68bf8fc",
+    "merchandise_revenue/hist_gradient_boosting/None": "2d982e47d1a94da68930619b3bcfda38",
+    "merchandise_revenue/holt_winters/False": "1eb372c7c69b46878a3ae7cdf1b845a8",
+    "merchandise_revenue/holt_winters_damped/True": "6e2ab82a15974a86a3f89d8f0e97366b",
+    "merchandise_revenue/lightgbm/None": "ae71060a0a684371ab224f3eac9a3024",
+    "merchandise_revenue/moving_average/28": "e4ec1dcc37a243958273215ee9ac0c21",
+    "merchandise_revenue/naive/None": "b59e23c13c9d4346a361d0737acd6a12",
+    "merchandise_revenue/sarima/(1, 0, 0)": "3d794c0c9b334d4e8bde7086c19ba90c",
+    "merchandise_revenue/sarima/(1, 1, 0)": "2c6a73b3928b4d2b917f77dae259e924",
+    "merchandise_revenue/seasonal_naive/None": "705a605ad3734f89aacd61b49b7dfe75",
+    "comparison_artifacts": "94345111c89744bf9c2db8472a5a222a"
+  },
+  "fold_dates": [
+    "2018-04-11",
+    "2018-05-09",
+    "2018-06-06",
+    "2018-07-04"
+  ],
+  "holdout_order_by_weekday": {
+    "delivered_orders|Friday": 159.5,
+    "delivered_orders|Monday": 82.5,
+    "delivered_orders|Saturday": 50.25,
+    "delivered_orders|Sunday": 56.75,
+    "delivered_orders|Thursday": 119.5,
+    "delivered_orders|Tuesday": 97.75,
+    "delivered_orders|Wednesday": 111.0,
+    "merchandise_revenue|Friday": 12846.750064157583,
+    "merchandise_revenue|Monday": 12740.869137871981,
+    "merchandise_revenue|Saturday": 4386.124397793912,
+    "merchandise_revenue|Sunday": 7444.490939234091,
+    "merchandise_revenue|Thursday": 13662.363101058294,
+    "merchandise_revenue|Tuesday": 14307.00158169504,
+    "merchandise_revenue|Wednesday": 15702.884611145206
+  },
+  "holdout_high_demand_mae": {
+    "delivered_orders": 31.555555555555557,
+    "merchandise_revenue": 11125.09581237691
+  },
+  "interval_method": "Validation-only absolute residual quantiles by target and forecast day; fallback pools the horizon when a day has no residuals.",
+  "holdout_evaluation_invocations": 3
+}

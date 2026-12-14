@@ -67,6 +67,31 @@ clv:
   bootstrap_repeats: 500
   bootstrap_seed: 2026
 
+forecasting:
+  targets: [delivered_orders, merchandise_revenue]
+  forecast_horizons: [7, 14, 28]
+  primary_horizon: 28
+  seasonal_period: 7
+  minimum_training_days: 180
+  validation_folds: 4
+  backtest_step_days: 28
+  final_holdout_days: 28
+  bootstrap_n: 1000
+  prediction_interval_levels: [0.80, 0.95]
+  moving_average_window: 28
+  sarima_grid:
+    - [1, 0, 0]
+    - [1, 1, 0]
+  tree_max_depth: 2
+  tree_learning_rate: 0.05
+  tree_max_iter: 100
+  tree_min_samples_leaf: 20
+  nonnegative_method: clip_at_zero
+  week_ending: Sunday
+  rolling_origins: ["2018-04-11", "2018-05-09", "2018-06-06", "2018-07-04"]
+  final_origin: "2018-08-03"
+  random_state: 42
+
 monitoring:
   psi_alert: 0.2
   min_batch_size: 200

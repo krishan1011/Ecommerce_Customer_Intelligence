@@ -27,13 +27,15 @@ Python 3.11 capstone using Olist data and Neon PostgreSQL. Database credentials 
 - `src/features.py`: chronological snapshots, labels, and scoring features
 - `src/churn.py`, `src/metrics_churn.py`, `src/actions.py`: churn model, evaluation, and action matrix
 - `src/uplift.py`: experiment power analysis and explicitly simulated uplift
+- `src/forecasting.py`, `src/metrics_forecast.py`: daily/weekly forecasting, rolling backtests, metrics, and saved forecast artifacts
 - `data/processed/`: local intermediate parquet files
 - `models/`, `metrics/`: generated model artifacts and metrics; do not commit generated model files
 - `dvc.yaml`, `dvc.lock`: pipeline stages and reproducibility state
 - `docs/`, `notebooks/`: findings, model cards, experiment design, and executed notebooks
 - `tests/`: unit, data-contract, leakage, and marked database tests
+- `docs/forecast_design.md`, `docs/phase11_findings.md`, `docs/model_card_forecast.md`: Phase 11 protocol, results, and intended use
 
 ## Status
 
-- Phases 0-10: done.
-- Next: Phase 11 forecasting.
+- Phases 0-11: done.
+- Next: Phase 12 delivery delay prediction.

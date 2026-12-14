@@ -28,7 +28,7 @@ score:         ; python -m src.churn score
 build-scores:  ; python -m src.scores build
 segment-clv:  ; python -m src.segmentation run && python -m src.clv run
 segment:      ; python -m src.segmentation run
-forecast:     ; python -m src.forecast run
+forecast:     ; python -m dvc repro --single-item forecasting
 train-delay:  ; python -m src.delay train
 train-recsys: ; python -m src.recsys train
 train-nlp:    ; python -m src.nlp train
