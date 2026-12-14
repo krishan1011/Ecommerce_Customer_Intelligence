@@ -29,10 +29,16 @@ build-scores:  ; python -m src.scores build
 segment-clv:  ; python -m src.segmentation run && python -m src.clv run
 segment:      ; python -m src.segmentation run
 forecast:     ; python -m dvc repro --single-item forecasting
-train-delay:  ; python -m src.delay train
+train-delay:  ; .\.venv\Scripts\python.exe -m dvc repro --single-item train_delay
 train-recsys: ; python -m src.recsys train
 train-nlp:    ; python -m src.nlp train
 train-dl:     ; python -m src.dl train
 evaluate:     ; python -m src.evaluate
 monitor:      ; python -m monitoring.run_monitoring
 export-bi:    ; python -m src.evaluate export-bi
+
+features-delay: ; .\.venv\Scripts\python.exe -m dvc repro --single-item delay_features
+evaluate-delay: ; .\.venv\Scripts\python.exe -m dvc repro --single-item delay_evaluate
+score-delay: ; .\.venv\Scripts\python.exe -m dvc repro --single-item delay_score
+report-delay: ; .\.venv\Scripts\python.exe -m src.delay report
+.PHONY: features-delay evaluate-delay score-delay report-delay
