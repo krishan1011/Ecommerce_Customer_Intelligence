@@ -2,17 +2,31 @@
 
 import json
 
+import joblib
 import pandas as pd
 
-from .churn import score
-from .config import ROOT
+from .actions import assign_actions
+from .churn import ID_COLUMNS
+from .config import DATA_PROCESSED, MODELS_DIR, ROOT
+from .validation import validate_table
 
 
 def main():
-    score()
-    scores = pd.read_parquet(
-        ROOT / "data" / "processed" / "scores" / "customer_churn_scores.parquet"
+    model = joblib.load(MODELS_DIR / "churn_pipeline.joblib")
+    frame = pd.read_parquet(DATA_PROCESSED / "features" / "latest_customer_features.parquet")
+    scores = model.score(frame.drop(columns=ID_COLUMNS, errors="ignore"))
+    scores.insert(0, "customer_unique_id", frame["customer_unique_id"].astype(str).to_numpy())
+    scores["snapshot"] = pd.to_datetime(frame["snapshot"]).to_numpy()
+    scores["value_tier"] = (
+        pd.qcut(frame["monetary_total"].rank(method="first"), 3, labels=["low", "mid", "high"])
+        .astype(str)
+        .to_numpy()
     )
+    scores = assign_actions(frame, scores)
+    validate_table(scores, "customer_churn_scores")
+    output = DATA_PROCESSED / "scores" / "customer_churn_scores.parquet"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    scores.to_parquet(output, index=False)
     metrics = {
         "customers_scored": int(len(scores)),
         "snapshot": pd.to_datetime(scores["snapshot"]).min().date().isoformat(),

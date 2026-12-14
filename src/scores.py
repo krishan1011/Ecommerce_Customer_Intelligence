@@ -46,7 +46,7 @@ def build():
     ).astype(str)
     merged = assign_actions(features, merged)
     merged["snapshot"] = pd.to_datetime(features["snapshot"].iloc[0])
-    validate_table(merged, "customer_scores")
+    validate_table(merged, "customer_action_scores")
     output = score_dir / "customer_scores.parquet"
     merged.to_parquet(output, index=False)
 

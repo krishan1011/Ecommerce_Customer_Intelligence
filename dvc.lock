@@ -100,24 +100,24 @@ stages:
       size: 2379446
     - path: params.yaml
       hash: md5
-      md5: f417809c071d3fb6f4c896cd3cd14f96
-      size: 1257
+      md5: 34567018f0dcbea48a7f71485a326dc1
+      size: 2685
     - path: src/cleaning.py
       hash: md5
       md5: 09852f282b5091adfbf41337a0d6de7c
       size: 12634
     - path: src/config.py
       hash: md5
-      md5: bf8834bbd3260a4d903025f26ee8c340
-      size: 1234
+      md5: 54d33222035d2db0fe9e7b8147e84a45
+      size: 1265
     - path: src/extract.py
       hash: md5
-      md5: 7772ab383abcdbccad4b7a978e51df2d
-      size: 9314
+      md5: 60e9a752c897b465353eaaae39167cbe
+      size: 9492
     - path: src/validation.py
       hash: md5
-      md5: 45c66a5989d163ad5bf44ded06cc1659
-      size: 22614
+      md5: d6ac622334f77d6e86c1385cce179950
+      size: 25965
     params:
       params.yaml:
         cleaning:
@@ -186,16 +186,16 @@ stages:
       size: 16849932
     - path: params.yaml
       hash: md5
-      md5: f417809c071d3fb6f4c896cd3cd14f96
-      size: 1257
+      md5: 34567018f0dcbea48a7f71485a326dc1
+      size: 2685
     - path: src/config.py
       hash: md5
-      md5: bf8834bbd3260a4d903025f26ee8c340
-      size: 1234
+      md5: 54d33222035d2db0fe9e7b8147e84a45
+      size: 1265
     - path: src/validation.py
       hash: md5
-      md5: 45c66a5989d163ad5bf44ded06cc1659
-      size: 22614
+      md5: d6ac622334f77d6e86c1385cce179950
+      size: 25965
     params:
       params.yaml:
         common.analysis_end: '2018-08-31'
@@ -254,8 +254,8 @@ stages:
       size: 16849932
     - path: params.yaml
       hash: md5
-      md5: 302155fab4981b937963ef5b82491cf3
-      size: 1968
+      md5: 34567018f0dcbea48a7f71485a326dc1
+      size: 2685
     - path: src/config.py
       hash: md5
       md5: 54d33222035d2db0fe9e7b8147e84a45
@@ -270,8 +270,8 @@ stages:
       size: 6852
     - path: src/validation.py
       hash: md5
-      md5: 3ec0d942b08ff5390a303d47666d49c1
-      size: 23233
+      md5: d6ac622334f77d6e86c1385cce179950
+      size: 25965
     params:
       params.yaml:
         common.analysis_end: '2018-08-31'
@@ -308,12 +308,12 @@ stages:
       size: 4309947
     - path: params.yaml
       hash: md5
-      md5: 302155fab4981b937963ef5b82491cf3
-      size: 1968
+      md5: 34567018f0dcbea48a7f71485a326dc1
+      size: 2685
     - path: src/churn.py
       hash: md5
-      md5: 6d2a3499dbe55163f3812777d7ffb01b
-      size: 34550
+      md5: 3c203a202060e5900339c46efe7b09c3
+      size: 35439
     - path: src/config.py
       hash: md5
       md5: 54d33222035d2db0fe9e7b8147e84a45
@@ -385,16 +385,16 @@ stages:
       size: 2351
     - path: src/churn.py
       hash: md5
-      md5: cf5ec85d1e01a47be27be4188474fb03
-      size: 34562
+      md5: 3c203a202060e5900339c46efe7b09c3
+      size: 35439
     - path: src/scoring.py
       hash: md5
-      md5: 39b1fbb4e8b06d28e3f81f95927a13c1
-      size: 978
+      md5: 0db169cb32a252dac72afb2c7fe13792
+      size: 1802
     - path: src/validation.py
       hash: md5
-      md5: 95fd60e324e8a2e9aa21d0e11b5cd648
-      size: 25332
+      md5: d6ac622334f77d6e86c1385cce179950
+      size: 25965
     outs:
     - path: data/processed/scores/customer_churn_scores.parquet
       hash: md5
@@ -425,12 +425,12 @@ stages:
       size: 14547
     - path: params.yaml
       hash: md5
-      md5: 302155fab4981b937963ef5b82491cf3
-      size: 1968
+      md5: 34567018f0dcbea48a7f71485a326dc1
+      size: 2685
     - path: src/churn.py
       hash: md5
-      md5: 6d2a3499dbe55163f3812777d7ffb01b
-      size: 34550
+      md5: 3c203a202060e5900339c46efe7b09c3
+      size: 35439
     - path: src/uplift.py
       hash: md5
       md5: 284ac56e1323f3cf42ded6c26c731172
@@ -507,8 +507,8 @@ stages:
       size: 6852
     - path: src/validation.py
       hash: md5
-      md5: 95fd60e324e8a2e9aa21d0e11b5cd648
-      size: 25332
+      md5: d6ac622334f77d6e86c1385cce179950
+      size: 25965
     params:
       params.yaml:
         common.analysis_end: '2018-08-31'
@@ -580,8 +580,8 @@ stages:
       size: 2685
     - path: src/churn.py
       hash: md5
-      md5: cf5ec85d1e01a47be27be4188474fb03
-      size: 34562
+      md5: 3c203a202060e5900339c46efe7b09c3
+      size: 35439
     - path: src/clv.py
       hash: md5
       md5: 9a6fd16d1580746e46cf0d7fc8eb9688
@@ -596,8 +596,8 @@ stages:
       size: 4918
     - path: src/validation.py
       hash: md5
-      md5: 95fd60e324e8a2e9aa21d0e11b5cd648
-      size: 25332
+      md5: d6ac622334f77d6e86c1385cce179950
+      size: 25965
     params:
       params.yaml:
         clv:
@@ -656,12 +656,12 @@ stages:
       size: 2351
     - path: src/scores.py
       hash: md5
-      md5: db8617ab97cd342a88395bd6ac28d66b
-      size: 3620
+      md5: 114039c31a3c2565a16eb71372ac6403
+      size: 3627
     - path: src/validation.py
       hash: md5
-      md5: 95fd60e324e8a2e9aa21d0e11b5cd648
-      size: 25332
+      md5: d6ac622334f77d6e86c1385cce179950
+      size: 25965
     params:
       params.yaml:
         churn.economics:
