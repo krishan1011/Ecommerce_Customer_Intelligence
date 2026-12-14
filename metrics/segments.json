@@ -1,0 +1,600 @@
+{
+  "snapshot": "2018-09-01",
+  "scoring_customers": 93104,
+  "category_map": {
+    "agro_industry_and_commerce": "auto_tools_garden",
+    "air_conditioning": "other",
+    "art": "other",
+    "arts_and_craftmanship": "other",
+    "audio": "electronics_computers",
+    "auto": "auto_tools_garden",
+    "baby": "other",
+    "bed_bath_table": "home_furniture",
+    "books_general_interest": "sports_leisure_toys",
+    "books_imported": "sports_leisure_toys",
+    "books_technical": "sports_leisure_toys",
+    "cds_dvds_musicals": "sports_leisure_toys",
+    "christmas_supplies": "other",
+    "cine_photo": "other",
+    "computers": "electronics_computers",
+    "computers_accessories": "electronics_computers",
+    "consoles_games": "electronics_computers",
+    "construction_tools_construction": "auto_tools_garden",
+    "construction_tools_lights": "auto_tools_garden",
+    "construction_tools_safety": "auto_tools_garden",
+    "cool_stuff": "other",
+    "costruction_tools_garden": "auto_tools_garden",
+    "costruction_tools_tools": "auto_tools_garden",
+    "diapers_and_hygiene": "other",
+    "drinks": "other",
+    "dvds_blu_ray": "other",
+    "electronics": "electronics_computers",
+    "fashio_female_clothing": "fashion_beauty_health",
+    "fashion_bags_accessories": "fashion_beauty_health",
+    "fashion_childrens_clothes": "fashion_beauty_health",
+    "fashion_male_clothing": "fashion_beauty_health",
+    "fashion_shoes": "fashion_beauty_health",
+    "fashion_sport": "fashion_beauty_health",
+    "fashion_underwear_beach": "fashion_beauty_health",
+    "fixed_telephony": "electronics_computers",
+    "flowers": "other",
+    "food": "other",
+    "food_drink": "other",
+    "furniture_bedroom": "home_furniture",
+    "furniture_decor": "home_furniture",
+    "furniture_living_room": "home_furniture",
+    "furniture_mattress_and_upholstery": "home_furniture",
+    "garden_tools": "auto_tools_garden",
+    "health_beauty": "fashion_beauty_health",
+    "home_appliances": "home_furniture",
+    "home_appliances_2": "home_furniture",
+    "home_comfort_2": "home_furniture",
+    "home_confort": "home_furniture",
+    "home_construction": "home_furniture",
+    "housewares": "home_furniture",
+    "industry_commerce_and_business": "auto_tools_garden",
+    "kitchen_dining_laundry_garden_furniture": "home_furniture",
+    "la_cuisine": "other",
+    "luggage_accessories": "fashion_beauty_health",
+    "market_place": "other",
+    "music": "sports_leisure_toys",
+    "musical_instruments": "sports_leisure_toys",
+    "office_furniture": "home_furniture",
+    "party_supplies": "other",
+    "pc_gamer": "electronics_computers",
+    "perfumery": "fashion_beauty_health",
+    "pet_shop": "other",
+    "portateis_cozinha_e_preparadores_de_alimentos": "other",
+    "security_and_services": "auto_tools_garden",
+    "signaling_and_security": "auto_tools_garden",
+    "small_appliances": "electronics_computers",
+    "small_appliances_home_oven_and_coffee": "home_furniture",
+    "sports_leisure": "sports_leisure_toys",
+    "stationery": "other",
+    "tablets_printing_image": "electronics_computers",
+    "telephony": "electronics_computers",
+    "toys": "sports_leisure_toys",
+    "watches_gifts": "fashion_beauty_health"
+  },
+  "selection_rule": "stability threshold met; maximum silhouette",
+  "selected_k": 7,
+  "selected_model": "kmeans",
+  "category_onehot_selected": true,
+  "numeric_only_stability_ari": 0.8031072941390048,
+  "category_onehot_stability_ari": 0.9363975035836625,
+  "k_selection": [
+    {
+      "k": 3,
+      "inertia": 135501.03728259474,
+      "silhouette": 0.1812100847762827,
+      "davies_bouldin": 1.3608255329873913,
+      "stability_ari": 0.8747703607676212,
+      "stability_seed_and_bootstrap": [
+        0.014712789997484623,
+        0.9770506005291991,
+        0.9786246753895396,
+        0.9960240048391921,
+        0.9794121935391518,
+        0.9873049838513073,
+        0.9762640503916961,
+        0.9427448551885358,
+        0.9535930926925915,
+        0.9419723612575136
+      ]
+    },
+    {
+      "k": 4,
+      "inertia": 115082.66154766199,
+      "silhouette": 0.21869229142670346,
+      "davies_bouldin": 1.1969089708476524,
+      "stability_ari": 0.9360965840888816,
+      "stability_seed_and_bootstrap": [
+        0.9970263138451886,
+        0.9962837502038833,
+        0.982976418978257,
+        0.9842796755560517,
+        0.9924101989472542,
+        0.98739979820294,
+        0.98813772582296,
+        0.805011889283189,
+        0.8099705151736912,
+        0.8174695548753999
+      ]
+    },
+    {
+      "k": 5,
+      "inertia": 95024.36681999231,
+      "silhouette": 0.22267324945819364,
+      "davies_bouldin": 0.9704681055952179,
+      "stability_ari": 0.7471228668759685,
+      "stability_seed_and_bootstrap": [
+        0.28174327864719023,
+        0.9962863616718178,
+        0.2727614010499218,
+        0.9844622069495729,
+        0.9933210917548171,
+        0.3959496546320539,
+        0.8841641277099102,
+        0.6899238622926877,
+        0.9807755247790392,
+        0.9918411592726741
+      ]
+    },
+    {
+      "k": 6,
+      "inertia": 78536.96816783998,
+      "silhouette": 0.244792131315592,
+      "davies_bouldin": 0.8931323112282356,
+      "stability_ari": 0.6400465732889401,
+      "stability_seed_and_bootstrap": [
+        0.446087787194184,
+        0.9979900434602552,
+        0.3483961632555377,
+        0.44159231109782104,
+        0.42616480491913805,
+        0.9256940183024859,
+        0.9585273320302223,
+        0.4581507219202047,
+        0.9716977457904138,
+        0.42616480491913805
+      ]
+    },
+    {
+      "k": 7,
+      "inertia": 67293.21704105943,
+      "silhouette": 0.25427173619119886,
+      "davies_bouldin": 0.9239860398110983,
+      "stability_ari": 0.8031072941390048,
+      "stability_seed_and_bootstrap": [
+        0.9986493884554666,
+        0.9986493884554666,
+        0.9887880770167925,
+        0.9784995889974708,
+        0.4025806327788642,
+        0.4171319627736916,
+        0.9468395247573285,
+        0.9629514006749673,
+        0.9706696879323704,
+        0.3663132895476295
+      ]
+    },
+    {
+      "k": 8,
+      "inertia": 59346.1336217941,
+      "silhouette": 0.24936824909149308,
+      "davies_bouldin": 0.9206671260829979,
+      "stability_ari": 0.9059034533719214,
+      "stability_seed_and_bootstrap": [
+        0.9987132691145982,
+        0.9565120306317413,
+        0.9909276899706468,
+        0.9493941805755849,
+        0.9325846894027369,
+        0.9537994112169789,
+        0.4954949200500516,
+        0.9067244560288362,
+        0.9276373377066737,
+        0.9472465490213654
+      ]
+    }
+  ],
+  "gmm_comparison": {
+    "bic_table": [
+      {
+        "components": 1,
+        "bic": 118659.13923993504
+      },
+      {
+        "components": 2,
+        "bic": -735601.4620481406
+      },
+      {
+        "components": 3,
+        "bic": -751828.7029646983
+      },
+      {
+        "components": 4,
+        "bic": -1025173.8103573405
+      },
+      {
+        "components": 5,
+        "bic": -1046385.4437244155
+      },
+      {
+        "components": 6,
+        "bic": -1673051.9631937656
+      },
+      {
+        "components": 7,
+        "bic": -1775407.6622665282
+      },
+      {
+        "components": 8,
+        "bic": -1805101.3328126913
+      }
+    ],
+    "chosen_components": 8,
+    "best_bic": -1805101.3328126913,
+    "bic_improvement_vs_single": 1923760.4720526263,
+    "stability_ari": 0.5820694861118634,
+    "stability_repeats": [
+      0.5853988595545305,
+      0.631700395349595,
+      0.5282749358734116,
+      0.16615694882637116,
+      0.631700395349595,
+      0.4795983521123134,
+      0.9172804973122747,
+      0.4513182686244136,
+      0.714633104058064,
+      0.714633104058064
+    ],
+    "criterion": "Use GMM only if BIC improves by configured delta vs one component and stability exceeds selected KMeans by the configured gain.",
+    "selected": "kmeans"
+  },
+  "profiles": [
+    {
+      "segment_id": 0,
+      "size": 24387,
+      "revenue_total": 861800.82,
+      "mean_recency_days": 240.88187700708406,
+      "median_recency_days": 221.3211689814815,
+      "mean_frequency": 1.0,
+      "median_frequency": 1.0,
+      "mean_monetary_total": 35.33853364497478,
+      "median_monetary_total": 29.99,
+      "mean_avg_review_score": 4.3052445975314715,
+      "median_avg_review_score": 5.0,
+      "mean_has_review": 1.0,
+      "median_has_review": 1.0,
+      "mean_late_delivery_share": 0.0004510599909788002,
+      "median_late_delivery_share": 0.0,
+      "mean_freight_share": 0.35692064561787284,
+      "median_freight_share": 0.33555555555555555,
+      "mean_avg_installments": 1.7721326936482553,
+      "median_avg_installments": 1.0,
+      "customer_share": 0.2619328922495274,
+      "revenue_share": 0.0653819168643195,
+      "category_group_mode": "electronics_computers",
+      "segment_name": "Value-conscious customers",
+      "recommended_action": "Prefer low-cost service and cross-category discovery."
+    },
+    {
+      "segment_id": 1,
+      "size": 14406,
+      "revenue_total": 4317887.03,
+      "mean_recency_days": 256.54736078813613,
+      "median_recency_days": 250.6131076388889,
+      "mean_frequency": 1.0,
+      "median_frequency": 1.0,
+      "mean_monetary_total": 299.7283791475774,
+      "median_monetary_total": 189.0,
+      "mean_avg_review_score": 4.198563098708871,
+      "median_avg_review_score": 5.0,
+      "mean_has_review": 1.0,
+      "median_has_review": 1.0,
+      "mean_late_delivery_share": 0.001874219075385256,
+      "median_late_delivery_share": 0.0,
+      "mean_freight_share": 0.1279435353810473,
+      "median_freight_share": 0.11262626262626263,
+      "mean_avg_installments": 7.815146466749965,
+      "median_avg_installments": 8.0,
+      "customer_share": 0.15473019419144182,
+      "revenue_share": 0.32758350221224375,
+      "category_group_mode": "home_furniture",
+      "segment_name": "Dormant low-engagement buyers",
+      "recommended_action": "Use low-cost win-back tests only when expected profit is positive."
+    },
+    {
+      "segment_id": 2,
+      "size": 43703,
+      "revenue_total": 6122924.17,
+      "mean_recency_days": 235.85892229673615,
+      "median_recency_days": 220.10175925925927,
+      "mean_frequency": 1.0,
+      "median_frequency": 1.0,
+      "mean_monetary_total": 140.10306317644097,
+      "median_monetary_total": 104.0,
+      "mean_avg_review_score": 4.317037731963481,
+      "median_avg_review_score": 5.0,
+      "mean_has_review": 1.0,
+      "median_has_review": 1.0,
+      "mean_late_delivery_share": 0.0,
+      "median_late_delivery_share": 0.0,
+      "mean_freight_share": 0.1517200441749928,
+      "median_freight_share": 0.14893071000855435,
+      "mean_avg_installments": 1.8999611010685766,
+      "median_avg_installments": 1.0,
+      "customer_share": 0.4693998109640832,
+      "revenue_share": 0.4645255722191962,
+      "category_group_mode": "home_furniture",
+      "segment_name": "Home And Furniture value-conscious customers",
+      "recommended_action": "Prefer low-cost service and cross-category discovery."
+    },
+    {
+      "segment_id": 3,
+      "size": 599,
+      "revenue_total": 105382.8,
+      "mean_recency_days": 263.38722554566255,
+      "median_recency_days": 250.17590277777776,
+      "mean_frequency": 1.015025041736227,
+      "median_frequency": 1.0,
+      "mean_monetary_total": 175.93121869782973,
+      "median_monetary_total": 99.0,
+      "mean_avg_review_score": NaN,
+      "median_avg_review_score": NaN,
+      "mean_has_review": 0.0,
+      "median_has_review": 0.0,
+      "mean_late_delivery_share": 0.25375626043405675,
+      "median_late_delivery_share": 0.0,
+      "mean_freight_share": 0.20402356544104724,
+      "median_freight_share": 0.17536625067824202,
+      "mean_avg_installments": 3.2295492487479134,
+      "median_avg_installments": 2.0,
+      "customer_share": 0.006433665578278055,
+      "revenue_share": 0.007995037030168073,
+      "category_group_mode": "home_furniture",
+      "segment_name": "Delivery recovery candidates",
+      "recommended_action": "Resolve delivery issues and review feedback before any promotional contact."
+    },
+    {
+      "segment_id": 4,
+      "size": 7164,
+      "revenue_total": 1038282.47,
+      "mean_recency_days": 217.91052471236068,
+      "median_recency_days": 191.09193287037039,
+      "mean_frequency": 1.0,
+      "median_frequency": 1.0,
+      "mean_monetary_total": 144.93055136795087,
+      "median_monetary_total": 89.9,
+      "mean_avg_review_score": 2.552205471803462,
+      "median_avg_review_score": 2.0,
+      "mean_has_review": 1.0,
+      "median_has_review": 1.0,
+      "mean_late_delivery_share": 1.0,
+      "median_late_delivery_share": 1.0,
+      "mean_freight_share": 0.21170279253538601,
+      "median_freight_share": 0.18580522265362165,
+      "mean_avg_installments": 2.9505862646566166,
+      "median_avg_installments": 2.0,
+      "customer_share": 0.07694621068912184,
+      "revenue_share": 0.0787709834567346,
+      "category_group_mode": "home_furniture",
+      "segment_name": "Home And Furniture delivery recovery candidates",
+      "recommended_action": "Resolve delivery issues and review feedback before any promotional contact."
+    },
+    {
+      "segment_id": 5,
+      "size": 2780,
+      "revenue_total": 721972.84,
+      "mean_recency_days": 221.21538572475353,
+      "median_recency_days": 200.34072337962962,
+      "mean_frequency": 2.114388489208633,
+      "median_frequency": 2.0,
+      "mean_monetary_total": 259.7024604316547,
+      "median_monetary_total": 182.25,
+      "mean_avg_review_score": 4.2051598721023185,
+      "median_avg_review_score": 4.666666666666667,
+      "mean_has_review": 1.0,
+      "median_has_review": 1.0,
+      "mean_late_delivery_share": 0.06957576795706291,
+      "median_late_delivery_share": 0.0,
+      "mean_freight_share": 0.1986504391476215,
+      "median_freight_share": 0.17875276129646744,
+      "mean_avg_installments": 3.290450211259564,
+      "median_avg_installments": 2.3333333333333335,
+      "customer_share": 0.029859082316549237,
+      "revenue_share": 0.0547736403908001,
+      "category_group_mode": "home_furniture",
+      "segment_name": "High-value repeaters",
+      "recommended_action": "Offer loyalty and replenishment benefits when expected profit is positive."
+    },
+    {
+      "segment_id": 6,
+      "size": 65,
+      "revenue_total": 12777.0,
+      "mean_recency_days": 47.648332086894584,
+      "median_recency_days": 29.431273148148147,
+      "mean_frequency": 1.0,
+      "median_frequency": 1.0,
+      "mean_monetary_total": 196.56923076923076,
+      "median_monetary_total": 118.13,
+      "mean_avg_review_score": 2.453125,
+      "median_avg_review_score": 2.0,
+      "mean_has_review": 0.9846153846153847,
+      "median_has_review": 1.0,
+      "mean_late_delivery_share": NaN,
+      "median_late_delivery_share": NaN,
+      "mean_freight_share": 0.17602647533744034,
+      "median_freight_share": 0.1508656224237428,
+      "mean_avg_installments": 3.246153846153846,
+      "median_avg_installments": 2.0,
+      "customer_share": 0.0006981440109984534,
+      "revenue_share": 0.0009693478265377031,
+      "category_group_mode": "fashion_beauty_health",
+      "segment_name": "Growing repeat customers",
+      "recommended_action": "Support repeat behavior with relevant category reminders."
+    }
+  ],
+  "validation_outcome_exploratory": [
+    {
+      "segment_id": 0,
+      "n": 10337,
+      "positives": 71,
+      "repeat_rate": 0.00686853052142788
+    },
+    {
+      "segment_id": 1,
+      "n": 6658,
+      "positives": 58,
+      "repeat_rate": 0.00871132472213878
+    },
+    {
+      "segment_id": 2,
+      "n": 19215,
+      "positives": 104,
+      "repeat_rate": 0.005412438199323445
+    },
+    {
+      "segment_id": 3,
+      "n": 365,
+      "positives": 4,
+      "repeat_rate": 0.010958904109589041
+    },
+    {
+      "segment_id": 4,
+      "n": 1977,
+      "positives": 13,
+      "repeat_rate": 0.0065756196256954984
+    },
+    {
+      "segment_id": 5,
+      "n": 1148,
+      "positives": 37,
+      "repeat_rate": 0.032229965156794424
+    },
+    {
+      "segment_id": 6,
+      "n": 2366,
+      "positives": 16,
+      "repeat_rate": 0.006762468300929839
+    }
+  ],
+  "population_stability_no_labels": [
+    {
+      "segment_id": 0,
+      "scoring_share": 0.2619328922495274,
+      "2018-04-30_share": 0.24664824480605874,
+      "absolute_share_difference": 0.01528464744346869
+    },
+    {
+      "segment_id": 1,
+      "scoring_share": 0.15473019419144182,
+      "2018-04-30_share": 0.14668772022164714,
+      "absolute_share_difference": 0.008042473969794683
+    },
+    {
+      "segment_id": 2,
+      "scoring_share": 0.4693998109640832,
+      "2018-04-30_share": 0.45196426743863033,
+      "absolute_share_difference": 0.017435543525452846
+    },
+    {
+      "segment_id": 3,
+      "scoring_share": 0.006433665578278055,
+      "2018-04-30_share": 0.006944749038700528,
+      "absolute_share_difference": 0.0005110834604224734
+    },
+    {
+      "segment_id": 4,
+      "scoring_share": 0.07694621068912184,
+      "2018-04-30_share": 0.07706478354313785,
+      "absolute_share_difference": 0.00011857285401600803
+    },
+    {
+      "segment_id": 5,
+      "scoring_share": 0.029859082316549237,
+      "2018-04-30_share": 0.028875535476702196,
+      "absolute_share_difference": 0.000983546839847041
+    },
+    {
+      "segment_id": 6,
+      "scoring_share": 0.0006981440109984534,
+      "2018-04-30_share": 0.04181469947512318,
+      "absolute_share_difference": 0.041116555464124724
+    }
+  ],
+  "rfm_crosstab": [
+    {
+      "segment_id": 0,
+      "At risk": 0,
+      "Champions": 0,
+      "Lost": 9826,
+      "Loyal": 0,
+      "Potential loyalists": 0,
+      "Recent one-time buyers": 14561
+    },
+    {
+      "segment_id": 1,
+      "At risk": 0,
+      "Champions": 0,
+      "Lost": 5347,
+      "Loyal": 0,
+      "Potential loyalists": 0,
+      "Recent one-time buyers": 9059
+    },
+    {
+      "segment_id": 2,
+      "At risk": 0,
+      "Champions": 0,
+      "Lost": 17816,
+      "Loyal": 0,
+      "Potential loyalists": 0,
+      "Recent one-time buyers": 25887
+    },
+    {
+      "segment_id": 3,
+      "At risk": 1,
+      "Champions": 0,
+      "Lost": 182,
+      "Loyal": 6,
+      "Potential loyalists": 2,
+      "Recent one-time buyers": 408
+    },
+    {
+      "segment_id": 4,
+      "At risk": 0,
+      "Champions": 0,
+      "Lost": 2812,
+      "Loyal": 0,
+      "Potential loyalists": 0,
+      "Recent one-time buyers": 4352
+    },
+    {
+      "segment_id": 5,
+      "At risk": 1195,
+      "Champions": 59,
+      "Lost": 0,
+      "Loyal": 928,
+      "Potential loyalists": 598,
+      "Recent one-time buyers": 0
+    },
+    {
+      "segment_id": 6,
+      "At risk": 0,
+      "Champions": 0,
+      "Lost": 62,
+      "Loyal": 0,
+      "Potential loyalists": 0,
+      "Recent one-time buyers": 3
+    }
+  ],
+  "rfm_adjusted_rand_index": 0.03647014725939481,
+  "rfm_cramers_v": 0.4469003124731163,
+  "figures": [
+    "docs\\figures\\segments_standardized_means.png",
+    "docs\\figures\\segments_pca_communication.png",
+    "docs\\figures\\segments_k_selection.png"
+  ],
+  "mlflow_run_id": "214a961ebfed4a8b82b07ba05005ba0f"
+}

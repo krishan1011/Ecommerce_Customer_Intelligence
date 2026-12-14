@@ -38,6 +38,19 @@ def test_phase_parameters_exist_with_expected_types():
     assert 0 < churn["uplift"]["holdout_share"] < 1
     assert churn["uplift"]["n_sim_seeds"] > 0
 
+    segmentation = PARAMS["segmentation"]
+    assert segmentation["k_range"] == [3, 4, 5, 6, 7, 8]
+    assert segmentation["min_stability_ari"] == 0.80
+    assert segmentation["silhouette_sample_size"] == 10000
+    assert segmentation["stability_seed_repeats"] == 5
+    assert segmentation["stability_bootstrap_repeats"] == 5
+    clv = PARAMS["clv"]
+    assert clv["evaluation_horizon_days"] == 90
+    assert clv["penalizer_grid"]
+    assert clv["horizon_months"] == 12
+    assert clv["monthly_discount_rate"] == 0.01
+    assert clv["margin_rate"] == PARAMS["churn"]["economics"]["margin_rate"]
+
 
 def test_extraction_tuning_parameters_have_expected_types():
     extraction = PARAMS["extraction"]

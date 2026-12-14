@@ -38,6 +38,35 @@ churn:
     n_sim_seeds: 20
     sim_model_n_estimators: 30
 
+segmentation:
+  sample_size: 20000
+  k_range: [3, 4, 5, 6, 7, 8]
+  silhouette_sample_size: 10000
+  min_stability_ari: 0.80
+  stability_seed_repeats: 5
+  stability_bootstrap_repeats: 5
+  stability_bootstrap_fraction: 0.80
+  stability_n_init: 5
+  final_n_init: 20
+  category_stability_min_gain: 0.005
+  fallback_stability_tolerance: 0.02
+  gmm_max_components: 8
+  gmm_n_init: 2
+  gmm_max_iter: 100
+  gmm_min_bic_improvement: 10.0
+  gmm_min_stability_gain: 0.05
+  outcome_horizon_days: 90
+
+clv:
+  evaluation_horizon_days: 90
+  penalizer_grid: [0.0, 0.01, 0.1, 1.0]
+  gamma_gamma_penalizer_coef: 0.01
+  margin_rate: 0.20
+  monthly_discount_rate: 0.01
+  horizon_months: 12
+  bootstrap_repeats: 500
+  bootstrap_seed: 2026
+
 monitoring:
   psi_alert: 0.2
   min_batch_size: 200
