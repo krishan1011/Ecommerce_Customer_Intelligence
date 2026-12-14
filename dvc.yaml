@@ -245,6 +245,70 @@ stages:
       - metrics/forecast.json:
           cache: false
 
+  delay_features:
+    cmd: .\.venv\Scripts\python.exe -m src.delay build
+    deps:
+      - src/delay.py
+      - src/delay_features.py
+      - src/config.py
+      - src/features.py
+      - data/processed/orders_enriched.parquet
+      - data/processed/order_geo.parquet
+      - data/processed/products_enriched.parquet
+    params:
+      - delay
+    outs:
+      - data/processed/delay/features
+
+  train_delay:
+    cmd: .\.venv\Scripts\python.exe -m src.delay train
+    deps:
+      - src/delay.py
+      - src/metrics_delay.py
+      - src/config.py
+      - src/tracking.py
+      - data/processed/delay/features/order_features_train.parquet
+      - data/processed/delay/features/order_features_validation.parquet
+      - docs/delay_design.md
+    params:
+      - delay
+    outs:
+      - models/delay_pipeline.joblib
+      - data/processed/delay/model_manifest.json
+      - data/processed/delay/validation_predictions.parquet
+    metrics:
+      - metrics/delay.json:
+          cache: false
+      - metrics/delay_validation.json:
+          cache: false
+
+  delay_evaluate:
+    cmd: .\.venv\Scripts\python.exe -m src.delay evaluate
+    deps:
+      - src/delay.py
+      - src/metrics_delay.py
+      - models/delay_pipeline.joblib
+      - data/processed/delay/features/order_features_all.parquet
+      - data/processed/delay/model_manifest.json
+    outs:
+      - data/processed/delay/test_predictions.parquet
+      - data/processed/delay/evaluation_manifest.json
+      - data/processed/delay/test_evaluation.lock
+    metrics:
+      - metrics/delay_test.json:
+          cache: false
+
+  delay_score:
+    cmd: .\.venv\Scripts\python.exe -m src.delay score
+    deps:
+      - src/delay.py
+      - models/delay_pipeline.joblib
+      - data/processed/delay/features/order_features_all.parquet
+      - data/processed/delay/test_predictions.parquet
+    outs:
+      - data/processed/scores/order_delay_scores.parquet
+      - data/processed/scores/seller_delay_summary.parquet
+
 # Later phases:
 # train_churn:
 #   cmd: python -m src.churn train

@@ -792,3 +792,344 @@ stages:
       hash: md5
       md5: 9bfe5947fa3e2900e52d6d8b1334a1d4
       size: 98055
+  delay_features:
+    cmd: .\.venv\Scripts\python.exe -m src.delay build
+    deps:
+    - path: data/processed/order_geo.parquet
+      hash: md5
+      md5: a5fa3a2c15ae7554e5b97e43970f8a7a
+      size: 8489949
+    - path: data/processed/orders_enriched.parquet
+      hash: md5
+      md5: fd984152b5910a5ecb3305b78b8194a9
+      size: 14981179
+    - path: data/processed/products_enriched.parquet
+      hash: md5
+      md5: 2f6956e804a21f8ea18fcac8c7e03ca2
+      size: 2316806
+    - path: src/config.py
+      hash: md5
+      md5: 54d33222035d2db0fe9e7b8147e84a45
+      size: 1265
+    - path: src/delay.py
+      hash: md5
+      md5: 634f5426567cae7e1ed916f6e65bc912
+      size: 36298
+    - path: src/delay_features.py
+      hash: md5
+      md5: ac287b5f16ce4bbeaed6d2979c1a554e
+      size: 31885
+    - path: src/features.py
+      hash: md5
+      md5: 50fdffdd8efa8a94737cc3db97481f06
+      size: 47489
+    params:
+      params.yaml:
+        delay:
+          train_end: '2018-02-28'
+          validation_start: '2018-04-01'
+          validation_end: '2018-05-31'
+          test_start: '2018-07-01'
+          test_end: '2018-07-31'
+          observation_cutoff: '2018-10-17 13:22:46'
+          minimum_label_maturity_days: 30
+          seller_history_windows_days:
+          - 30
+          - 90
+          seller_smoothing_alpha: 20.0
+          cold_start_global_late_rate: 0.5
+          history_validation_folds:
+          - fit_end: '2017-03-31'
+            eval_start: '2017-05-01'
+            eval_end: '2017-06-30'
+          - fit_end: '2017-06-30'
+            eval_start: '2017-08-01'
+            eval_end: '2017-09-30'
+          - fit_end: '2017-09-30'
+            eval_start: '2017-10-01'
+            eval_end: '2017-11-30'
+          - fit_end: '2017-11-30'
+            eval_start: '2017-12-01'
+            eval_end: '2018-01-31'
+          - fit_end: '2018-01-31'
+            eval_start: '2018-02-01'
+            eval_end: '2018-02-28'
+          bootstrap_n: 1000
+          bootstrap_block_days: 7
+          top_k_shares:
+          - 0.05
+          - 0.1
+          - 0.2
+          primary_selection_metric: average_precision
+          calibration_folds: 5
+          isotonic_min_relative_brier_gain: 0.01
+          intervention_cost_brl: 3.0
+          estimated_avoidable_loss_brl: 30.0
+          assumed_intervention_effectiveness: 0.25
+          operational_capacity_share: 0.1
+          sensitivity_intervention_costs_brl:
+          - 1.0
+          - 3.0
+          - 5.0
+          sensitivity_avoidable_losses_brl:
+          - 15.0
+          - 30.0
+          - 60.0
+          sensitivity_effectiveness:
+          - 0.1
+          - 0.25
+          - 0.4
+          cv_folds: 5
+          logistic_c_values:
+          - 0.1
+          - 1.0
+          - 10.0
+          random_forest_grid:
+          - n_estimators: 200
+            max_depth: 8
+            min_samples_leaf: 20
+          - n_estimators: 300
+            max_depth: 12
+            min_samples_leaf: 10
+          - n_estimators: 300
+            max_depth: 16
+            min_samples_leaf: 20
+          hist_gradient_grid:
+          - max_iter: 100
+            max_leaf_nodes: 15
+            learning_rate: 0.05
+          - max_iter: 150
+            max_leaf_nodes: 15
+            learning_rate: 0.05
+          - max_iter: 150
+            max_leaf_nodes: 31
+            learning_rate: 0.05
+          lightgbm_grid:
+          - n_estimators: 200
+            num_leaves: 15
+            learning_rate: 0.05
+          - n_estimators: 300
+            num_leaves: 15
+            learning_rate: 0.05
+          - n_estimators: 300
+            num_leaves: 31
+            learning_rate: 0.03
+          random_state: 42
+    outs:
+    - path: data/processed/delay/features
+      hash: md5
+      md5: e976524ffb6c5d1437b8ca4f11015509.dir
+      size: 45179478
+      nfiles: 5
+  train_delay:
+    cmd: .\.venv\Scripts\python.exe -m src.delay train
+    deps:
+    - path: data/processed/delay/features/order_features_train.parquet
+      hash: md5
+      md5: 00cd7a631f8e8a1bd5e2beac66c5b19a
+      size: 14570111
+    - path: data/processed/delay/features/order_features_validation.parquet
+      hash: md5
+      md5: 0eda0f07fea8d8516c4089a1833fef77
+      size: 3737154
+    - path: docs/delay_design.md
+      hash: md5
+      md5: 0dc5d2f85978a76fd36242f82d6b75c5
+      size: 6958
+    - path: src/config.py
+      hash: md5
+      md5: 54d33222035d2db0fe9e7b8147e84a45
+      size: 1265
+    - path: src/delay.py
+      hash: md5
+      md5: 634f5426567cae7e1ed916f6e65bc912
+      size: 36298
+    - path: src/metrics_delay.py
+      hash: md5
+      md5: 3b043b147b68cd13604ceef27de78105
+      size: 6372
+    - path: src/tracking.py
+      hash: md5
+      md5: 4355d03df93a6c57d1992c39da60809e
+      size: 6852
+    params:
+      params.yaml:
+        delay:
+          train_end: '2018-02-28'
+          validation_start: '2018-04-01'
+          validation_end: '2018-05-31'
+          test_start: '2018-07-01'
+          test_end: '2018-07-31'
+          observation_cutoff: '2018-10-17 13:22:46'
+          minimum_label_maturity_days: 30
+          seller_history_windows_days:
+          - 30
+          - 90
+          seller_smoothing_alpha: 20.0
+          cold_start_global_late_rate: 0.5
+          history_validation_folds:
+          - fit_end: '2017-03-31'
+            eval_start: '2017-05-01'
+            eval_end: '2017-06-30'
+          - fit_end: '2017-06-30'
+            eval_start: '2017-08-01'
+            eval_end: '2017-09-30'
+          - fit_end: '2017-09-30'
+            eval_start: '2017-10-01'
+            eval_end: '2017-11-30'
+          - fit_end: '2017-11-30'
+            eval_start: '2017-12-01'
+            eval_end: '2018-01-31'
+          - fit_end: '2018-01-31'
+            eval_start: '2018-02-01'
+            eval_end: '2018-02-28'
+          bootstrap_n: 1000
+          bootstrap_block_days: 7
+          top_k_shares:
+          - 0.05
+          - 0.1
+          - 0.2
+          primary_selection_metric: average_precision
+          calibration_folds: 5
+          isotonic_min_relative_brier_gain: 0.01
+          intervention_cost_brl: 3.0
+          estimated_avoidable_loss_brl: 30.0
+          assumed_intervention_effectiveness: 0.25
+          operational_capacity_share: 0.1
+          sensitivity_intervention_costs_brl:
+          - 1.0
+          - 3.0
+          - 5.0
+          sensitivity_avoidable_losses_brl:
+          - 15.0
+          - 30.0
+          - 60.0
+          sensitivity_effectiveness:
+          - 0.1
+          - 0.25
+          - 0.4
+          cv_folds: 5
+          logistic_c_values:
+          - 0.1
+          - 1.0
+          - 10.0
+          random_forest_grid:
+          - n_estimators: 200
+            max_depth: 8
+            min_samples_leaf: 20
+          - n_estimators: 300
+            max_depth: 12
+            min_samples_leaf: 10
+          - n_estimators: 300
+            max_depth: 16
+            min_samples_leaf: 20
+          hist_gradient_grid:
+          - max_iter: 100
+            max_leaf_nodes: 15
+            learning_rate: 0.05
+          - max_iter: 150
+            max_leaf_nodes: 15
+            learning_rate: 0.05
+          - max_iter: 150
+            max_leaf_nodes: 31
+            learning_rate: 0.05
+          lightgbm_grid:
+          - n_estimators: 200
+            num_leaves: 15
+            learning_rate: 0.05
+          - n_estimators: 300
+            num_leaves: 15
+            learning_rate: 0.05
+          - n_estimators: 300
+            num_leaves: 31
+            learning_rate: 0.03
+          random_state: 42
+    outs:
+    - path: data/processed/delay/model_manifest.json
+      hash: md5
+      md5: f2be667ed38e38efee97413f01130445
+      size: 30597
+    - path: data/processed/delay/validation_predictions.parquet
+      hash: md5
+      md5: 6a41ee509dba002a0dc3ce8f62c4c991
+      size: 1168276
+    - path: metrics/delay.json
+      hash: md5
+      md5: b94451a88d38c5b0954d936a9ea811db
+      size: 1145
+    - path: metrics/delay_validation.json
+      hash: md5
+      md5: b94451a88d38c5b0954d936a9ea811db
+      size: 1145
+    - path: models/delay_pipeline.joblib
+      hash: md5
+      md5: a1cf84aaeed1d25cb4abc275e382d16c
+      size: 26907
+  delay_evaluate:
+    cmd: .\.venv\Scripts\python.exe -m src.delay evaluate
+    deps:
+    - path: data/processed/delay/features/order_features_all.parquet
+      hash: md5
+      md5: 2ff21825fa5b86a3298c17cb7a06c9da
+      size: 25087085
+    - path: data/processed/delay/model_manifest.json
+      hash: md5
+      md5: f2be667ed38e38efee97413f01130445
+      size: 30597
+    - path: models/delay_pipeline.joblib
+      hash: md5
+      md5: a1cf84aaeed1d25cb4abc275e382d16c
+      size: 26907
+    - path: src/delay.py
+      hash: md5
+      md5: 634f5426567cae7e1ed916f6e65bc912
+      size: 36298
+    - path: src/metrics_delay.py
+      hash: md5
+      md5: 3b043b147b68cd13604ceef27de78105
+      size: 6372
+    outs:
+    - path: data/processed/delay/evaluation_manifest.json
+      hash: md5
+      md5: e94000a996b42ed7cc8278f526dd10b5
+      size: 46974
+    - path: data/processed/delay/test_evaluation.lock
+      hash: md5
+      md5: e94000a996b42ed7cc8278f526dd10b5
+      size: 46974
+    - path: data/processed/delay/test_predictions.parquet
+      hash: md5
+      md5: f28552fe1bd101df1b41b7e4174a72a5
+      size: 679839
+    - path: metrics/delay_test.json
+      hash: md5
+      md5: 9bcb73fd5ead33d9e8cadb399bfb63ee
+      size: 43878
+  delay_score:
+    cmd: .\.venv\Scripts\python.exe -m src.delay score
+    deps:
+    - path: data/processed/delay/features/order_features_all.parquet
+      hash: md5
+      md5: 2ff21825fa5b86a3298c17cb7a06c9da
+      size: 25087085
+    - path: data/processed/delay/test_predictions.parquet
+      hash: md5
+      md5: f28552fe1bd101df1b41b7e4174a72a5
+      size: 679839
+    - path: models/delay_pipeline.joblib
+      hash: md5
+      md5: a1cf84aaeed1d25cb4abc275e382d16c
+      size: 26907
+    - path: src/delay.py
+      hash: md5
+      md5: 634f5426567cae7e1ed916f6e65bc912
+      size: 36298
+    outs:
+    - path: data/processed/scores/order_delay_scores.parquet
+      hash: md5
+      md5: 10f9da88c77346336456db00cc1d399b
+      size: 11390431
+    - path: data/processed/scores/seller_delay_summary.parquet
+      hash: md5
+      md5: 1eb27d55bb649b9393350073249f943b
+      size: 61158
