@@ -92,6 +92,52 @@ forecasting:
   final_origin: "2018-08-03"
   random_state: 42
 
+delay:
+  train_end: "2018-02-28"
+  validation_start: "2018-04-01"
+  validation_end: "2018-05-31"
+  test_start: "2018-07-01"
+  test_end: "2018-07-31"
+  observation_cutoff: "2018-10-17 13:22:46"
+  minimum_label_maturity_days: 30
+  seller_history_windows_days: [30, 90]
+  seller_smoothing_alpha: 20.0
+  cold_start_global_late_rate: 0.50
+  history_validation_folds:
+    - {fit_end: "2017-03-31", eval_start: "2017-05-01", eval_end: "2017-06-30"}
+    - {fit_end: "2017-06-30", eval_start: "2017-08-01", eval_end: "2017-09-30"}
+    - {fit_end: "2017-09-30", eval_start: "2017-10-01", eval_end: "2017-11-30"}
+    - {fit_end: "2017-11-30", eval_start: "2017-12-01", eval_end: "2018-01-31"}
+    - {fit_end: "2018-01-31", eval_start: "2018-02-01", eval_end: "2018-02-28"}
+  bootstrap_n: 1000
+  bootstrap_block_days: 7
+  top_k_shares: [0.05, 0.10, 0.20]
+  primary_selection_metric: average_precision
+  calibration_folds: 5
+  isotonic_min_relative_brier_gain: 0.01
+  intervention_cost_brl: 3.0
+  estimated_avoidable_loss_brl: 30.0
+  assumed_intervention_effectiveness: 0.25
+  operational_capacity_share: 0.10
+  sensitivity_intervention_costs_brl: [1.0, 3.0, 5.0]
+  sensitivity_avoidable_losses_brl: [15.0, 30.0, 60.0]
+  sensitivity_effectiveness: [0.10, 0.25, 0.40]
+  cv_folds: 5
+  logistic_c_values: [0.1, 1.0, 10.0]
+  random_forest_grid:
+    - {n_estimators: 200, max_depth: 8, min_samples_leaf: 20}
+    - {n_estimators: 300, max_depth: 12, min_samples_leaf: 10}
+    - {n_estimators: 300, max_depth: 16, min_samples_leaf: 20}
+  hist_gradient_grid:
+    - {max_iter: 100, max_leaf_nodes: 15, learning_rate: 0.05}
+    - {max_iter: 150, max_leaf_nodes: 15, learning_rate: 0.05}
+    - {max_iter: 150, max_leaf_nodes: 31, learning_rate: 0.05}
+  lightgbm_grid:
+    - {n_estimators: 200, num_leaves: 15, learning_rate: 0.05}
+    - {n_estimators: 300, num_leaves: 15, learning_rate: 0.05}
+    - {n_estimators: 300, num_leaves: 31, learning_rate: 0.03}
+  random_state: 42
+
 monitoring:
   psi_alert: 0.2
   min_batch_size: 200

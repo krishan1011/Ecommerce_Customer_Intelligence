@@ -61,6 +61,14 @@ def test_phase_parameters_exist_with_expected_types():
     assert forecasting["final_holdout_days"] == 28
     assert forecasting["bootstrap_n"] > 0
 
+    delay = PARAMS["delay"]
+    assert delay["train_end"] < delay["validation_start"]
+    assert delay["validation_end"] < delay["test_start"]
+    assert delay["seller_history_windows_days"] == [30, 90]
+    assert delay["bootstrap_n"] > 0
+    assert 0 < delay["operational_capacity_share"] < 1
+    assert delay["isotonic_min_relative_brier_gain"] == 0.01
+
 
 def test_extraction_tuning_parameters_have_expected_types():
     extraction = PARAMS["extraction"]
