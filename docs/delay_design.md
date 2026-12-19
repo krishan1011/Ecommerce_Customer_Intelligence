@@ -44,10 +44,18 @@ Products contribute only static catalog metadata and missingness indicators. Ret
 
 ## Model selection, calibration, and intervention policy
 
-Compare the training-prior dummy, regularized logistic regression, random forest, HistGradientBoosting, LightGBM when installed, and XGBoost only if already available. Fit all imputation, missingness, encoding, scaling, and feature transforms on each training fold. Primary selection is validation average precision. Choose sigmoid calibration unless isotonic lowers validation Brier by more than the configured 1% relative requirement.
+Compare the training-prior dummy, regularized logistic regression, random forest, HistGradientBoosting, LightGBM when installed, and XGBoost only if already available. Fit all imputation, missingness, encoding, scaling, and feature transforms on each training fold. Primary selection is validation average precision. Choose sigmoid calibration unless isotonic lowers mean forward-fold Brier by more than the configured 1% relative requirement.
 
 Freeze the capacity policies at the top 5%, 10%, and 20% of validation risk. The cost policy and sensitivity cases use explicitly hypothetical assumptions in `params.yaml`; negative expected value permits no intervention. Predicted risk identifies orders for review but does not establish that intervention prevents delay.
 
-## Final evaluation checkpoint
+## Calibration audit
 
-Before opening test labels, save the final model and a manifest with model/data hashes, predictor list, split dates, calibration, thresholds, and validation metrics. Exercise JSON report serialization with synthetic examples first. Generate test predictions once and atomically save the prediction parquet, evaluation manifest, and guard marker before test metrics or plots. Reporting, scoring, plotting, MLflow registration, and DVC packaging consume saved predictions. Existing prediction/guard artifacts block new inference; reporting may resume from those saved rows without retraining or rerunning inference.
+The five expanding fits produce training predictions on later blocks. For each of the last four blocks, calibrators fit only on earlier block predictions whose outcomes matured before that block began. Compare mean Brier across these four checks. Fit the selected method on all mature out-of-fold predictions. The sigmoid estimates a common nonnegative slope with an intercept per fold, then uses one serving intercept matching mean out-of-fold prevalence. This removes between-fold base-rate shifts from slope estimation. A development attempt with a single pooled intercept inverted the ranking. Its validation average precision was 0.0418, and it never scored July.
+
+## Final evaluation checkpoint and retraction
+
+Version 1 exhausted July before this audit. The July model, predictions, feature files and reports remain recoverable via Git revision `e88b994` and its DVC lock. The original seller smoothing code aligned retained source indices with newly numbered seller/order pairs. The original provenance columns described the correct order's history even when the rate used another order's prior. Mixed datetime units also emptied rolling windows. The corrected training run has **no independent test result**. Never substitute July predictions from version 1 for results of the corrected model.
+
+The committed receipt in `docs/delay_holdout_receipt.json` sits outside every DVC output. The evaluator refuses an existing receipt, prediction file or manifest, reserves the receipt exclusively before inference and atomically replaces the prediction file. The frozen evaluation stage has persistent outputs. Reporting verifies the saved prediction hash and model identity and reads the original evaluation manifest. Scoring publishes validation rows only and does not consume July features. The test feature file exists solely for audit.
+
+Use the Python 3.11 virtual environment. Restore the saved stages with targeted DVC pulls. To reproduce development work, run the individual Makefile targets for features, training, scoring, reporting and explanations. Training registers a new development version. Routine reporting and notebook execution require no training. The database extract remains frozen.

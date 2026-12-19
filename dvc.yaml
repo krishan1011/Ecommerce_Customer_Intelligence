@@ -255,10 +255,25 @@ stages:
       - data/processed/orders_enriched.parquet
       - data/processed/order_geo.parquet
       - data/processed/products_enriched.parquet
+      - data/processed/customer_orders.parquet
+      - data/processed/manifest.json
     params:
-      - delay
+      - common.valid_statuses
+      - delay.train_end
+      - delay.validation_start
+      - delay.validation_end
+      - delay.test_start
+      - delay.test_end
+      - delay.observation_cutoff
+      - delay.seller_history_windows_days
+      - delay.seller_smoothing_alpha
+      - delay.cold_start_global_late_rate
     outs:
-      - data/processed/delay/features
+      - data/processed/delay/order_features_all.parquet
+      - data/processed/delay/order_features_train.parquet
+      - data/processed/delay/order_features_val.parquet
+      - data/processed/delay/order_features_test.parquet
+      - data/processed/delay/feature_build_manifest.json
 
   train_delay:
     cmd: .\.venv\Scripts\python.exe -m src.delay train
@@ -267,11 +282,42 @@ stages:
       - src/metrics_delay.py
       - src/config.py
       - src/tracking.py
-      - data/processed/delay/features/order_features_train.parquet
-      - data/processed/delay/features/order_features_validation.parquet
-      - docs/delay_design.md
+      - src/delay_reporting.py
+      - data/processed/delay/order_features_train.parquet
+      - data/processed/delay/order_features_val.parquet
+      - src/delay_features.py
     params:
-      - delay
+      - delay.train_end
+      - delay.validation_start
+      - delay.validation_end
+      - delay.test_start
+      - delay.test_end
+      - delay.observation_cutoff
+      - delay.seller_history_windows_days
+      - delay.seller_smoothing_alpha
+      - delay.cold_start_global_late_rate
+      - delay.history_validation_folds
+      - delay.bootstrap_n
+      - delay.bootstrap_block_days
+      - delay.top_k_shares
+      - delay.primary_selection_metric
+      - delay.calibration_folds
+      - delay.min_fold_rows
+      - delay.encoder_min_frequency
+      - delay.max_iter
+      - delay.platt_c
+      - delay.band_quantiles
+      - delay.xgboost_grid
+      - delay.isotonic_min_relative_brier_gain
+      - delay.intervention_cost_brl
+      - delay.estimated_avoidable_loss_brl
+      - delay.assumed_intervention_effectiveness
+      - delay.operational_capacity_share
+      - delay.logistic_c_values
+      - delay.random_forest_grid
+      - delay.hist_gradient_grid
+      - delay.lightgbm_grid
+      - delay.random_state
     outs:
       - models/delay_pipeline.joblib
       - data/processed/delay/model_manifest.json
@@ -283,42 +329,77 @@ stages:
           cache: false
 
   delay_evaluate:
+    frozen: true
     cmd: .\.venv\Scripts\python.exe -m src.delay evaluate
     deps:
-      - src/delay.py
-      - src/metrics_delay.py
-      - models/delay_pipeline.joblib
-      - data/processed/delay/features/order_features_all.parquet
-      - data/processed/delay/model_manifest.json
+      - docs/delay_holdout_receipt.json
     outs:
-      - data/processed/delay/test_predictions.parquet
-      - data/processed/delay/evaluation_manifest.json
-      - data/processed/delay/test_evaluation.lock
-    metrics:
-      - metrics/delay_test.json:
-          cache: false
+      - data/processed/delay/test_predictions.parquet:
+          persist: true
+      - data/processed/delay/evaluation_manifest.json:
+          persist: true
+      - data/processed/delay/test_evaluation.lock:
+          persist: true
 
   delay_score:
     cmd: .\.venv\Scripts\python.exe -m src.delay score
     deps:
       - src/delay.py
+      - src/delay_reporting.py
       - models/delay_pipeline.joblib
-      - data/processed/delay/features/order_features_all.parquet
-      - data/processed/delay/test_predictions.parquet
+      - data/processed/delay/model_manifest.json
+      - data/processed/delay/order_features_val.parquet
+      - data/processed/delay/validation_predictions.parquet
     outs:
       - data/processed/scores/order_delay_scores.parquet
       - data/processed/scores/seller_delay_summary.parquet
 
-# Later phases:
-# train_churn:
-#   cmd: python -m src.churn train
-#   deps: [src/churn.py, data/processed/clean]
-# train_delay:
-#   cmd: python -m src.delay train
-#   deps: [src/delay.py, data/processed/clean]
-# forecast:
-#   cmd: python -m src.forecast run
-#   deps: [src/forecast.py, data/processed/clean]
-# evaluate:
-#   cmd: python -m src.evaluate
-#   deps: [src/evaluate.py, metrics]
+  delay_report:
+    cmd: .\.venv\Scripts\python.exe -m src.delay report
+    deps:
+      - src/delay.py
+      - src/delay_reporting.py
+      - src/metrics_delay.py
+      - docs/delay_holdout_receipt.json
+      - models/delay_pipeline.joblib
+      - data/processed/delay/model_manifest.json
+      - data/processed/delay/order_features_val.parquet
+      - data/processed/delay/validation_predictions.parquet
+      - data/processed/delay/test_predictions.parquet
+      - data/processed/delay/evaluation_manifest.json
+    params:
+      - delay.min_slice_positives
+      - delay.top_k_shares
+      - delay.operational_capacity_share
+      - delay.intervention_cost_brl
+      - delay.estimated_avoidable_loss_brl
+      - delay.assumed_intervention_effectiveness
+      - delay.sensitivity_intervention_costs_brl
+      - delay.sensitivity_avoidable_losses_brl
+      - delay.sensitivity_effectiveness
+    metrics:
+      - metrics/delay_test.json:
+          cache: false
+      - metrics/delay_development.json:
+          cache: false
+      - metrics/delay_economic_sensitivity.json:
+          cache: false
+
+  delay_explain:
+    cmd: .\.venv\Scripts\python.exe -m src.delay_explain
+    deps:
+      - src/delay.py
+      - src/delay_reporting.py
+      - src/delay_explain.py
+      - models/delay_pipeline.joblib
+      - data/processed/delay/model_manifest.json
+      - data/processed/delay/order_features_train.parquet
+      - data/processed/delay/order_features_val.parquet
+      - data/processed/delay/validation_predictions.parquet
+    params:
+      - delay.shap_rows
+      - delay.permutation_repeats
+      - delay.random_state
+    metrics:
+      - metrics/delay_explanations.json:
+          cache: false

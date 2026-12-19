@@ -40,5 +40,6 @@ export-bi:    ; python -m src.evaluate export-bi
 features-delay: ; .\.venv\Scripts\python.exe -m dvc repro --single-item delay_features
 evaluate-delay: ; .\.venv\Scripts\python.exe -m dvc repro --single-item delay_evaluate
 score-delay: ; .\.venv\Scripts\python.exe -m dvc repro --single-item delay_score
-report-delay: ; .\.venv\Scripts\python.exe -m src.delay report
-.PHONY: features-delay evaluate-delay score-delay report-delay
+report-delay: ; .\.venv\Scripts\python.exe -m dvc repro --single-item delay_report
+explain-delay: ; .\.venv\Scripts\python.exe -m dvc repro --single-item delay_explain
+.PHONY: features-delay evaluate-delay score-delay report-delay explain-delay

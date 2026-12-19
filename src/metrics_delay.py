@@ -8,17 +8,22 @@ from sklearn.metrics import (
     average_precision_score,
     brier_score_loss,
     confusion_matrix,
+    f1_score,
     precision_score,
     recall_score,
     roc_auc_score,
 )
+
+from .config import PARAMS
+
+DELAY = PARAMS["delay"]
 
 
 def _number(value):
     return float(value) if np.isfinite(value) else None
 
 
-def metrics_at_k(y_true, probability, shares=(0.05, 0.10, 0.20)):
+def metrics_at_k(y_true, probability, shares=DELAY["top_k_shares"]):
     y = np.asarray(y_true, dtype=int)
     p = np.asarray(probability, dtype=float)
     order = np.argsort(-p, kind="stable")
@@ -53,6 +58,7 @@ def classification_metrics(y_true, probability, threshold=0.5):
         "brier": _number(brier_score_loss(y, p)),
         "precision": _number(precision_score(y, prediction, zero_division=0)),
         "recall": _number(recall_score(y, prediction, zero_division=0)),
+        "f1": float(f1_score(y, prediction, zero_division=0)),
         "confusion_matrix": cm,
         "top_k": metrics_at_k(y, p),
     }
@@ -93,7 +99,13 @@ def assign_bands(probability, low_threshold, high_threshold):
 
 
 def block_bootstrap_ci(
-    y_true, probability, purchase_ts, *, n_bootstrap=1000, block_days=7, seed=42
+    y_true,
+    probability,
+    purchase_ts,
+    *,
+    n_bootstrap=DELAY["bootstrap_n"],
+    block_days=DELAY["bootstrap_block_days"],
+    seed=DELAY["random_state"],
 ):
     """Percentile CI from shared resampled contiguous calendar blocks."""
     y = np.asarray(y_true, dtype=int)
@@ -132,7 +144,14 @@ def block_bootstrap_ci(
 
 
 def paired_block_bootstrap_verdict(
-    y_true, probability_a, probability_b, purchase_ts, *, n_bootstrap=1000, block_days=7, seed=42
+    y_true,
+    probability_a,
+    probability_b,
+    purchase_ts,
+    *,
+    n_bootstrap=DELAY["bootstrap_n"],
+    block_days=DELAY["bootstrap_block_days"],
+    seed=DELAY["random_state"],
 ):
     """Paired AP difference interval using identical date-block samples for both models."""
     y = np.asarray(y_true, dtype=int)

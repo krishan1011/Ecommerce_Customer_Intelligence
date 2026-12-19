@@ -1406,5 +1406,8 @@
     "block_days": 7,
     "bootstrap_replicates": 1000,
     "effective_replicates": 1000
-  }
+  },
+  "status": "RETRACTED - misaligned historical seller priors. July is closed.",
+  "model_hash": "dd3319067bb0899753f10c5b24ec2633985e18d680727856023fa7113e1fa21c",
+  "f1": 0.0
 }

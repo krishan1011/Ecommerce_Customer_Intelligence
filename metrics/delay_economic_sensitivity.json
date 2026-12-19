@@ -1,5 +1,5 @@
 {
-  "title": "Validation-only economic sensitivity; all effects are assumed and SIMULATED",
+  "title": "SIMULATED validation scenarios. Intervention effects are assumed.",
   "scenarios": [
     {
       "cost_brl": 1.0,
@@ -7,116 +7,105 @@
       "effectiveness": 0.1,
       "threshold": null,
       "flagged": 0,
-      "flagged_share": 0.0,
       "expected_value_brl": 0.0,
       "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "simulated_net_brl": 0.0
     },
     {
       "cost_brl": 1.0,
       "avoidable_loss_brl": 15.0,
       "effectiveness": 0.25,
-      "threshold": null,
-      "flagged": 0,
-      "flagged_share": 0.0,
-      "expected_value_brl": 0.0,
-      "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
-    },
-    {
-      "cost_brl": 1.0,
-      "avoidable_loss_brl": 15.0,
-      "effectiveness": 0.4,
-      "threshold": null,
-      "flagged": 0,
-      "flagged_share": 0.0,
-      "expected_value_brl": 0.0,
-      "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
-    },
-    {
-      "cost_brl": 1.0,
-      "avoidable_loss_brl": 30.0,
-      "effectiveness": 0.1,
-      "threshold": null,
-      "flagged": 0,
-      "flagged_share": 0.0,
-      "expected_value_brl": 0.0,
-      "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
-    },
-    {
-      "cost_brl": 1.0,
-      "avoidable_loss_brl": 30.0,
-      "effectiveness": 0.25,
-      "threshold": null,
-      "flagged": 0,
-      "flagged_share": 0.0,
-      "expected_value_brl": 0.0,
-      "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
-    },
-    {
-      "cost_brl": 1.0,
-      "avoidable_loss_brl": 30.0,
-      "effectiveness": 0.4,
-      "threshold": 0.08735085363128375,
+      "threshold": 0.3644441660717308,
+      "expected_value_brl": 612.1035367455704,
       "flagged": 1351,
       "flagged_share": 0.09993342702862638,
-      "expected_value_brl": 79.91438614913905,
-      "validation_late_flagged": 294,
-      "simulated_prevented_lates": 117.60000000000001,
-      "simulated_net_value_using_observed_validation_labels_brl": 2177.0000000000005,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "assumption_based": true,
+      "validation_late_flagged": 269,
+      "simulated_net_brl": -342.25
     },
     {
       "cost_brl": 1.0,
-      "avoidable_loss_brl": 60.0,
-      "effectiveness": 0.1,
-      "threshold": null,
-      "flagged": 0,
-      "flagged_share": 0.0,
-      "expected_value_brl": 0.0,
-      "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
-    },
-    {
-      "cost_brl": 1.0,
-      "avoidable_loss_brl": 60.0,
-      "effectiveness": 0.25,
-      "threshold": 0.08735085363128375,
+      "avoidable_loss_brl": 15.0,
+      "effectiveness": 0.4,
+      "threshold": 0.3644441660717308,
+      "expected_value_brl": 1789.9656587929126,
       "flagged": 1351,
       "flagged_share": 0.09993342702862638,
-      "expected_value_brl": 437.64298268642375,
-      "validation_late_flagged": 294,
-      "simulated_prevented_lates": 73.5,
-      "simulated_net_value_using_observed_validation_labels_brl": 3059.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "assumption_based": true,
+      "validation_late_flagged": 269,
+      "simulated_net_brl": 263.0000000000002
+    },
+    {
+      "cost_brl": 1.0,
+      "avoidable_loss_brl": 30.0,
+      "effectiveness": 0.1,
+      "threshold": 0.3644441660717308,
+      "expected_value_brl": 219.4828293964564,
+      "flagged": 1351,
+      "flagged_share": 0.09993342702862638,
+      "assumption_based": true,
+      "validation_late_flagged": 269,
+      "simulated_net_brl": -543.9999999999999
+    },
+    {
+      "cost_brl": 1.0,
+      "avoidable_loss_brl": 30.0,
+      "effectiveness": 0.25,
+      "threshold": 0.3644441660717308,
+      "expected_value_brl": 2575.2070734911404,
+      "flagged": 1351,
+      "flagged_share": 0.09993342702862638,
+      "assumption_based": true,
+      "validation_late_flagged": 269,
+      "simulated_net_brl": 666.5
+    },
+    {
+      "cost_brl": 1.0,
+      "avoidable_loss_brl": 30.0,
+      "effectiveness": 0.4,
+      "threshold": 0.3644441660717308,
+      "expected_value_brl": 4930.931317585826,
+      "flagged": 1351,
+      "flagged_share": 0.09993342702862638,
+      "assumption_based": true,
+      "validation_late_flagged": 269,
+      "simulated_net_brl": 1877.0000000000005
+    },
+    {
+      "cost_brl": 1.0,
+      "avoidable_loss_brl": 60.0,
+      "effectiveness": 0.1,
+      "threshold": 0.3644441660717308,
+      "expected_value_brl": 1789.9656587929126,
+      "flagged": 1351,
+      "flagged_share": 0.09993342702862638,
+      "assumption_based": true,
+      "validation_late_flagged": 269,
+      "simulated_net_brl": 263.0000000000002
+    },
+    {
+      "cost_brl": 1.0,
+      "avoidable_loss_brl": 60.0,
+      "effectiveness": 0.25,
+      "threshold": 0.3644441660717308,
+      "expected_value_brl": 6501.414146982281,
+      "flagged": 1351,
+      "flagged_share": 0.09993342702862638,
+      "assumption_based": true,
+      "validation_late_flagged": 269,
+      "simulated_net_brl": 2684.0
     },
     {
       "cost_brl": 1.0,
       "avoidable_loss_brl": 60.0,
       "effectiveness": 0.4,
-      "threshold": 0.08735085363128375,
+      "threshold": 0.3644441660717308,
+      "expected_value_brl": 11212.862635171652,
       "flagged": 1351,
       "flagged_share": 0.09993342702862638,
-      "expected_value_brl": 1510.8287722982782,
-      "validation_late_flagged": 294,
-      "simulated_prevented_lates": 117.60000000000001,
-      "simulated_net_value_using_observed_validation_labels_brl": 5705.000000000001,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "assumption_based": true,
+      "validation_late_flagged": 269,
+      "simulated_net_brl": 5105.000000000001
     },
     {
       "cost_brl": 3.0,
@@ -124,12 +113,9 @@
       "effectiveness": 0.1,
       "threshold": null,
       "flagged": 0,
-      "flagged_share": 0.0,
       "expected_value_brl": 0.0,
       "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "simulated_net_brl": 0.0
     },
     {
       "cost_brl": 3.0,
@@ -137,12 +123,9 @@
       "effectiveness": 0.25,
       "threshold": null,
       "flagged": 0,
-      "flagged_share": 0.0,
       "expected_value_brl": 0.0,
       "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "simulated_net_brl": 0.0
     },
     {
       "cost_brl": 3.0,
@@ -150,12 +133,9 @@
       "effectiveness": 0.4,
       "threshold": null,
       "flagged": 0,
-      "flagged_share": 0.0,
       "expected_value_brl": 0.0,
       "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "simulated_net_brl": 0.0
     },
     {
       "cost_brl": 3.0,
@@ -163,38 +143,33 @@
       "effectiveness": 0.1,
       "threshold": null,
       "flagged": 0,
-      "flagged_share": 0.0,
       "expected_value_brl": 0.0,
       "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "simulated_net_brl": 0.0
     },
     {
       "cost_brl": 3.0,
       "avoidable_loss_brl": 30.0,
       "effectiveness": 0.25,
-      "threshold": null,
-      "flagged": 0,
-      "flagged_share": 0.0,
-      "expected_value_brl": 0.0,
-      "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "threshold": 0.40009026579605667,
+      "expected_value_brl": 26.55491362244676,
+      "flagged": 292,
+      "flagged_share": 0.021599230712330792,
+      "assumption_based": true,
+      "validation_late_flagged": 87,
+      "simulated_net_brl": -223.5
     },
     {
       "cost_brl": 3.0,
       "avoidable_loss_brl": 30.0,
       "effectiveness": 0.4,
-      "threshold": null,
-      "flagged": 0,
-      "flagged_share": 0.0,
-      "expected_value_brl": 0.0,
-      "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "threshold": 0.3644441660717308,
+      "expected_value_brl": 2228.9313175858256,
+      "flagged": 1351,
+      "flagged_share": 0.09993342702862638,
+      "assumption_based": true,
+      "validation_late_flagged": 269,
+      "simulated_net_brl": -824.9999999999995
     },
     {
       "cost_brl": 3.0,
@@ -202,38 +177,33 @@
       "effectiveness": 0.1,
       "threshold": null,
       "flagged": 0,
-      "flagged_share": 0.0,
       "expected_value_brl": 0.0,
       "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "simulated_net_brl": 0.0
     },
     {
       "cost_brl": 3.0,
       "avoidable_loss_brl": 60.0,
       "effectiveness": 0.25,
-      "threshold": null,
-      "flagged": 0,
-      "flagged_share": 0.0,
-      "expected_value_brl": 0.0,
-      "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "threshold": 0.3644441660717308,
+      "expected_value_brl": 3799.4141469822816,
+      "flagged": 1351,
+      "flagged_share": 0.09993342702862638,
+      "assumption_based": true,
+      "validation_late_flagged": 269,
+      "simulated_net_brl": -18.0
     },
     {
       "cost_brl": 3.0,
       "avoidable_loss_brl": 60.0,
       "effectiveness": 0.4,
-      "threshold": null,
-      "flagged": 0,
-      "flagged_share": 0.0,
-      "expected_value_brl": 0.0,
-      "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "threshold": 0.3644441660717308,
+      "expected_value_brl": 8510.86263517165,
+      "flagged": 1351,
+      "flagged_share": 0.09993342702862638,
+      "assumption_based": true,
+      "validation_late_flagged": 269,
+      "simulated_net_brl": 2403.000000000001
     },
     {
       "cost_brl": 5.0,
@@ -241,12 +211,9 @@
       "effectiveness": 0.1,
       "threshold": null,
       "flagged": 0,
-      "flagged_share": 0.0,
       "expected_value_brl": 0.0,
       "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "simulated_net_brl": 0.0
     },
     {
       "cost_brl": 5.0,
@@ -254,12 +221,9 @@
       "effectiveness": 0.25,
       "threshold": null,
       "flagged": 0,
-      "flagged_share": 0.0,
       "expected_value_brl": 0.0,
       "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "simulated_net_brl": 0.0
     },
     {
       "cost_brl": 5.0,
@@ -267,12 +231,9 @@
       "effectiveness": 0.4,
       "threshold": null,
       "flagged": 0,
-      "flagged_share": 0.0,
       "expected_value_brl": 0.0,
       "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "simulated_net_brl": 0.0
     },
     {
       "cost_brl": 5.0,
@@ -280,12 +241,9 @@
       "effectiveness": 0.1,
       "threshold": null,
       "flagged": 0,
-      "flagged_share": 0.0,
       "expected_value_brl": 0.0,
       "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "simulated_net_brl": 0.0
     },
     {
       "cost_brl": 5.0,
@@ -293,25 +251,21 @@
       "effectiveness": 0.25,
       "threshold": null,
       "flagged": 0,
-      "flagged_share": 0.0,
       "expected_value_brl": 0.0,
       "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "simulated_net_brl": 0.0
     },
     {
       "cost_brl": 5.0,
       "avoidable_loss_brl": 30.0,
       "effectiveness": 0.4,
-      "threshold": null,
-      "flagged": 0,
-      "flagged_share": 0.0,
-      "expected_value_brl": 0.0,
-      "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "threshold": 0.41674869467608266,
+      "expected_value_brl": 8.553076988874306,
+      "flagged": 82,
+      "flagged_share": 0.006065537391818921,
+      "assumption_based": true,
+      "validation_late_flagged": 31,
+      "simulated_net_brl": -38.0
     },
     {
       "cost_brl": 5.0,
@@ -319,38 +273,33 @@
       "effectiveness": 0.1,
       "threshold": null,
       "flagged": 0,
-      "flagged_share": 0.0,
       "expected_value_brl": 0.0,
       "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "simulated_net_brl": 0.0
     },
     {
       "cost_brl": 5.0,
       "avoidable_loss_brl": 60.0,
       "effectiveness": 0.25,
-      "threshold": null,
-      "flagged": 0,
-      "flagged_share": 0.0,
-      "expected_value_brl": 0.0,
-      "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "threshold": 0.3644441660717308,
+      "expected_value_brl": 1097.4141469822816,
+      "flagged": 1351,
+      "flagged_share": 0.09993342702862638,
+      "assumption_based": true,
+      "validation_late_flagged": 269,
+      "simulated_net_brl": -2720.0
     },
     {
       "cost_brl": 5.0,
       "avoidable_loss_brl": 60.0,
       "effectiveness": 0.4,
-      "threshold": null,
-      "flagged": 0,
-      "flagged_share": 0.0,
-      "expected_value_brl": 0.0,
-      "validation_late_flagged": 0,
-      "simulated_prevented_lates": 0.0,
-      "simulated_net_value_using_observed_validation_labels_brl": 0.0,
-      "simulation_label": "SIMULATED; assumption-based, not causal"
+      "threshold": 0.3644441660717308,
+      "expected_value_brl": 5808.862635171651,
+      "flagged": 1351,
+      "flagged_share": 0.09993342702862638,
+      "assumption_based": true,
+      "validation_late_flagged": 269,
+      "simulated_net_brl": -298.9999999999991
     }
   ]
 }

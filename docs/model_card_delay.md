@@ -22,15 +22,21 @@ There is one row per order. Predictors include checkout order composition, separ
 
 Imputation, missingness indicators, rare-category grouping, one-hot encoding, and scaling are fitted inside the training pipeline. Payment fields are excluded because checkout-time availability is not established. IDs, final status, actual outcomes, reviews, and full-window product aggregates are prohibited predictors. The no-estimated-date ablation is reported in Phase 12 findings.
 
-**Selected model:** balanced L2 LogisticRegression (`C=0.1`), 62 strict predictors, selected by validation PR-AUC. MLflow registered it as `delivery_delay_model`, version 1, alias `champion`. Validation PR-AUC was 0.1752 (95% seven-day block CI 0.1319–0.2318), ROC-AUC 0.7572, Lift@10% 3.28, and calibrated Brier 0.06175. The final test PR-AUC was 0.0987 (95% CI 0.0734–0.1405), ROC-AUC 0.6384 (95% CI 0.5917–0.6931), Lift@10% 2.43, and Brier 0.04438. No test metric was used for selection.
+## Version 2 development champion
+
+MLflow `delivery_delay_model@champion` points to version 2. The estimator is class-balanced histogram gradient boosting with 150 iterations, at most 15 leaves, learning rate 0.05 and 66 allowlisted predictors. It led the corrected validation search on average precision (0.1751, 95% seven-day block interval 0.1147 to 0.2395). ROC-AUC was 0.7250 and lift at 10% was 3.01. The paired AP interval versus logistic regression includes zero.
+
+**No independent test estimate exists for version 2.** The original July evaluation is retracted because of misaligned historical priors. No new inference on July is permitted. The version 1 record remains in `metrics/delay_test.json` solely for audit. Use `metrics/delay_development.json` for corrected validation results.
 
 ## Calibration and decision policy
 
-Sigmoid calibration is frozen: chronological out-of-fold Brier was 0.09715 for sigmoid and 0.09644 for isotonic, a 0.73% relative gain, below the 1% rule. Validation Brier decreased from 0.36220 raw to 0.06175 after sigmoid calibration. Capacity policies flag the top 5%, 10%, and 20% of validation risk. The expected-value policy uses explicit **ASSUMPTIONS** from `params.yaml`: intervention cost BRL 3, avoidable loss BRL 30, intervention effectiveness 25%, and maximum operating capacity 10%. The base case selected no intervention because no validation order had positive expected value. These are not observed intervention effects. Any expected savings are assumption-based and do not demonstrate that action prevents delay.
+A sigmoid with a within-fold slope retained risk ordering. Forward Brier was 0.08039 for sigmoid and 0.08012 for isotonic. The 0.34% relative improvement fell below the 1% requirement. On validation Brier improved from 0.32223 to 0.09418 but remained worse than the training-prior dummy at 0.06185. Absolute risks are unreliable.
 
-## Performance and uncertainty
+**SIMULATED** economics assume BRL 3 per review, BRL 30 loss per preventable late delivery, 25% effectiveness and a 10% capacity limit. At the selected 40.01% threshold, 292 orders qualified and 87 were late. The probability-based projection was BRL 26.55, but using observed captures under the same hypothetical effectiveness yields a loss of BRL 223.50. Avoid paid deployment. There is no causal evidence of effectiveness.
 
-See `docs/phase12_findings.md` for validation and single final test performance, temporal-block confidence intervals, the paired bootstrap verdict, confusion matrix, operating policies, and slice results. Test predictions are checkpointed once at `data/processed/delay/test_predictions.parquet`; later reports consume that saved file. The checkpoint manifest includes the frozen model hash, prediction hash, and count of one test evaluation.
+## Serving and recovery
+
+Use the saved joblib wrapper with its predictor allowlist. The score parquet contains validation risk bands and suggested actions. The seller summary uses only the first listed seller and includes no labels. The executed notebook reads saved results. The frozen DVC evaluation outputs and tracked receipt protect July even if downstream work fails.
 
 ## Limitations
 

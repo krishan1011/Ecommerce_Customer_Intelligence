@@ -14,7 +14,7 @@ from .config import DATA_PROCESSED, PARAMS
 from .features import REGIONS, haversine_km
 
 DELAY_PARAMS = PARAMS["delay"]
-DELAY_DIR = DATA_PROCESSED / "delay" / "features"
+DELAY_DIR = DATA_PROCESSED / "delay"
 
 ID_COLUMNS = ["order_id", "customer_unique_id", "purchase_ts", "split"]
 TARGET_COLUMNS = ["label_late", "label_available_ts", "label_late_calendar_day"]
@@ -82,6 +82,10 @@ PREDICTOR_ALLOWLIST = [
     "seller_experience_days",
     "seller_cold_start",
     "sellers_without_prior_completed_history",
+    "route_prior_order_count",
+    "route_average_delay_days",
+    "route_late_rate_last_30d",
+    "route_late_rate_last_90d",
     "route_prior_completed_orders",
     "route_historical_late_rate",
     "route_average_delivery_days",
@@ -150,6 +154,8 @@ def _base_order_table(items, products, geo):
         raise ValueError(f"orders_enriched is missing required columns: {sorted(missing)}")
     if products.product_id.duplicated().any():
         raise ValueError("products_enriched must contain one row per product_id")
+    if items.duplicated(["order_id", "order_item_id"]).any():
+        raise ValueError("Duplicate order item")
     static = products[
         ["product_id", "category_en", "weight_g", "volume_cm3", "photos_qty", "description_length"]
     ].drop_duplicates("product_id")
@@ -196,14 +202,16 @@ def _base_order_table(items, products, geo):
         total_volume_cm3=("volume_cm3", "sum"),
         mean_photos_qty=("photos_qty", "mean"),
         mean_description_length=("description_length", "mean"),
-        items_missing_weight=("weight_g", lambda x: int(x.isna().sum())),
-        items_missing_volume=("volume_cm3", lambda x: int(x.isna().sum())),
-        items_missing_photos=("photos_qty", lambda x: int(x.isna().sum())),
-        items_missing_description=("description_length", lambda x: int(x.isna().sum())),
+        items_missing_weight=("weight_g", "count"),
+        items_missing_volume=("volume_cm3", "count"),
+        items_missing_photos=("photos_qty", "count"),
+        items_missing_description=("description_length", "count"),
         static_metadata_missing_items=("metadata_missing", "sum"),
         distinct_seller_states=("seller_state", "nunique"),
         any_seller_state_matches_customer=("seller_state_matches", "all"),
     )
+    for field in ("weight", "volume", "photos", "description"):
+        orders[f"items_missing_{field}"] = orders.n_items - orders[f"items_missing_{field}"]
     orders["primary_seller_id"] = first.seller_id.astype(str)
     orders["primary_seller_state"] = first.seller_state
     orders["same_state"] = (
@@ -316,8 +324,10 @@ def _asof_event_features(query, events, key_column, *, time_column="purchase_ts"
         event_frame = grouped_events.get(key)
         if event_frame is None or event_frame.empty:
             continue
-        event_ns = event_frame.available_ts.astype("int64").to_numpy()
-        query_ns = pd.to_datetime(queries[time_column]).astype("int64").to_numpy()
+        event_ns = event_frame.available_ts.to_numpy(dtype="datetime64[ns]").astype("int64")
+        query_ns = (
+            pd.to_datetime(queries[time_column]).to_numpy(dtype="datetime64[ns]").astype("int64")
+        )
         right = np.searchsorted(event_ns, query_ns, side="left")
         late = event_frame.late.to_numpy(dtype=float)
         delivery = event_frame.delivery_days.to_numpy(dtype=float)
@@ -326,8 +336,9 @@ def _asof_event_features(query, events, key_column, *, time_column="purchase_ts"
         delivery_prefix = np.r_[0.0, np.cumsum(delivery)]
         delay_prefix = np.r_[0.0, np.cumsum(delay)]
         query_ts = pd.to_datetime(queries[time_column]).to_numpy(dtype="datetime64[ns]")
-        start30 = query_ts - np.timedelta64(30, "D")
-        start90 = query_ts - np.timedelta64(90, "D")
+        short, long = DELAY_PARAMS["seller_history_windows_days"]
+        start30 = query_ts - np.timedelta64(short, "D")
+        start90 = query_ts - np.timedelta64(long, "D")
         left30 = np.minimum(np.searchsorted(event_ns, start30.astype("int64"), side="left"), right)
         left90 = np.minimum(np.searchsorted(event_ns, start90.astype("int64"), side="left"), right)
         idx = queries.index
@@ -360,8 +371,10 @@ def _purchase_history_counts(query, purchases, key_column):
         events = groups.get(key)
         if events is None:
             continue
-        event_ns = events.purchase_ts.astype("int64").to_numpy()
-        query_ns = pd.to_datetime(queries.purchase_ts).astype("int64").to_numpy()
+        event_ns = events.purchase_ts.to_numpy(dtype="datetime64[ns]").astype("int64")
+        query_ns = (
+            pd.to_datetime(queries.purchase_ts).to_numpy(dtype="datetime64[ns]").astype("int64")
+        )
         right = np.searchsorted(event_ns, query_ns, side="left")
         first = events.purchase_ts.iloc[np.zeros(len(queries), dtype=int)].to_numpy()
         result.loc[queries.index, "prior_orders"] = right
@@ -380,7 +393,7 @@ def _event_table(order_table, seller_pairs, key_column, *, route=False):
     return events[[key_column, "available_ts", "late", "delivery_days", "delay_days"]]
 
 
-def _attach_historical_features(orders, item_rows):
+def _attach_historical_features(orders, item_rows, settings=DELAY_PARAMS):
     """Attach seller, route, and global history known strictly before purchase_ts."""
     order_target = orders[
         ["order_id", "purchase_ts", "delivered_customer_ts", "estimated_delivery_ts", "label_late"]
@@ -397,7 +410,7 @@ def _attach_historical_features(orders, item_rows):
     seller_pairs = (
         item_rows[["order_id", "seller_id", "purchase_ts", "customer_state", "seller_state"]]
         .drop_duplicates(["order_id", "seller_id"])
-        .copy()
+        .reset_index(drop=True)
     )
     seller_pairs["seller_id"] = seller_pairs.seller_id.astype(str)
     seller_pairs["pair_row"] = np.arange(len(seller_pairs))
@@ -431,16 +444,16 @@ def _attach_historical_features(orders, item_rows):
     global_rate = np.divide(
         global_history.prior_late_count.astype(float),
         global_count,
-        out=np.full(len(global_count), float(DELAY_PARAMS["cold_start_global_late_rate"])),
+        out=np.full(len(global_count), float(settings["cold_start_global_late_rate"])),
         where=global_count.to_numpy() > 0,
     )
     global_map = pd.Series(global_rate, index=global_history.index)
-    seller_history["global_rate"] = seller_pairs.order_id.map(global_map)
-    alpha = float(DELAY_PARAMS["seller_smoothing_alpha"])
+    seller_history["global_rate"] = seller_pairs.set_index("pair_row").order_id.map(global_map)
+    alpha = float(settings["seller_smoothing_alpha"])
     seller_history["historical_rate"] = (
         seller_history.prior_late_count.astype(float) + alpha * seller_history.global_rate
     ) / (prior_count + alpha)
-    for window in (30, 90):
+    for window in settings["seller_history_windows_days"]:
         count = seller_history[f"last{window}_count"].astype(float)
         late_count = seller_history[f"last{window}_late_count"].astype(float)
         seller_history[f"late_rate_{window}"] = (
@@ -497,7 +510,7 @@ def _attach_historical_features(orders, item_rows):
         validate="one_to_one",
     )
     orders["global_historical_late_rate"] = orders.global_historical_late_rate.fillna(
-        float(DELAY_PARAMS["cold_start_global_late_rate"])
+        float(settings["cold_start_global_late_rate"])
     )
 
     seller_pairs["route_key"] = (
@@ -527,9 +540,23 @@ def _attach_historical_features(orders, item_rows):
         out=np.full(len(route_count), np.nan),
         where=route_count.to_numpy() > 0,
     )
+    route_history["prior_orders"] = _purchase_history_counts(
+        route_query, route_pairs, "route_key"
+    ).prior_orders
+    route_history["average_delay_days"] = route_history.prior_delay_days_sum.div(
+        route_count.replace(0, np.nan)
+    )
+    for window in settings["seller_history_windows_days"]:
+        route_history[f"late_rate_{window}"] = (
+            route_history[f"last{window}_late_count"] + alpha * route_history.global_rate
+        ) / (route_history[f"last{window}_count"] + alpha)
     route_history["no_history"] = route_count.eq(0)
     route_history["order_id"] = route_query.order_id
     route_order = route_history.groupby("order_id").agg(
+        route_prior_order_count=("prior_orders", "sum"),
+        route_average_delay_days=("average_delay_days", "mean"),
+        route_late_rate_last_30d=("late_rate_30", "mean"),
+        route_late_rate_last_90d=("late_rate_90", "mean"),
         route_prior_completed_orders=("prior_count", "sum"),
         route_historical_late_rate=("historical_rate", "mean"),
         route_average_delivery_days=("average_delivery_days", "mean"),
@@ -571,6 +598,11 @@ def _attach_historical_features(orders, item_rows):
             raise AssertionError(
                 f"Historical feature provenance violates strict time order: {column}"
             )
+    cold = orders.seller_cold_start
+    np.testing.assert_allclose(
+        orders.loc[cold, "seller_historical_late_rate"],
+        orders.loc[cold, "global_historical_late_rate"],
+    )
     return orders
 
 
@@ -586,11 +618,17 @@ def make_order_features(orders_path=None, geo_path=None, product_path=None, *, p
     products = pd.read_parquet(product_path)
     orders = _base_order_table(items, products, geo)
     orders, holiday_available = _calendar_features(orders)
-    valid_label = (
-        orders.order_status.eq("delivered")
-        & orders.delivered_customer_ts.notna()
-        & orders.estimated_delivery_ts.notna()
-    )
+    delivered = orders.order_status.isin(settings["common"]["valid_statuses"])
+    actual = orders.delivered_customer_ts
+    estimate = orders.estimated_delivery_ts
+    valid_label = delivered & actual.ge(orders.purchase_ts) & estimate.ge(orders.purchase_ts)
+    exclusions = {
+        "outside_valid_status": int((~delivered).sum()),
+        "missing_actual": int((delivered & actual.isna()).sum()),
+        "missing_estimate": int((delivered & estimate.isna()).sum()),
+        "invalid_actual": int((delivered & actual.lt(orders.purchase_ts)).sum()),
+        "invalid_estimate": int((delivered & estimate.lt(orders.purchase_ts)).sum()),
+    }
     orders["label_late"] = pd.Series(pd.NA, index=orders.index, dtype="Int64")
     orders.loc[valid_label, "label_late"] = (
         orders.loc[valid_label, "delivered_customer_ts"]
@@ -606,7 +644,7 @@ def make_order_features(orders_path=None, geo_path=None, product_path=None, *, p
     ).dt.total_seconds() / 86400
     orders["label_late_calendar_day"] = pd.Series(pd.NA, index=orders.index, dtype="Int64")
     development = orders.purchase_ts.le(
-        pd.Timestamp(delay_params["train_end"])
+        pd.Timestamp(delay_params["train_end"]) + pd.Timedelta(days=1) - pd.Timedelta(nanoseconds=1)
     ) | orders.purchase_ts.between(
         pd.Timestamp(delay_params["validation_start"]),
         pd.Timestamp(delay_params["validation_end"])
@@ -634,6 +672,8 @@ def make_order_features(orders_path=None, geo_path=None, product_path=None, *, p
     )
     obs_cutoff = pd.Timestamp(delay_params["observation_cutoff"])
     source_max = orders.delivered_customer_ts.max()
+    if not train_end < val_start <= val_end < test_start <= test_end <= obs_cutoff:
+        raise ValueError("Overlapping or immature delay split configuration")
     if source_max < obs_cutoff:
         raise ValueError("Configured observation cutoff exceeds local delivery event coverage")
     train_candidate = orders.purchase_ts.le(train_end)
@@ -648,7 +688,7 @@ def make_order_features(orders_path=None, geo_path=None, product_path=None, *, p
     eligible |= test_candidate & valid_label & orders.delivered_customer_ts.le(obs_cutoff)
     orders["label_eligible"] = eligible
     orders["observation_cutoff"] = obs_cutoff
-    orders = _attach_historical_features(orders, items)
+    orders = _attach_historical_features(orders, items, delay_params)
     for state_column in ("customer_state", "primary_seller_state", "primary_category"):
         orders[state_column] = orders[state_column].fillna("__MISSING__").astype(str)
     orders = _orders_schema().validate(orders, lazy=True)
@@ -657,6 +697,7 @@ def make_order_features(orders_path=None, geo_path=None, product_path=None, *, p
         if not orders.loc[mask, column].lt(orders.loc[mask, "purchase_ts"]).all():
             raise AssertionError(f"{column} includes an outcome unavailable at purchase")
     metadata = {
+        "exclusions": exclusions,
         "rows": int(len(orders)),
         "unique_order_ids": int(orders.order_id.nunique()),
         "source_item_rows": int(len(items)),
@@ -704,10 +745,31 @@ def build_and_save(output_dir=None, *, orders_path=None, geo_path=None, product_
     output = Path(output_dir or DELAY_DIR)
     output.mkdir(parents=True, exist_ok=True)
     frame, metadata = make_order_features(orders_path, geo_path, product_path)
+    if orders_path is None:
+        reference = (
+            pd.read_parquet(
+                DATA_PROCESSED / "customer_orders.parquet",
+                columns=["order_id", "item_revenue", "freight"],
+            )
+            .set_index("order_id")
+            .sort_index()
+        )
+        delivered = frame[frame.order_status.isin(PARAMS["common"]["valid_statuses"])]
+        actual = delivered.set_index("order_id").sort_index()
+        if not reference.index.is_unique or not reference.index.equals(actual.index):
+            raise ValueError("Customer orders differ from delivered order IDs")
+        np.testing.assert_allclose(reference.item_revenue, actual.item_revenue, rtol=0, atol=1e-6)
+        np.testing.assert_allclose(reference.freight, actual.freight_total, rtol=0, atol=1e-6)
+        metadata["reconciliation"] = {
+            "delivered_orders": len(actual),
+            "merchandise_brl": round(actual.item_revenue.sum(), 2),
+            "freight_brl": round(actual.freight_total.sum(), 2),
+        }
     frame.to_parquet(output / "order_features_all.parquet", index=False)
     for split in ("train", "validation", "test"):
         subset = frame.loc[frame.split.eq(split) & frame.label_eligible].copy()
-        subset.to_parquet(output / f"order_features_{split}.parquet", index=False)
+        name = "val" if split == "validation" else split
+        subset.to_parquet(output / f"order_features_{name}.parquet", index=False)
     (output / "feature_build_manifest.json").write_text(
         json.dumps(metadata, indent=2, allow_nan=False) + "\n", encoding="utf-8"
     )

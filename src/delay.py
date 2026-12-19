@@ -34,7 +34,7 @@ DELAY_PARAMS = PARAMS["delay"]
 OUT = DATA_PROCESSED / "delay"
 SCORE_OUT = DATA_PROCESSED / "scores"
 MODEL_PATH = MODELS_DIR / "delay_pipeline.joblib"
-CHECKPOINT = OUT / "test_evaluation.lock"
+CHECKPOINT = ROOT / "docs" / "delay_holdout_receipt.json"
 TEST_PATH = OUT / "test_predictions.parquet"
 METRICS = ROOT / "metrics"
 NUMERIC = [
@@ -79,6 +79,10 @@ NUMERIC = [
     "seller_completed_orders_last_90d",
     "seller_experience_days",
     "sellers_without_prior_completed_history",
+    "route_prior_order_count",
+    "route_average_delay_days",
+    "route_late_rate_last_30d",
+    "route_late_rate_last_90d",
     "route_prior_completed_orders",
     "route_historical_late_rate",
     "route_average_delivery_days",
@@ -134,7 +138,24 @@ def _native(value):
 
 
 def _report_serialization_preflight():
-    sample = {"metric": np.float64(0.25), "count": np.int64(2), "not_available": None}
+    sample = classification_metrics([0, 1], [0.1, 0.9])
+    sample["slices"] = _slice_metrics(
+        pd.DataFrame(
+            {
+                "customer_state": ["SP", "SP"],
+                "seller_state": ["SP", "SP"],
+                "multi_seller_order": False,
+                "seller_cold_start": True,
+                "distance_km": 0.0,
+                "item_revenue": 1.0,
+                "estimated_delivery_days": 2.0,
+                "primary_category": "a",
+                "label_late": [0, 1],
+                "late_probability": [0.1, 0.9],
+            }
+        ),
+        0.5,
+    )
     json.dumps(_native(sample), allow_nan=False)
 
 
@@ -152,7 +173,9 @@ def _preprocessor(columns, scale, dense=False):
                 (
                     "onehot",
                     OneHotEncoder(
-                        handle_unknown="ignore", min_frequency=10, sparse_output=not dense
+                        handle_unknown="ignore",
+                        min_frequency=DELAY_PARAMS["encoder_min_frequency"],
+                        sparse_output=not dense,
                     ),
                 ),
             ]
@@ -164,11 +187,21 @@ def _preprocessor(columns, scale, dense=False):
 def _pipeline(name, columns, params):
     params = dict(params)
     random_state = int(params.get("random_state", DELAY_PARAMS["random_state"]))
-    if name == "LogisticRegression":
+    if name == "Dummy":
+        from sklearn.dummy import DummyClassifier
+
+        classifier = DummyClassifier(strategy="prior")
+        scale = False
+    elif name == "XGBoost":
+        from xgboost import XGBClassifier
+
+        classifier = XGBClassifier(**params, random_state=random_state)
+        scale = False
+    elif name == "LogisticRegression":
         classifier = LogisticRegression(
             C=float(params.get("C", 1.0)),
             class_weight="balanced",
-            max_iter=1000,
+            max_iter=DELAY_PARAMS["max_iter"],
             random_state=random_state,
             solver="liblinear",
         )
@@ -185,9 +218,8 @@ def _pipeline(name, columns, params):
         scale = False
     elif name == "HistGradientBoosting":
         classifier = HistGradientBoostingClassifier(
-            max_iter=100,
-            max_leaf_nodes=15,
-            learning_rate=0.05,
+            **params,
+            early_stopping=False,
             class_weight="balanced",
             random_state=random_state,
         )
@@ -231,12 +263,8 @@ class DeliveryDelayModel:
         missing = set(self.predictor_allowlist) - set(frame.columns)
         if missing:
             raise ValueError(f"Missing predictor columns: {sorted(missing)}")
-        forbidden = {"label_late", "delivered_customer_ts", "order_status", "is_late"}
-        if forbidden.intersection(frame.columns) and self.predictor_allowlist != list(
-            frame.columns
-        ):
-            # Output frames may carry audit columns; only the allowlist is passed through.
-            pass
+        if set(self.predictor_allowlist) - set(PREDICTOR_ALLOWLIST):
+            raise ValueError("Unapproved delay predictor")
         return frame.loc[:, self.predictor_allowlist]
 
     def predict_proba(self, frame):
@@ -267,7 +295,11 @@ class DeliveryDelayModel:
             [c for c in ["order_id", "customer_unique_id", "purchase_ts"] if c in frame]
         ].copy()
         result["late_probability"] = self.predict_proba(frame)
-        result["risk_band"] = self.assign_risk_band(frame)
+        result["risk_band"] = assign_bands(
+            result.late_probability,
+            self.risk_band_thresholds["low_medium"],
+            self.risk_band_thresholds["medium_high"],
+        )
         result["predicted_late"] = (result.late_probability >= self.decision_threshold).astype(int)
         result["selected_model"] = self.metadata["selected_model"]
         result["model_hash"] = self.metadata.get("model_hash", "")
@@ -282,7 +314,19 @@ sys.modules.setdefault("src.delay", sys.modules[__name__])
 def _select_columns(feature_group):
     groups = {
         "A": set(NUMERIC[:9] + CATEGORICAL[:1] + BOOLEAN[:2]),
-        "B": set(NUMERIC[:9] + NUMERIC[9:11] + NUMERIC[18:28] + CATEGORICAL + BOOLEAN[:11]),
+        "B": set(NUMERIC[:11] + NUMERIC[20:25] + CATEGORICAL + BOOLEAN[:10]),
+        "without_geography": set(PREDICTOR_ALLOWLIST)
+        - set(
+            NUMERIC[9:11]
+            + CATEGORICAL[1:]
+            + BOOLEAN[2:5]
+            + [c for c in PREDICTOR_ALLOWLIST if c.startswith("route_")]
+        ),
+        "without_seller_history": {
+            c
+            for c in PREDICTOR_ALLOWLIST
+            if not c.startswith(("seller_", "sellers_")) or c == "seller_region"
+        },
         "C": set(PREDICTOR_ALLOWLIST)
         - {
             "estimated_delivery_days",
@@ -306,13 +350,20 @@ def _model_candidates():
         candidates.extend(("LightGBM", grid) for grid in params["lightgbm_grid"])
     except ImportError:
         pass
+    try:
+        import xgboost  # noqa: F401
+
+        candidates.extend(("XGBoost", grid) for grid in params["xgboost_grid"])
+    except ImportError:
+        pass
     return candidates
 
 
 def _temporal_oof(candidate_name, params, columns, train_rows):
     predictions = pd.Series(index=train_rows.index, dtype=float)
     folds = DELAY_PARAMS.get("history_validation_folds", [])
-    for fold in folds:
+    fold_id = pd.Series(-1, index=train_rows.index)
+    for idx, fold in enumerate(folds):
         fit_end = pd.Timestamp(fold["fit_end"]) + pd.Timedelta(days=1) - pd.Timedelta(nanoseconds=1)
         eval_start = pd.Timestamp(fold["eval_start"])
         eval_end = (
@@ -324,23 +375,58 @@ def _temporal_oof(candidate_name, params, columns, train_rows):
         eval_rows = train_rows.loc[
             train_rows.purchase_ts.ge(eval_start) & train_rows.purchase_ts.le(eval_end)
         ]
-        if len(fit_rows) < 500 or eval_rows.empty or fit_rows.label_late.nunique() < 2:
+        if (
+            len(fit_rows) < DELAY_PARAMS["min_fold_rows"]
+            or eval_rows.empty
+            or fit_rows.label_late.nunique() < 2
+        ):
             continue
         estimator = _pipeline(candidate_name, columns, params)
         estimator.fit(fit_rows[columns], fit_rows.label_late.astype(int))
+        if fit_end >= eval_start or fold_id.loc[eval_rows.index].ge(0).any():
+            raise ValueError("Overlapping development folds")
+        fold_id.loc[eval_rows.index] = idx
         predictions.loc[eval_rows.index] = estimator.predict_proba(eval_rows[columns])[:, 1]
     valid = predictions.notna()
     return (
         predictions.loc[valid].to_numpy(),
         train_rows.loc[valid, "label_late"].astype(int).to_numpy(),
+        fold_id.loc[valid].to_numpy(),
+        train_rows.loc[valid, "label_available_ts"].to_numpy(),
     )
 
 
 def _train_frame():
-    path = OUT / "features" / "order_features_all.parquet"
+    path = OUT / "order_features_all.parquet"
     if not path.is_file():
         raise FileNotFoundError("Run `python -m src.delay build` first")
     return pd.read_parquet(path)
+
+
+def _fit_sigmoid(probability, target, folds):
+    """Estimate a within-fold slope, then match pooled development prevalence."""
+    from scipy.optimize import brentq
+    from scipy.special import expit
+
+    # Each expanding fit has its own raw score scale and base rate. Comparing
+    # scores across fits can reverse the direction of the pooled association.
+    indicators = pd.get_dummies(folds, dtype=float).to_numpy()
+    fixed_effects = LogisticRegression(
+        C=DELAY_PARAMS["platt_c"], fit_intercept=False, max_iter=DELAY_PARAMS["max_iter"]
+    ).fit(np.column_stack([probability, indicators]), target)
+    slope = max(0.0, float(fixed_effects.coef_[0, 0]))
+    intercept = brentq(
+        lambda b: expit(slope * probability + b).mean() - target.mean(),
+        -100 - slope,
+        100,
+    )
+    # Package the one-input sigmoid without requiring a fold ID at serving time.
+    sigmoid = LogisticRegression()
+    sigmoid.classes_ = np.array([0, 1])
+    sigmoid.n_features_in_ = 1
+    sigmoid.coef_ = np.array([[slope]])
+    sigmoid.intercept_ = np.array([intercept])
+    return sigmoid
 
 
 def train():
@@ -349,19 +435,19 @@ def train():
     manifest_path = OUT / "model_manifest.json"
     if MODEL_PATH.is_file() and manifest_path.is_file():
         prior_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        if prior_manifest.get("model_hash") != _sha(MODEL_PATH) or not prior_manifest.get(
-            "mlflow_champion_version"
-        ):
+        if prior_manifest.get("model_hash") != _sha(MODEL_PATH):
+            raise RuntimeError("Model hash mismatch")
+        if not prior_manifest.get("mlflow_champion_version"):
             return _resume_training_artifacts()
         try:
             _verify_fresh_import(pd.DataFrame())
         except subprocess.CalledProcessError:
             return _resume_training_artifacts()
-    feature_dir = OUT / "features"
+    feature_dir = OUT
     train_rows = pd.read_parquet(feature_dir / "order_features_train.parquet").sort_values(
         "purchase_ts"
     )
-    val_rows = pd.read_parquet(feature_dir / "order_features_validation.parquet")
+    val_rows = pd.read_parquet(feature_dir / "order_features_val.parquet")
     y_train = train_rows.label_late.astype(int).to_numpy()
     y_val = val_rows.label_late.astype(int).to_numpy()
     results = []
@@ -369,17 +455,8 @@ def train():
     best = None
     start_columns = _select_columns("D")
     for name, params in _model_candidates():
-        if name == "Dummy":
-            from sklearn.dummy import DummyClassifier
-
-            candidate = Pipeline(
-                [
-                    ("preprocess", _preprocessor(start_columns, False)),
-                    ("classifier", DummyClassifier(strategy="prior")),
-                ]
-            )
-        else:
-            candidate = _pipeline(name, start_columns, params)
+        print("Fitting", name, params, flush=True)
+        candidate = _pipeline(name, start_columns, params or {})
         try:
             candidate.fit(train_rows[start_columns], y_train)
             p = candidate.predict_proba(val_rows[start_columns])[:, 1]
@@ -402,37 +479,42 @@ def train():
         raise RuntimeError("No delay model completed validation")
     # Calibrators are fit on expanding-window out-of-fold training predictions.
     raw = best["validation_probability"]
-    oof_probability, oof_target = _temporal_oof(
+    oof_probability, oof_target, fold_ids, available = _temporal_oof(
         best["model"], best["params"], best["columns"], train_rows
     )
-    if len(oof_target) < 100 or np.unique(oof_target).size < 2:
-        oof_probability = best["pipeline"].predict_proba(train_rows[best["columns"]])[:, 1]
-        oof_target = y_train
     from sklearn.isotonic import IsotonicRegression
-    from sklearn.linear_model import LogisticRegression as Platt
 
-    calibration_cut = max(1, int(len(oof_target) * 0.8))
-    sigmoid_check = Platt(C=1e6, solver="lbfgs", max_iter=1000)
-    sigmoid_check.fit(
-        oof_probability[:calibration_cut].reshape(-1, 1), oof_target[:calibration_cut]
-    )
-    isotonic_check = IsotonicRegression(out_of_bounds="clip").fit(
-        oof_probability[:calibration_cut], oof_target[:calibration_cut]
-    )
-    holdout_sigmoid = sigmoid_check.predict_proba(oof_probability[calibration_cut:].reshape(-1, 1))[
-        :, 1
-    ]
-    holdout_isotonic = isotonic_check.predict(oof_probability[calibration_cut:])
-    holdout_brier_sigmoid = float(np.mean((holdout_sigmoid - oof_target[calibration_cut:]) ** 2))
-    holdout_brier_isotonic = float(np.mean((holdout_isotonic - oof_target[calibration_cut:]) ** 2))
+    checks = []
+    for idx in np.unique(fold_ids)[1:][-DELAY_PARAMS["calibration_folds"] :]:
+        start = DELAY_PARAMS["history_validation_folds"][idx]["eval_start"]
+        fit = (fold_ids < idx) & (available < np.datetime64(start))
+        check = fold_ids == idx
+        sigmoid_check = _fit_sigmoid(oof_probability[fit], oof_target[fit], fold_ids[fit])
+        isotonic_check = IsotonicRegression(out_of_bounds="clip").fit(
+            oof_probability[fit], oof_target[fit]
+        )
+        sig = sigmoid_check.predict_proba(oof_probability[check, None])[:, 1]
+        iso = isotonic_check.predict(oof_probability[check])
+        checks.append(
+            {
+                "start": start,
+                "fit": int(fit.sum()),
+                "n": int(check.sum()),
+                "sigmoid": float(np.mean((sig - oof_target[check]) ** 2)),
+                "isotonic": float(np.mean((iso - oof_target[check]) ** 2)),
+            }
+        )
+    if len(checks) != DELAY_PARAMS["calibration_folds"]:
+        raise ValueError("Insufficient temporal calibration folds")
+    holdout_brier_sigmoid = np.mean([r["sigmoid"] for r in checks])
+    holdout_brier_isotonic = np.mean([r["isotonic"] for r in checks])
     calibration = (
         "isotonic"
         if holdout_brier_isotonic
         < holdout_brier_sigmoid * (1 - DELAY_PARAMS["isotonic_min_relative_brier_gain"])
         else "sigmoid"
     )
-    sigmoid = Platt(C=1e6, solver="lbfgs", max_iter=1000)
-    sigmoid.fit(oof_probability.reshape(-1, 1), oof_target)
+    sigmoid = _fit_sigmoid(oof_probability, oof_target, fold_ids)
     isotonic = IsotonicRegression(out_of_bounds="clip").fit(oof_probability, oof_target)
     p_sig = sigmoid.predict_proba(raw.reshape(-1, 1))[:, 1]
     p_iso = isotonic.predict(raw)
@@ -452,8 +534,8 @@ def train():
         DELAY_PARAMS["operational_capacity_share"],
     )
     bands = {
-        "low_medium": float(np.quantile(calibrated_val, 0.50)),
-        "medium_high": float(np.quantile(calibrated_val, 0.90)),
+        "low_medium": float(np.quantile(calibrated_val, DELAY_PARAMS["band_quantiles"][0])),
+        "medium_high": float(np.quantile(calibrated_val, DELAY_PARAMS["band_quantiles"][1])),
     }
     logistic_results = [
         r for r in results if r.get("model") == "LogisticRegression" and "error" not in r
@@ -473,7 +555,7 @@ def train():
         )
     ablations = {}
     ablation_params = {"C": float(best["params"].get("C", 1.0))}
-    for feature_group in ("A", "B", "C", "D"):
+    for feature_group in ("A", "B", "C", "D", "without_geography", "without_seller_history"):
         columns = _select_columns(feature_group)
         estimator = _pipeline("LogisticRegression", columns, ablation_params)
         estimator.fit(train_rows[columns], y_train)
@@ -483,11 +565,22 @@ def train():
             "validation_metrics": classification_metrics(y_val, ablation_probability),
         }
     manifest = {
+        "feature_settings": {
+            k: DELAY_PARAMS[k]
+            for k in (
+                "seller_history_windows_days",
+                "seller_smoothing_alpha",
+                "cold_start_global_late_rate",
+            )
+        },
+        "evaluation_status": "Development only. July closed after retracted v1.",
+        "calibration_folds": checks,
         "selected_model": best["model"],
         "model_params": best["params"],
         "feature_group": "D",
         "predictor_allowlist": best["columns"],
         "calibration": calibration,
+        "sigmoid_within_fold_slope": float(sigmoid.coef_[0, 0]),
         "calibration_brier": {
             "validation_before": brier_before,
             "validation_sigmoid": brier_sig,
@@ -513,7 +606,7 @@ def train():
         "training_data_hash": hashlib.sha256(
             (
                 _sha(feature_dir / "order_features_train.parquet")
-                + _sha(feature_dir / "order_features_validation.parquet")
+                + _sha(feature_dir / "order_features_val.parquet")
             ).encode("utf-8")
         ).hexdigest(),
         "model_candidates": results,
@@ -528,7 +621,7 @@ def train():
                 "observation_cutoff",
             ]
         },
-        "created_from": "validation only; test remains unopened",
+        "created_from": "validation only; no further test inference",
     }
     MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
     model = DeliveryDelayModel(
@@ -545,8 +638,12 @@ def train():
         json.dumps(_native(manifest), indent=2, allow_nan=False) + "\n"
     )
     val_out = val_rows[["order_id", "customer_unique_id", "purchase_ts", "label_late"]].copy()
+    val_out["raw_probability"] = raw
     val_out["late_probability"] = calibrated_val
     val_out["selected_model"] = best["model"]
+    from .delay_reporting import validate_predictions
+
+    validate_predictions(val_out)
     val_out.to_parquet(OUT / "validation_predictions.parquet", index=False)
     (METRICS / "delay_validation.json").write_text(
         json.dumps(_native(manifest["validation_metrics"]), indent=2, allow_nan=False) + "\n"
@@ -565,26 +662,8 @@ def train():
 def _resume_training_artifacts():
     """Finish serialization/report artifacts for an already-fitted frozen model."""
     model = joblib.load(MODEL_PATH)
-    joblib.dump(model, MODEL_PATH)
-    manifest = model.metadata
-    val_rows = pd.read_parquet(OUT / "features" / "order_features_validation.parquet")
-    probability = model.predict_proba(val_rows)
-    manifest["model_hash"] = _sha(MODEL_PATH)
-    metrics = classification_metrics(
-        val_rows.label_late.astype(int), probability, model.decision_threshold
-    )
-    manifest["validation_metrics"] = metrics
-    (OUT / "model_manifest.json").write_text(
-        json.dumps(_native(manifest), indent=2, allow_nan=False) + "\n"
-    )
-    validation_predictions = val_rows[
-        ["order_id", "customer_unique_id", "purchase_ts", "label_late"]
-    ].copy()
-    validation_predictions["late_probability"] = probability
-    validation_predictions["selected_model"] = manifest["selected_model"]
-    validation_predictions.to_parquet(OUT / "validation_predictions.parquet", index=False)
-    for metric_path in (METRICS / "delay.json", METRICS / "delay_validation.json"):
-        metric_path.write_text(json.dumps(_native(metrics), indent=2, allow_nan=False) + "\n")
+    manifest = json.loads((OUT / "model_manifest.json").read_text())
+    val_rows = pd.read_parquet(OUT / "order_features_val.parquet")
     _verify_fresh_import(val_rows)
     manifest.update(_register_mlflow_model(model, manifest))
     (OUT / "model_manifest.json").write_text(
@@ -597,7 +676,7 @@ def _verify_fresh_import(validation_rows):
     snippet = (
         "import joblib, pandas as pd; from pathlib import Path; "
         "m=joblib.load(r'models/delay_pipeline.joblib'); "
-        "p=Path('data/processed/delay/features')/'order_features_validation.parquet'; "
+        "p=Path('data/processed/delay')/'order_features_val.parquet'; "
         "d=pd.read_parquet(p).head(4); "
         "p=m.predict_proba(d); "
         "assert len(p)==len(d) and ((p>=0)&(p<=1)).all()"
@@ -618,6 +697,17 @@ def _register_mlflow_model(model, manifest):
     )
 
     mlflow.set_tracking_uri(PARAMS["mlflow"]["tracking_uri"])
+    for index, candidate in enumerate(manifest["model_candidates"]):
+        with start_run("delay", f"delay_{index}_{candidate['model']}"):
+            log_params_flat(
+                {
+                    "model": candidate["model"],
+                    "params": candidate["params"],
+                    "split": manifest["split_dates"],
+                }
+            )
+            log_metrics_safe(candidate)
+            mlflow.log_dict(candidate, "validation.json")
     with start_run("delay", "delay_champion_validation"):
         log_params_flat({"delay": DELAY_PARAMS})
         log_metrics_safe(manifest["validation_metrics"])
@@ -625,15 +715,21 @@ def _register_mlflow_model(model, manifest):
             "validation_average_precision", manifest["validation_metrics"]["average_precision"]
         )
         mlflow.log_metric("validation_brier", manifest["validation_metrics"]["brier"])
+        log_metrics_safe(manifest["calibration_brier"])
         mlflow.log_dict(manifest, "model_manifest.json")
         mlflow.sklearn.log_model(
             model,
             artifact_path="delivery_delay_model",
-            skops_trusted_types=["src.delay.DeliveryDelayModel", "numpy.dtype"],
+            # Trust only this locally trained sklearn tree type and wrapper.
+            skops_trusted_types=[
+                "src.delay.DeliveryDelayModel",
+                "numpy.dtype",
+                "sklearn.ensemble._hist_gradient_boosting.predictor.TreePredictor",
+            ],
         )
         run_id = mlflow.active_run().info.run_id
     loaded = mlflow.sklearn.load_model(f"runs:/{run_id}/delivery_delay_model")
-    sample = pd.read_parquet(OUT / "features" / "order_features_validation.parquet").head(4)
+    sample = pd.read_parquet(OUT / "order_features_val.parquet").head(4)
     probabilities = loaded.predict_proba(sample)
     if len(probabilities) != len(sample) or not np.isfinite(probabilities).all():
         raise RuntimeError("Registered MLflow model failed fresh-process prediction verification")
@@ -649,7 +745,7 @@ def _register_mlflow_model(model, manifest):
 
 
 def final_test_evaluation():
-    if CHECKPOINT.exists() or TEST_PATH.exists():
+    if CHECKPOINT.exists() or TEST_PATH.exists() or (OUT / "evaluation_manifest.json").exists():
         raise RuntimeError("Test evaluation checkpoint exists; refusing to rerun test inference")
     _report_serialization_preflight()
     frame = _train_frame()
@@ -657,7 +753,11 @@ def final_test_evaluation():
     model_hash = json.loads((OUT / "model_manifest.json").read_text(encoding="utf-8"))["model_hash"]
     test = frame.loc[frame.split.eq("test") & frame.label_eligible].copy()
     # Freeze prediction payload and guard before calculating test metrics or producing reports.
-    probability = model.predict_proba(test)
+    if model_hash != _sha(MODEL_PATH):
+        raise RuntimeError("Frozen model hash mismatch")
+    with CHECKPOINT.open("x") as guard:
+        json.dump({"status": "started", "model_hash": model_hash}, guard)
+    probability = model.predict_proba(test[model.predictor_allowlist])
     output = test[["order_id", "customer_unique_id", "purchase_ts", "label_late"]].copy()
     output["late_probability"] = probability
     output["risk_band"] = assign_bands(
@@ -689,8 +789,11 @@ def final_test_evaluation():
         default="normal processing",
     )
     OUT.mkdir(parents=True, exist_ok=True)
-    output.to_parquet(TEST_PATH, index=False)
+    pending = TEST_PATH.with_suffix(".tmp")
+    output.to_parquet(pending, index=False)
+    pending.replace(TEST_PATH)
     manifest = {
+        "threshold": _native(model.decision_threshold),
         "model_hash": model_hash,
         "test_predictions_hash": _sha(TEST_PATH),
         "rows": int(len(output)),
@@ -700,142 +803,19 @@ def final_test_evaluation():
     }
     (OUT / "evaluation_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     CHECKPOINT.write_text(json.dumps(manifest, indent=2) + "\n")
-    # All later reporting uses the persisted checkpoint; failure here never repeats inference.
-    metrics = classification_metrics(
-        output.label_late, output.late_probability, model.decision_threshold
-    )
-    metrics["action_matrix"] = (
-        output.groupby("recommended_action", dropna=False)
-        .agg(orders=("order_id", "size"), positives=("label_late", "sum"))
-        .to_dict("index")
-    )
-    metrics["slices"] = _slice_metrics(output, model.decision_threshold)
-    metrics["bootstrap_ci"] = block_bootstrap_ci(
-        output.label_late,
-        output.late_probability,
-        output.purchase_ts,
-        n_bootstrap=DELAY_PARAMS["bootstrap_n"],
-        block_days=DELAY_PARAMS["bootstrap_block_days"],
-    )
-    manifest["test_metrics"] = metrics
-    (METRICS / "delay_test.json").write_text(
-        json.dumps(_native(metrics), indent=2, allow_nan=False) + "\n"
-    )
-    (OUT / "evaluation_manifest.json").write_text(
-        json.dumps(_native(manifest), indent=2, allow_nan=False) + "\n"
-    )
-    CHECKPOINT.write_text(json.dumps(_native(manifest), indent=2, allow_nan=False) + "\n")
     return output
 
 
-def score():
-    model = joblib.load(MODEL_PATH)
-    model_manifest = json.loads((OUT / "model_manifest.json").read_text(encoding="utf-8"))
-    frame = _train_frame()
-    non_test = frame.loc[~frame.split.eq("test")].copy()
-    scored = model.score(non_test)
-    if not TEST_PATH.is_file():
-        raise FileNotFoundError("Run guarded test evaluation before scoring the final cohort")
-    saved_test = pd.read_parquet(TEST_PATH)
-    test_scores = saved_test[
-        [
-            "order_id",
-            "customer_unique_id",
-            "purchase_ts",
-            "late_probability",
-            "risk_band",
-            "predicted_late",
-            "selected_model",
-            "model_hash",
-        ]
-    ].copy()
-    scored = pd.concat([scored, test_scores], ignore_index=True)
-    row_metadata = frame.set_index("order_id")
-    metadata = row_metadata.reindex(scored.order_id)
-    scored["customer_state"] = metadata.customer_state.to_numpy()
-    scored["seller_state"] = metadata.primary_seller_state.to_numpy()
-    scored["distance_km"] = metadata.distance_km.to_numpy()
-    scored["estimated_delivery_days"] = metadata.estimated_delivery_days.to_numpy()
-    scored["recommended_action"] = np.select(
-        [
-            scored.risk_band.eq("high") & metadata.multi_seller_order.to_numpy(),
-            scored.risk_band.eq("high"),
-            scored.risk_band.eq("medium"),
-        ],
-        ["prioritize coordination", "proactive logistics review", "monitor fulfillment progress"],
-        default="normal processing",
-    )
-    scored["prediction_time"] = scored.purchase_ts
-    scored["evaluation_split"] = metadata.split.to_numpy()
-    scored["model_version"] = model_manifest.get("model_hash", "")[:12]
-    SCORE_OUT.mkdir(parents=True, exist_ok=True)
-    scored["seller_id"] = metadata.primary_seller_id.to_numpy()
-    try:
-        import pandera.pandas as pa
-        from pandera.pandas import Check, Column
-
-        schema = pa.DataFrameSchema(
-            {
-                "order_id": Column(str, unique=True, nullable=False),
-                "customer_unique_id": Column(str, nullable=False),
-                "purchase_ts": Column(pa.DateTime, nullable=False),
-                "late_probability": Column(float, Check.in_range(0, 1), nullable=False),
-                "risk_band": Column(str, Check.isin(["low", "medium", "high"])),
-            },
-            strict=False,
-            coerce=True,
-        )
-        scored = schema.validate(scored, lazy=True)
-    except ImportError:
-        raise RuntimeError("Pandera is required to validate the delay score artifact")
-    scored.to_parquet(SCORE_OUT / "order_delay_scores.parquet", index=False)
-    eval_rows = saved_test.merge(
-        frame.loc[:, ["order_id", "primary_seller_id"]],
-        on="order_id",
-        how="left",
-        validate="one_to_one",
-    )[["order_id", "primary_seller_id", "label_late"]]
-    test_scores = scored.loc[
-        scored.evaluation_split.eq("test"),
-        ["order_id", "seller_id", "late_probability", "risk_band"],
-    ]
-    seller_rows = eval_rows.merge(test_scores, on="order_id", how="inner", validate="one_to_one")
-    seller_summary = seller_rows.groupby("seller_id", as_index=False).agg(
-        evaluated_orders=("order_id", "size"),
-        observed_late_rate=("label_late", "mean"),
-        mean_predicted_late_probability=("late_probability", "mean"),
-        high_risk_order_share=("risk_band", lambda value: value.eq("high").mean()),
-    )
-    seller_summary["sample_size_reliability_flag"] = seller_summary.evaluated_orders.ge(30)
-    seller_summary.to_parquet(SCORE_OUT / "seller_delay_summary.parquet", index=False)
-    return scored
-
-
 def report():
-    if not TEST_PATH.exists():
-        raise FileNotFoundError("Saved test predictions are missing; run guarded evaluate once")
-    saved = pd.read_parquet(TEST_PATH)
-    model = joblib.load(MODEL_PATH)
-    metrics = classification_metrics(
-        saved.label_late, saved.late_probability, model.decision_threshold
-    )
-    metrics["bootstrap_ci"] = block_bootstrap_ci(
-        saved.label_late,
-        saved.late_probability,
-        saved.purchase_ts,
-        n_bootstrap=DELAY_PARAMS["bootstrap_n"],
-        block_days=DELAY_PARAMS["bootstrap_block_days"],
-    )
-    metrics["action_matrix"] = (
-        saved.groupby("recommended_action", dropna=False)
-        .agg(orders=("order_id", "size"), positives=("label_late", "sum"))
-        .to_dict("index")
-    )
-    metrics["slices"] = _slice_metrics(saved, model.decision_threshold)
-    (METRICS / "delay_test.json").write_text(
-        json.dumps(_native(metrics), indent=2, allow_nan=False) + "\n"
-    )
-    return metrics
+    from .delay_reporting import report_saved
+
+    return report_saved()
+
+
+def score():
+    from .delay_reporting import score_development
+
+    return score_development()
 
 
 def _slice_metrics(frame, threshold):
@@ -898,7 +878,9 @@ def _slice_metrics(frame, threshold):
                 "brier": metric["brier"],
                 "precision": metric["precision"],
                 "recall": metric["recall"],
-                "unreliable_fewer_than_30_positives": bool(y.sum() < 30),
+                "unreliable_fewer_than_30_positives": bool(
+                    y.sum() < DELAY_PARAMS["min_slice_positives"]
+                ),
             }
     return results
 

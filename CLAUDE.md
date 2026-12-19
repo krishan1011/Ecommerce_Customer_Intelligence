@@ -39,5 +39,7 @@ Python 3.11 capstone using Olist data and Neon PostgreSQL. Database credentials 
 
 ## Status
 
-- Phases 0-12: done.
+- Phases 0-11 are complete. Phase 12 has a corrected development model only.
+- July 2018 is permanently closed. Its single evaluation used misaligned seller priors and is retracted. Keep `docs/delay_holdout_receipt.json` and the frozen DVC checkpoint intact. Use `src.delay report` for saved results. Never use the July metrics to assess the replacement model. A new evaluation requires a separate untouched cohort and approval.
+- Use `data/processed/delay/order_features_{train,val,test}.parquet` for Phase 12. Legacy files under `delay/features/` belong to the retracted run.
 - Next: Phase 13 recommendation system.

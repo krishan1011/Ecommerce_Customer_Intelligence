@@ -1,4 +1,8 @@
-# Phase 12 findings: delivery delay risk
+# Phase 12 delivery risk audit
+
+**July 2018 is closed. The original result is retracted.** Version 1 used pandas index alignment after seller/order deduplication. A retained item index could attach the global prior for another purchase. Matching those source indices to the original provenance timestamps identified 44,362 seller/order pairs across 44,052 orders with a prior containing at least one outcome at or after checkout. A further 11,174 pair indices lacked a match. Comparing microseconds with nanoseconds also produced empty rolling windows.
+
+The repair aligns every prior by order and seller-pair index and compares all event times as nanoseconds. The corrected model has only development results. This review did not repeat July inference. The original artifacts are recoverable at Git revision `e88b994` using its DVC lock. Never combine the two versions.
 
 ## Source reconciliation and label rules
 
@@ -12,93 +16,91 @@ The local source contains 112,279 item rows and 98,353 distinct orders. Order ag
 | Validation | 2018-04-01–2018-05-31 | 13,787 | 13,519 | 895 | 6.62% | 240 non-delivered; 28 delivered on/after test origin |
 | Test | 2018-07-01–2018-07-31 | 6,273 | 6,156 | 276 | 4.48% | 114 non-delivered; 3 missing actual |
 
-Train labels mature strictly before 2018-04-01, validation labels strictly before 2018-07-01, and test labels no later than the local observation cutoff 2018-10-17 13:22:46. March and June are purge/maturation gaps. The test interval and label coverage were frozen before model development; its labels are not used for training, tuning, feature selection, calibration, thresholds, or policy selection.
+Train labels mature strictly before 2018-04-01, validation labels strictly before 2018-07-01, and test labels no later than the local observation cutoff 2018-10-17 13:22:46. March and June are purge/maturation gaps. The corrected run used only training and validation cohorts for fitting and selection.
 
-## Leakage controls and model selection
+The order-level check against `customer_orders.parquet` reconciles BRL 13,181,027.13 merchandise and BRL 2,192,092.88 freight separately. The 2,142 non-delivered orders have no supervised target. Zero delivered orders had an actual or estimated timestamp before purchase. Median elapsed time was 10.21 days. Same-state orders had 2,102 late deliveries in 34,615 (6.07%) against 5,720 in 61,588 (9.29%) across states. These rates reproduce Phase 6. Latest included outcomes occurred March 31, June 30 and October 2 respectively.
 
-The feature builder produces 98,353 unique order rows and a strict allowlist of purchase-time predictors. Seller and route event joins exclude actual outcomes at or after purchase time, including ties; future-event perturbation and current-outcome allowlist tests pass. A rolling-window future-event regression test found and fixed a boundary bug before the DVC feature stage was recorded. Validation and test historical features may include earlier delivered events from their own period only after those events were observable; the fitted estimator stays frozen.
+## Corrected development comparison
 
-The training command reads only train and validation feature parquet files. The test evaluator verifies synthetic JSON serialization, saves the model/data/split manifest, and then writes test predictions plus a hash and one-time guard before computing reports. Downstream scoring reuses the saved test prediction rows.
+The table shows each family's best raw validation average precision. Training used five expanding folds for out-of-fold predictions, with labels filtered by actual availability. Imputation, encoding and scaling stay inside the fit pipeline. XGBoost was unavailable. The histogram grid now applies each requested configuration. Version 1 had inadvertently reused one setting three times.
 
-| Feature group | Definition | Feature count | Validation PR-AUC | ROC-AUC | Lift@10% | Brier |
-|---|---|---:|---:|---:|---:|---:|
-| A | Order characteristics | 12 | 0.0809 | 0.5693 | 1.30 | 0.2468 |
-| B | Order + geography + calendar | 37 | 0.1634 | 0.7453 | 3.00 | 0.4028 |
-| C | B + seller/route history; no promised estimate | 59 | 0.1120 | 0.6651 | 1.96 | 0.3601 |
-| D | Full strict purchase-time model | 62 | 0.1752 | 0.7572 | 3.28 | 0.3622 |
-
-These are uncalibrated logistic ablations; their Brier values are not directly comparable to the calibrated champion. Geography/calendar improved PR-AUC substantially over order-only; adding seller/route history without the promise estimate reduced this validation score; the full promised-date group raised it to the best development result. The promised-date availability assumption matters and needs an operational source check.
-
-| Validation model ladder (raw candidate probabilities) | PR-AUC | ROC-AUC | Lift@10% | Brier |
+| Model | PR-AUC | ROC-AUC | Lift at 10% | Raw Brier |
 |---|---:|---:|---:|---:|
-| Dummy prior | 0.0662 | 0.5000 | 0.98 | 0.0618 |
-| Logistic regression (C=0.1) | 0.1752 | 0.7572 | 3.28 | 0.3622 |
-| Random forest (best AP grid row) | 0.1287 | 0.6795 | 2.47 | 0.2278 |
-| HistGradientBoosting | 0.1599 | 0.7220 | 3.03 | 0.3483 |
-| LightGBM (best AP grid row) | 0.1654 | 0.7197 | 2.94 | 0.2724 |
+| Dummy | 0.0662 | 0.5000 | 0.98 | 0.06185 |
+| LogisticRegression | 0.1591 | 0.7433 | 2.86 | 0.44737 |
+| RandomForest | 0.1295 | 0.6850 | 2.27 | 0.21512 |
+| HistGradientBoosting | 0.1751 | 0.7250 | 3.01 | 0.32223 |
+| LightGBM | 0.1631 | 0.7234 | 3.02 | 0.30474 |
 
-Logistic regression (`C=0.1`) was selected by validation PR-AUC (0.1752 versus the no-skill prevalence of 0.0662). A 1,000-replicate paired seven-day block bootstrap comparing the calibrated champion and logistic baseline returned AP difference CI [0.000, 0.000], so there is no clear paired difference. Validation AP 95% block-bootstrap CI is [0.1319, 0.2318].
+Histogram boosting won on validation average precision with 150 iterations, 15 leaves and learning rate 0.05. Its paired AP difference interval versus the strongest logistic candidate was [-0.0069, 0.0440], which includes zero. This comparison uses seven-day time blocks with 1,000 paired resamples. The intervals do not correct for candidate selection.
 
-Chronological out-of-fold calibration Brier was 0.09715 for sigmoid and 0.09644 for isotonic, a 0.73% relative gain. This is below the 1% rule, so sigmoid is frozen. On validation, raw Brier was 0.36220 and sigmoid Brier was 0.06175. The class-weighted raw probabilities were poorly calibrated; the notebook includes reliability curves.
+Logistic ablations used C = 1. The full feature set scored 0.1583 AP. Removing geography and routes lowered AP to 0.1131, removing seller history lowered it to 0.1486, and removing checkout promises lowered it to 0.1045. These comparisons depend on the checkout availability assumption.
 
-## Final test, operational policy, and slices
+## Calibration and action thresholds
 
-The test was evaluated once after all feature/model/calibration/threshold/risk-band choices were frozen. The saved prediction hash, one-time evaluation count, model hash, metrics, slices, and action matrix are recorded in the evaluation manifest. The final evaluator computed one probability prediction per row; downstream score packaging reuses those saved test probabilities. See `metrics/delay_test.json` for the complete machine-readable table.
+An initial pooled sigmoid reversed the ranking. The corrected sigmoid estimates the slope within folds, then matches pooled prevalence. Mean forward Brier was 0.08039 for sigmoid and 0.08012 for isotonic. The rule requires isotonic to improve on sigmoid by more than 1%. The selected method was **sigmoid**. Validation Brier was 0.32223 raw, 0.09418 sigmoid and 0.09283 isotonic.
 
-| Test metric | Value |
-|---|---:|
-| PR-AUC (95% seven-day block CI) | 0.0987 [0.0734, 0.1405] |
-| ROC-AUC (95% seven-day block CI) | 0.6384 [0.5917, 0.6931] |
-| Lift@10% | 2.43 |
-| Brier | 0.0444 |
-| Confusion matrix at frozen economic threshold | `[[5880, 0], [276, 0]]` |
-| Saved test prediction hash | `8464b1a93236295287d1a57f181de411d504d2864a1f29cae3b8cc7879598d73` |
-| Test inference count | 1 (6,156 rows) |
+Calibrated validation PR-AUC was 0.1751 (95% block interval 0.1147 to 0.2395), ROC-AUC 0.7250 (0.6791 to 0.7750) and Brier 0.09418. Mean probability was 25.04% against 6.62% observed. The economic rule gave [[12419, 205], [808, 87]] in TN, FP / FN, TP order. Precision, recall and F1 were 0.298, 0.097 and 0.147. Zero is used for undefined precision.
 
-The frozen economic rule is no-intervention: validation expected value was non-positive for every order under the base assumptions. At top-risk capacity, the test policy captured 42/276 late orders at 5% capacity, 67/276 at 10%, and 103/276 at 20%, with precision 13.6%, 10.9%, and 8.4%, and recall 15.2%, 24.3%, and 37.3%.
+The validation median (24.5324%) separates normal processing from monitoring. At the 90th percentile (36.4431%), suggest proactive logistics review or prioritize coordination across sellers. These descriptive bands do not authorize paid intervention.
 
-| Test slice | n | Late | Late rate | Mean predicted risk | Note |
-|---|---:|---:|---:|---:|---|
-| Same state | 2,328 | 133 | 5.71% | 8.37% | At least 30 positives |
-| Inter-state | 3,828 | 143 | 3.74% | 8.67% | At least 30 positives |
-| Distance <=100 km | 1,271 | 93 | 7.32% | 8.40% | At least 30 positives |
-| Distance 100-500 km | 2,219 | 60 | 2.70% | 8.49% | At least 30 positives |
-| Distance 500-1,000 km | 1,535 | 39 | 2.54% | 8.63% | At least 30 positives |
-| Distance >1,000 km | 1,108 | 81 | 7.31% | 8.77% | At least 30 positives |
-| Single-seller | 6,059 | 276 | 4.56% | 8.57% | At least 30 positives |
-| Multi-seller | 97 | 0 | 0.00% | 7.83% | Unreliable: fewer than 30 positives |
-| New seller | 285 | 18 | 6.32% | 8.71% | Unreliable: fewer than 30 positives |
-| Established seller | 5,871 | 258 | 4.39% | 8.55% | At least 30 positives |
-| Promised <=7 days | 136 | 33 | 24.26% | 8.60% | At least 30 positives |
-| Promised 8-14 days | 1,380 | 74 | 5.36% | 8.45% | At least 30 positives |
-| Promised >14 days | 4,640 | 169 | 3.64% | 8.59% | At least 30 positives |
+## SIMULATED capacity policies
 
-| Major customer state | n | Late | Late rate | Mean predicted risk |
-|---|---:|---:|---:|---:|
-| SP | 2,712 | 144 | 5.31% | 8.40% |
-| RJ | 696 | 25 | 3.59% | 8.70% |
-| MG | 644 | 11 | 1.71% | 8.47% |
-| PR | 314 | 8 | 2.55% | 8.56% |
-| RS | 308 | 6 | 1.95% | 8.70% |
+BRL 3 per review, BRL 30 avoidable loss and 25% effectiveness imply break-even risk of 40%. Net value below uses observed late captures times BRL 7.50 minus the review cost. Effects are hypothetical. None was measured in an experiment. The separate economic policy limits capacity to 10% and can choose zero interventions.
 
-| Major product category | n | Late | Late rate | Mean predicted risk |
-|---|---:|---:|---:|---:|
-| Health & beauty | 697 | 67 | 9.61% | 8.56% |
-| Bed/bath/table | 508 | 13 | 2.56% | 8.55% |
-| Watches/gifts | 500 | 14 | 2.80% | 8.50% |
-| Housewares | 455 | 15 | 3.30% | 8.55% |
-| Sports/leisure | 404 | 14 | 3.47% | 8.55% |
+| Capacity | Orders | Late captured | Precision | Recall | Lift | SIMULATED net BRL |
+|---|---:|---:|---:|---:|---:|---:|
+| 5% | 676 | 156 | 23.08% | 17.43% | 3.49 | -858.00 |
+| 10% | 1352 | 269 | 19.90% | 30.06% | 3.01 | -2,038.50 |
+| 20% | 2704 | 448 | 16.57% | 50.06% | 2.50 | -4,752.00 |
 
-Across 111 reported slices, 96 have fewer than 30 late outcomes and are flagged unreliable. All slices show zero threshold-policy precision/recall because the frozen cost-based threshold is no-intervention.
+At the 40.01% economic threshold, 292 orders qualified and 87 were late. Probability-based projected net was **SIMULATED +BRL 26.55**. Applying the same 25% assumption to the observed captures yields **SIMULATED -BRL 223.50**. The calibrated Brier score remained worse than the prior-only dummy. Avoid paid deployment.
 
-The model overestimated overall test prevalence (mean risk about 8.5% versus 4.48% observed) after a lower-prevalence test period. The ≤7 day promise slice had 24.3% observed lateness versus 8.6% mean risk, showing underestimation there. These are descriptive findings, not grounds to retune on test.
+Of 27 validation sensitivity cases, 15 led to at least one review. See `metrics/delay_economic_sensitivity.json` for probability-based expected value and label-based SIMULATED net value.
 
-Slice reports include sample size, positives, actual late rate, mean risk, PR-AUC, ROC-AUC, Brier, and frozen-policy precision/recall for geography, distance, seller count/history, customer state, category, promised window, and order value. Slices with fewer than 30 late outcomes are labeled unreliable.
+## Validation errors by segment
 
-The cost-policy assumptions are BRL 3 per intervention, BRL 30 avoidable loss per prevented late order, 25% assumed effectiveness, and 10% operating capacity. They are **ASSUMPTIONS**, not campaign results. The 27-case sensitivity table is `metrics/delay_economic_sensitivity.json`; the base case selects no intervention. More favorable cases are explicitly **SIMULATED**, not measured treatment effects. Capacity policies flag the top 5%, 10%, and 20% of risk. Simulated/expected values do not establish causality.
+| Slice | Orders | Late | Observed | Mean risk | Brier | Fewer than 30 late |
+|---|---:|---:|---:|---:|---:|---|
+| state_relation=inter_state | 8133 | 695 | 8.55% | 27.76% | 0.1122 | No |
+| state_relation=same_state | 5386 | 200 | 3.71% | 20.93% | 0.0670 | No |
+| distance_bucket=100-500 km | 5309 | 272 | 5.12% | 25.47% | 0.0902 | No |
+| distance_bucket=500-1000 km | 3372 | 223 | 6.61% | 27.55% | 0.1037 | No |
+| distance_bucket=<=100 km | 2826 | 98 | 3.47% | 19.03% | 0.0586 | No |
+| distance_bucket=>1000 km | 1944 | 296 | 15.23% | 28.06% | 0.1391 | No |
+| distance_bucket=missing | 68 | 6 | 8.82% | 30.86% | 0.1266 | Yes |
+| seller_group=multi_seller | 236 | 1 | 0.42% | 13.56% | 0.0228 | Yes |
+| seller_group=single_seller | 13283 | 894 | 6.73% | 25.25% | 0.0954 | No |
+| seller_history=established | 12919 | 851 | 6.59% | 25.01% | 0.0940 | No |
+| seller_history=new | 600 | 44 | 7.33% | 25.63% | 0.0990 | No |
+| customer_state=mg | 1528 | 110 | 7.20% | 26.60% | 0.1019 | No |
+| customer_state=rj | 1617 | 108 | 6.68% | 27.58% | 0.1029 | No |
+| customer_state=sp | 6135 | 230 | 3.75% | 21.70% | 0.0697 | No |
+| primary_category=bed_bath_table | 1194 | 82 | 6.87% | 25.55% | 0.0963 | No |
+| primary_category=computers_accessories | 864 | 45 | 5.21% | 23.51% | 0.0832 | No |
+| primary_category=furniture_decor | 903 | 59 | 6.53% | 27.12% | 0.1035 | No |
+| primary_category=health_beauty | 1275 | 116 | 9.10% | 25.49% | 0.1035 | No |
+| primary_category=housewares | 892 | 56 | 6.28% | 25.25% | 0.0928 | No |
+| primary_category=sports_leisure | 958 | 55 | 5.74% | 24.69% | 0.0865 | No |
+| primary_category=watches_gifts | 1035 | 79 | 7.63% | 25.37% | 0.0995 | No |
 
-## Drivers and limitations
+Orders over 1,000 km had 15.23% observed lateness, compared with 3.47% within 100 km. The model overestimated both. Health and beauty had 116 late orders out of 1,275, while computers and accessories had 45 out of 864. These differences support checking local promises and delivery capacity before testing paid intervention.
 
-The executed notebook translates validation model associations into plain business language. Validation permutation importance showed the largest average-precision drops after shuffling seller completed-order count (0.088), seller prior-order count (0.084), promised-delivery length (0.065), seller historical late rate (0.044), and seller maximum late rate (0.033). In business terms, the ordering of risk is most sensitive to prior seller experience/outcomes, promised delivery length, and route history. Correlated seller-count features make individual coefficients unstable; these are predictive associations, not causes. Phase 6 described lower median review scores for late orders (2 versus 5); Phase 12 does not claim an intervention would improve reviews. Source age, delivered-order selection, ZIP-prefix distance, first-seller coordinate for multi-seller orders, and neutral cold-start risk limit deployment interpretation.
+Of 112 validation slices, 81 had fewer than 30 positives. Four had AP or ROC-AUC above 0.95. Multi-seller orders, Roraima, fashion male clothing and music each contained only one late order. An audit across the 250 distinct affected rows found no train/validation order overlap, no unavailable historical outcome, no immature label and no outcome or raw ID on the predictor allowlist. Extreme scores from a single late order are unreliable.
 
-Saved score artifacts contain 98,236 order scores and 1,231 seller summaries. The evaluation action matrix contains 3,127 monitor orders (123 late), 1,940 proactive-review orders (131 late), and 1,089 normal-processing orders (22 late). No high-risk multi-seller rows met the coordination rule in this test set.
+## Drivers
+
+Validation permutation importance measures the mean change in average precision when one predictor is shuffled twice. The top five were `route_average_delivery_days` (0.0827), `estimated_delivery_days` (0.0741), `customer_state` (0.0195), `route_late_rate_last_30d` (0.0167), `distance_km` (0.0114). Correlated features share information. The notebook shows histogram Tree SHAP, logistic coefficients and examples of replacing one feature with its training reference. These are associations. The analysis cannot establish that changing one field would prevent delay.
+
+## Evaluation record
+
+MLflow development champion `delivery_delay_model` version 2, run `26e4f2b20fcb457287e76cb3c48f9646`. The registered alias denotes the best development candidate. The new score and seller summary files use validation only.
+
+| Artifact | SHA-256 |
+|---|---|
+| Development model | `4fb83c387e471930e1ac5e8c5f0cb9cb295bcbe00103c01c5c730421d0262f64` |
+| Validation predictions | `2c2ac3b09c8733531580c74f71658a94e3c50fa82b8f61fb663683b462285a30` |
+| Retracted version 1 model | `dd3319067bb0899753f10c5b24ec2633985e18d680727856023fa7113e1fa21c` |
+| Retracted July predictions | `8464b1a93236295287d1a57f181de411d504d2864a1f29cae3b8cc7879598d73` |
+
+**Retracted historical record only.** The single July evaluation of version 1 had PR-AUC 0.0987 [0.0734, 0.1405], ROC-AUC 0.6384 [0.5917, 0.6931], Brier 0.04438, confusion matrix `[[5880, 0], [276, 0]]` and zero precision, recall and F1. The top 5%, 10% and 20% captured 42, 67 and 103 late orders. See `metrics/delay_test.json` for the archived slices. Leakage invalidates these estimates for deployment. A new independent cohort is required.

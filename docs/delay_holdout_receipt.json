@@ -1,0 +1,8 @@
+{
+  "model_hash": "dd3319067bb0899753f10c5b24ec2633985e18d680727856023fa7113e1fa21c",
+  "test_predictions_hash": "8464b1a93236295287d1a57f181de411d504d2864a1f29cae3b8cc7879598d73",
+  "rows": 6156,
+  "test_evaluation_count": 1,
+  "frozen_model": true,
+  "status": "RETRACTED - misaligned historical seller priors. July is closed."
+}

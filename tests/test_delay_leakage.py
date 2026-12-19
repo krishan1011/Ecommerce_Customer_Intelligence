@@ -89,3 +89,60 @@ def test_train_only_preprocessing_does_not_change_validation_schema():
     transformed = prep.transform(validation)
     assert transformed.shape[1] == fit.shape[1]
     assert sklearn.__version__
+
+
+def test_distinct_pairs_use_their_own_prior_and_ignore_future_changes():
+    from src.delay_features import _attach_historical_features
+
+    orders = pd.DataFrame(
+        {
+            "order_id": list("abcd"),
+            "purchase_ts": pd.to_datetime(["2018-01-01", "2018-01-10", "2018-02-05", "2018-04-01"]),
+            "delivered_customer_ts": pd.to_datetime(
+                ["2018-01-06", "2018-01-15", "2018-02-06", "2018-04-03"]
+            ),
+            "label_late": [1, 0, 0, 1],
+        }
+    )
+    orders["estimated_delivery_ts"] = orders.purchase_ts + pd.to_timedelta([3, 7, 7, 1], unit="D")
+    items = orders.loc[[0, 0, 1, 2, 2, 3], ["order_id", "purchase_ts"]].reset_index(drop=True)
+    items["seller_id"] = ["s", "s", "new", "s", "new", "s"]
+    items["customer_state"] = "SP"
+    items["seller_state"] = "RJ"
+    # Reordering places a future order in the gap left by deduplication.
+    items = items.iloc[[0, 1, 5, 2, 3, 4]].reset_index(drop=True)
+    baseline = _attach_historical_features(orders, items)
+    assert baseline.loc[1, "seller_historical_late_rate"] == 1
+    assert baseline.loc[2, "seller_prior_order_count"] == 2
+    assert baseline.loc[2, "seller_completed_order_count"] == 2
+    assert baseline.loc[2, "route_prior_order_count"] == 2
+    assert baseline.loc[2, "route_prior_completed_orders"] == 2
+    assert baseline.loc[2, "seller_completed_orders_last_30d"] == 2
+    assert baseline.loc[2, "route_average_delay_days"] == 0
+    assert baseline.loc[2, "seller_max_historical_late_rate"] > 0.5
+    perturbed = orders.copy()
+    perturbed.loc[2, "label_late"] = 1
+    perturbed.loc[2, "delivered_customer_ts"] = pd.Timestamp("2018-03-03")
+    altered = _attach_historical_features(perturbed.iloc[:3], items.loc[items.order_id != "d"])
+    history = baseline.columns.difference(orders.columns)
+    pd.testing.assert_frame_equal(baseline.loc[:2, history], altered[history])
+
+
+def test_rolling_event_units_and_boundaries():
+    query = pd.DataFrame({"s": [1], "purchase_ts": pd.to_datetime(["2018-05-01"])})
+    events = pd.DataFrame(
+        {
+            "s": [1] * 4,
+            "available_ts": pd.to_datetime(
+                ["2018-01-31", "2018-03-31", "2018-04-01", "2018-05-01"]
+            ).as_unit("us"),
+            "late": [0, 1, 1, 1],
+            "delivery_days": [1] * 4,
+            "delay_days": [0] * 4,
+        }
+    )
+    query["purchase_ts"] = query.purchase_ts.dt.as_unit("ns")
+    row = _asof_event_features(query, events, "s").iloc[0]
+    assert row.last30_count == 1
+    assert row.last90_count == 3
+    assert row.prior_count == 3
